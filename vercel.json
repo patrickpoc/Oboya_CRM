@@ -3,6 +3,14 @@
     {
       "path": "/api/crm/industry-news/cron",
       "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/crm/automation/cron",
+      "schedule": "30 0 * * *"
+    },
+    {
+      "path": "/api/crm/products/cron",
+      "schedule": "0 1 * * *"
     }
   ]
 }

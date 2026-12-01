@@ -18,6 +18,30 @@ export type SetupUser = {
   createdAt: string;
 };
 
+/** Client-safe view of a pending Casdoor identity review. */
+export type CasdoorAccessRequestView = {
+  id: string;
+  sub: string;
+  userId: string;
+  email: string;
+  displayName: string;
+  title: string | null;
+  country: string | null;
+  countryCode: string | null;
+  location: string | null;
+  phone: string | null;
+  region: string | null;
+  company: string | null;
+  casdoorType: string | null;
+  casdoorTags: string[];
+  casdoorRoles: string[];
+  organization: string | null;
+  intent: "login" | "link";
+  status: "pending" | "approved" | "rejected" | "revoked";
+  reviewNote: string | null;
+  createdAt: string;
+};
+
 export type SetupRole = {
   id: string;
   label: string;
@@ -69,6 +93,8 @@ export type SetupAuditLog = {
   recordKey: string | null;
   action: string;
   diff: Record<string, [unknown, unknown]>;
+  /** Set on automated writes: { kind, rule_id?, template_id?, rule_name?, template_name?, triggered_by? }. */
+  context: Record<string, unknown> | null;
   createdAt: string;
 };
 

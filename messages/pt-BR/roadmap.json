@@ -16,10 +16,10 @@
   "modules": {
     "products": {
       "title": "Produtos e tabelas de preço",
-      "summary": "Um único catálogo de produtos compartilhado com a loja do site, com preços por país e moeda.",
+      "summary": "O catálogo de produtos do site, sincronizado com o CRM e pronto para consulta por SKU, preço e disponibilidade.",
       "description": "Os produtos são sincronizados a partir do catálogo do marketplace do site, para que cada produto mantenha o mesmo SKU na loja, nas cotações e no CRM. As tabelas de preço guardam o preço de lista de cada produto por país e moeda (BRL, USD, EUR, CNY). Os vendedores adicionam produtos da tabela de preço correta à oportunidade como itens de linha, e o valor da oportunidade passa a ser calculado a partir desses itens, em vez de digitado à mão.",
       "capabilities": {
-        "catalogSync": "Sincronização agendada de produtos, SKUs, famílias e unidades a partir do catálogo do marketplace do site",
+        "catalogSync": "Sincronização agendada e sob demanda de produtos, SKUs, preços e disponibilidade do catálogo do site",
         "priceBooks": "Tabelas de preço por país e moeda, com uma tabela padrão e tabelas regionais",
         "lineItems": "Itens de linha na oportunidade com quantidade, preço unitário e desconto; o valor é calculado a partir dos itens",
         "multiCurrency": "Cada oportunidade é precificada a partir de uma tabela de preço na sua própria moeda",
@@ -157,12 +157,12 @@
     "automation": {
       "title": "Automação",
       "summary": "Regras de atribuição, tarefas por etapa, alertas e escalonamento de SLA.",
-      "description": "A automação substitui etapas manuais repetitivas. As regras de atribuição distribuem os novos leads por país, empresa do grupo ou rodízio. Mudanças de etapa criam tarefas de acompanhamento. Alertas avisam os proprietários sobre negócios parados. Quando um lead perde o SLA de primeira resposta, ele é escalonado para o gestor do proprietário.",
+      "description": "A automação substitui etapas manuais repetitivas. As regras de atribuição direcionam novos leads por país, empresa do grupo e origem, com grupos em rodízio. Entrar em uma etapa cria tarefas de acompanhamento. Os alertas no sino de notificações cobrem oportunidades paradas e tarefas atrasadas. Quando um lead perde o SLA de primeira resposta, o proprietário continua com ele e o gerente recebe uma notificação e uma tarefa urgente. Toda alteração automática é gravada no log de auditoria como \"Automação\".",
       "capabilities": {
         "assignmentRules": "Regras de atribuição de leads por país, empresa do grupo e rodízio",
         "stageTasks": "Tarefas criadas automaticamente quando uma oportunidade entra em uma etapa",
-        "alerts": "Alertas para negócios parados e tarefas atrasadas",
-        "slaEscalation": "Escalonamento para o gestor quando o SLA de primeira resposta não é cumprido",
+        "alerts": "Alertas no app para oportunidades paradas e tarefas atrasadas",
+        "slaEscalation": "Notificação ao gerente e tarefa urgente quando o SLA de primeira resposta é perdido",
         "auditTrail": "Toda alteração automática fica registrada no log de auditoria"
       },
       "dependencies": {}

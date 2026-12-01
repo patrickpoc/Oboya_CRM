@@ -71,6 +71,7 @@
     "contacts": "Contacts",
     "opportunities": "Opportunities",
     "activities": "Activities",
+    "reports": "Reports",
     "setup_users": "Setup: Users",
     "setup_roles": "Setup: Roles & teams",
     "setup_access": "Setup: Access",
@@ -78,7 +79,9 @@
     "setup_pipeline": "Setup: Pipeline",
     "setup_picklists": "Setup: Picklists",
     "setup_lead_assignment": "Setup: Lead assignment",
-    "audit_logs": "Audit log"
+    "audit_logs": "Audit log",
+    "automation": "Automation",
+    "products": "Products (Edit = Sync now)"
   },
   "landing": {
     "title": "Setup",
@@ -160,6 +163,26 @@
     "receivesInboundHint": "Included in the round-robin for website leads.",
     "overridesTitle": "Permission overrides",
     "overridesSuperAdmin": "Super Admin always has full access; overrides do not apply.",
+    "casdoorApprovalsTitle": "Casdoor access requests",
+    "casdoorApprovalsDescription": "Casdoor proves identity, not employment. Approve only work accounts you recognize.",
+    "casdoorType": "Type",
+    "casdoorOrganization": "Organization",
+    "casdoorRoles": "Roles",
+    "casdoorTags": "Tags",
+    "casdoorCompany": "Company",
+    "casdoorPhone": "Phone",
+    "casdoorIntent": "Request",
+    "casdoorIntentLogin": "Sign in",
+    "casdoorIntentLink": "Link account",
+    "casdoorRequested": "Requested {time}",
+    "casdoorReview": "Review",
+    "casdoorReject": "Reject",
+    "casdoorRejectConfirm": "Reject this Casdoor access request?",
+    "casdoorReviewTitle": "Review Casdoor access request",
+    "casdoorReviewNote": "Review note",
+    "casdoorApprove": "Approve and activate",
+    "casdoorApproved": "Casdoor access approved",
+    "casdoorRejected": "Casdoor access rejected",
     "passwordTitle": "One-time password",
     "passwordDescription": "Share this password with {email} through a secure channel. They must change it at first sign-in.",
     "passwordCopied": "Password copied",
@@ -345,7 +368,11 @@
     "usersHint": "{count, plural, =0 {No active users receive inbound leads.} one {# active user receives inbound leads.} other {# active users receive inbound leads.}}",
     "disabled": "Disabled",
     "readOnlyRole": "Read-only role",
-    "receivesInboundNamed": "{name} receives inbound leads"
+    "receivesInboundNamed": "{name} receives inbound leads",
+    "automationBanner": {
+      "text": "Rules by country, company and source take priority over this fallback.",
+      "link": "Manage assignment rules"
+    }
   },
   "audit": {
     "title": "Audit log",
@@ -364,7 +391,10 @@
       "team": "Team",
       "user": "User",
       "access_control": "Access matrix",
-      "settings": "Setting"
+      "settings": "Setting",
+      "assignment_rule": "Assignment rule",
+      "stage_task": "Stage task template",
+      "alert_rule": "Alert rule"
     },
     "action": "Action",
     "actions": {
@@ -390,6 +420,16 @@
     "field": "Field",
     "before": "Before",
     "after": "After",
-    "showing": "{from}–{to} of {total}"
+    "showing": "{from}–{to} of {total}",
+    "contextRule": "Rule: {name}",
+    "contextTemplate": "Template: {name}",
+    "contextKind": {
+      "sla_escalation": "SLA escalation",
+      "stalled_deal": "Stalled deal alert",
+      "overdue_task": "Overdue task alert",
+      "stage_task": "Stage task",
+      "assignment": "Lead assignment"
+    },
+    "contextKindLabel": "Via: {kind}"
   }
 }

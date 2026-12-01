@@ -71,6 +71,7 @@
     "contacts": "Contactos",
     "opportunities": "Oportunidades",
     "activities": "Actividades",
+    "reports": "Informes",
     "setup_users": "Configuración: Usuarios",
     "setup_roles": "Configuración: Roles y equipos",
     "setup_access": "Configuración: Acceso",
@@ -78,7 +79,9 @@
     "setup_pipeline": "Configuración: Pipeline",
     "setup_picklists": "Configuración: Listas de selección",
     "setup_lead_assignment": "Configuración: Asignación de leads",
-    "audit_logs": "Registro de auditoría"
+    "audit_logs": "Registro de auditoría",
+    "automation": "Automatización",
+    "products": "Productos (Editar = Sincronizar ahora)"
   },
   "landing": {
     "title": "Configuración",
@@ -160,6 +163,26 @@
     "receivesInboundHint": "Incluido en el reparto rotativo de los leads del sitio web.",
     "overridesTitle": "Excepciones de permisos",
     "overridesSuperAdmin": "El Super Admin siempre tiene acceso total; las excepciones no se aplican.",
+    "casdoorApprovalsTitle": "Solicitudes de acceso de Casdoor",
+    "casdoorApprovalsDescription": "Casdoor demuestra identidad, no empleo. Aprueba solo cuentas de trabajo que reconozcas.",
+    "casdoorType": "Tipo",
+    "casdoorOrganization": "Organización",
+    "casdoorRoles": "Roles",
+    "casdoorTags": "Etiquetas",
+    "casdoorCompany": "Empresa",
+    "casdoorPhone": "Teléfono",
+    "casdoorIntent": "Solicitud",
+    "casdoorIntentLogin": "Iniciar sesión",
+    "casdoorIntentLink": "Vincular cuenta",
+    "casdoorRequested": "Solicitado {time}",
+    "casdoorReview": "Revisar",
+    "casdoorReject": "Rechazar",
+    "casdoorRejectConfirm": "¿Rechazar esta solicitud de acceso de Casdoor?",
+    "casdoorReviewTitle": "Revisar solicitud de acceso de Casdoor",
+    "casdoorReviewNote": "Nota de revisión",
+    "casdoorApprove": "Aprobar y activar",
+    "casdoorApproved": "Acceso de Casdoor aprobado",
+    "casdoorRejected": "Acceso de Casdoor rechazado",
     "passwordTitle": "Contraseña temporal",
     "passwordDescription": "Comparte esta contraseña con {email} por un canal seguro. Debe cambiarla al iniciar sesión por primera vez.",
     "passwordCopied": "Contraseña copiada",
@@ -345,7 +368,11 @@
     "usersHint": "{count, plural, =0 {Ningún usuario activo recibe leads entrantes.} one {# usuario activo recibe leads entrantes.} other {# usuarios activos reciben leads entrantes.}}",
     "disabled": "Desactivado",
     "readOnlyRole": "Rol de solo lectura",
-    "receivesInboundNamed": "{name} recibe leads entrantes"
+    "receivesInboundNamed": "{name} recibe leads entrantes",
+    "automationBanner": {
+      "text": "Las reglas por país, empresa y origen tienen prioridad sobre esta alternativa.",
+      "link": "Gestionar reglas de asignación"
+    }
   },
   "audit": {
     "title": "Registro de auditoría",
@@ -364,7 +391,10 @@
       "team": "Equipo",
       "user": "Usuario",
       "access_control": "Matriz de acceso",
-      "settings": "Ajuste"
+      "settings": "Ajuste",
+      "assignment_rule": "Regla de asignación",
+      "stage_task": "Plantilla de tarea de etapa",
+      "alert_rule": "Regla de alerta"
     },
     "action": "Acción",
     "actions": {
@@ -390,6 +420,16 @@
     "field": "Campo",
     "before": "Antes",
     "after": "Después",
-    "showing": "{from}–{to} de {total}"
+    "showing": "{from}–{to} de {total}",
+    "contextRule": "Regla: {name}",
+    "contextTemplate": "Plantilla: {name}",
+    "contextKind": {
+      "sla_escalation": "Escalado de SLA",
+      "stalled_deal": "Alerta de oportunidad estancada",
+      "overdue_task": "Alerta de tarea vencida",
+      "stage_task": "Tarea de etapa",
+      "assignment": "Asignación de leads"
+    },
+    "contextKindLabel": "Vía: {kind}"
   }
 }

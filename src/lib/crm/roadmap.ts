@@ -33,6 +33,8 @@ export type RoadmapModule = {
   module?: CrmModule;
   /** Keys under `roadmap.modules.<id>.capabilities` */
   capabilityKeys: string[];
+  /** Live entries only: capabilities (subset of capabilityKeys) still to come. */
+  plannedCapabilityKeys?: string[];
   /**
    * Keys under `roadmap.modules.<id>.dependencies`. A key that is another
    * roadmap id links to that module; any other key is labelled from
@@ -51,7 +53,9 @@ export const roadmap: RoadmapModule[] = [
     group: "sales",
     icon: Package,
     href: "/products",
-    status: "planned",
+    status: "live",
+    module: "products",
+    plannedCapabilityKeys: ["priceBooks", "lineItems"],
     capabilityKeys: ["catalogSync", "priceBooks", "lineItems", "multiCurrency", "activeFlag"],
     dependencyKeys: ["websiteCatalogApi", "opportunityLineItems"],
   },
@@ -105,7 +109,8 @@ export const roadmap: RoadmapModule[] = [
     group: "insights",
     icon: ChartColumn,
     href: "/reports",
-    status: "planned",
+    status: "live",
+    module: "reports",
     capabilityKeys: ["builder", "grouping", "charts", "sharing", "dashboards", "export"],
     dependencyKeys: [],
   },
@@ -143,7 +148,8 @@ export const roadmap: RoadmapModule[] = [
     group: "platform",
     icon: Workflow,
     href: "/automation",
-    status: "planned",
+    status: "live",
+    module: "automation",
     capabilityKeys: ["assignmentRules", "stageTasks", "alerts", "slaEscalation", "auditTrail"],
     dependencyKeys: [],
   },

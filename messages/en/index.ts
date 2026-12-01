@@ -1,3 +1,8 @@
+import products from "./products.json";
+import notifications from "./notifications.json";
+import automation from "./automation.json";
+import home from "./home.json";
+import reports from "./reports.json";
 import setup from "./setup.json";
 import dashboard from "./dashboard.json";
 import search from "./search.json";
@@ -16,8 +21,14 @@ import roadmap from "./roadmap.json";
 import industryNews from "./industryNews.json";
 import email from "./email.json";
 import shell from "./shell.json";
+import profile from "./profile.json";
 
 const messages = {
+  products,
+  notifications,
+  automation,
+  home,
+  reports,
   setup,
   dashboard,
   search,
@@ -34,6 +45,7 @@ const messages = {
   industryNews,
   email,
   shell,
+  profile,
   auth,
   common,
 };
