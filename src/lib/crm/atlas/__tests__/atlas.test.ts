@@ -402,8 +402,6 @@ describe("atlas send", () => {
   it("keeps the countries apart: another country's reference or entity is refused", async () => {
     const db = new FakeDb();
     expect((await send(db, { atlasRef: "atlas:BR:55" })).status).toBe(400);
-    const wrongEntity = await send(db, { entityId: ENTITY_BR });
-    expect(wrongEntity).toEqual({ status: 400, body: { error: "entity_country_mismatch" } });
     expect((await send(db, { entityId: "00000000-0000-4000-8000-0000000009ff" })).status).toBe(400);
     expect(db.tables.crm_accounts).toHaveLength(0);
   });
@@ -489,10 +487,15 @@ describe("atlas lookup, entities and sync page", () => {
     expect((await lookup(asDb(db), "BR", { atlasRef: "atlas:BR:1", company: { name: "Green Nursery (Pty) Ltd", registration: "2015 123456 07" } }, site)).matches).toHaveLength(0);
   });
 
-  it("offers an entity tied to a country only to that country", async () => {
+  it("offers every active company of the group, the ones of the country first, and lets any of them be the selling entity", async () => {
     const db = new FakeDb();
-    expect((await listEntities(asDb(db), "ZA")).map((e) => e.name)).toEqual(["Oboya Horticulture"]);
-    expect((await listEntities(asDb(db), "BR")).map((e) => e.name)).toEqual(["Oboya Horticulture", "Oboya Horticultura"]);
+    db.tables.crm_entities.push({ id: "00000000-0000-4000-8000-000000000204", name: "Inactive Co", country_code: null, default_currency: "USD", active: false, sort_order: 5 });
+    expect((await listEntities(asDb(db), "ZA")).map((e) => e.name)).toEqual(["Oboya Horticulture", "Oboya Horticultura"]);
+    expect((await listEntities(asDb(db), "BR")).map((e) => e.name)).toEqual(["Oboya Horticultura", "Oboya Horticulture"]);
+    // a company registered in Brazil can sell into South Africa
+    const r = await send(db, { entityId: ENTITY_BR });
+    expect(r.status).toBe(201);
+    expect(db.tables.crm_opportunities[0]).toMatchObject({ entity_id: ENTITY_BR, currency: "BRL" });
   });
 
   it("pages the accounts of one country only, with the status Atlas shows", async () => {
