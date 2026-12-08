@@ -213,6 +213,34 @@ export async function listEntities(db: Db, country: string) {
   return [...rows].sort((a, b) => rank(a) - rank(b));
 }
 
+/** Creates a group company from Atlas (name unique, case-insensitive; a name that exists answers 409 with the existing one). */
+export async function createEntity(
+  db: Db,
+  country: string,
+  input: { name: string; legalName?: string; taxId?: string; defaultCurrency: string }
+): Promise<{ status: 201; body: { entity: { id: string; name: string; country_code: string; default_currency: string } } } | { status: 409; body: { error: "exists"; entity: { id: string; name: string } } }> {
+  input = { ...input, name: input.name.trim() };
+  const same = must(await db.from("crm_entities").select("id, name").ilike("name", likeExact(input.name)).limit(5), "entity by name") as { id: string; name: string }[];
+  const hit = same.find((e) => e.name.trim().toLowerCase() === input.name.trim().toLowerCase());
+  if (hit) return { status: 409, body: { error: "exists", entity: hit } };
+  const last = must(await db.from("crm_entities").select("sort_order").order("sort_order", { ascending: false }).limit(1), "entity order") as { sort_order: number }[];
+  const ins = await db
+    .from("crm_entities")
+    .insert({
+      name: input.name,
+      legal_name: input.legalName ?? null,
+      country_code: country,
+      tax_id: input.taxId ?? null,
+      default_currency: input.defaultCurrency,
+      active: true,
+      sort_order: (last[0]?.sort_order ?? 0) + 10,
+    })
+    .select("id")
+    .single();
+  if (ins.error) throw ins.error;
+  return { status: 201, body: { entity: { id: ins.data.id, name: input.name, country_code: country, default_currency: input.defaultCurrency } } };
+}
+
 export type AccountItem = AtlasStatus & { taxId: string | null; externalRef: string | null; city: string | null; state: string | null };
 
 /** One page of the accounts of a country (keyset on id), with the status Atlas shows. Accounts deleted in the CRM are not listed: Atlas replaces its whole copy at every refresh. */

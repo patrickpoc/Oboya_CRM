@@ -55,6 +55,16 @@ export const sendSchema = z.object({
   company: companySchema,
 });
 
+/** A group company (crm_entities) created from Atlas. The country is the one that signed the request. */
+export const createEntitySchema = z.object({
+  name: trimmed(120).min(1),
+  legalName: optional(200),
+  taxId: optional(COMPANY_LIMITS.registration),
+  defaultCurrency: z.enum(["USD", "BRL", "EUR", "CNY"]),
+});
+export type CreateEntityPayload = z.infer<typeof createEntitySchema>;
+export const parseCreateEntity = (input: unknown) => toResult(createEntitySchema.safeParse(input));
+
 export type AtlasCompany = z.infer<typeof companySchema>;
 export type LookupPayload = z.infer<typeof lookupSchema>;
 export type SendPayload = z.infer<typeof sendSchema>;

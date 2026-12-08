@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { authenticateAtlas, atlasSignatureHeader, secretForCountry, signedBytes } from "../signature";
 import { normalizeName, normalizeRegistration, sameCity, atlasRefCountry } from "../normalize";
-import { parseAccountsQuery, parseLookup, parseSend } from "../schema";
+import { parseAccountsQuery, parseCreateEntity, parseLookup, parseSend } from "../schema";
 import { buildStatus, pickOpportunity, type OpportunityRow } from "../status";
-import { accountsPage, listEntities, lookup, sendCompany } from "../service";
+import { accountsPage, createEntity, listEntities, lookup, sendCompany } from "../service";
 
 // ---------------------------------------------------------------------------------------------------------------------
 // signature
@@ -478,6 +478,16 @@ describe("atlas lookup, entities and sync page", () => {
     expect(byRef.matches).toHaveLength(1);
     const none = await lookup(asDb(db), "ZA", { atlasRef: "atlas:ZA:77", company: { name: "Nobody Ltd", registration: "1999/000001/07" } }, site);
     expect(none.matches).toHaveLength(0);
+  });
+
+  it("creates a group company, refuses a name that exists, and then offers it to send", async () => {
+    const db = new FakeDb();
+    const made = await createEntity(asDb(db), "ZA", { name: "Shopquip", defaultCurrency: "USD" });
+    expect(made.status).toBe(201);
+    expect(db.tables.crm_entities.at(-1)).toMatchObject({ name: "Shopquip", country_code: "ZA", default_currency: "USD", active: true, sort_order: 30 });
+    expect((await createEntity(asDb(db), "ZA", { name: "  shopquip ", defaultCurrency: "USD" })).status).toBe(409);
+    expect((await listEntities(asDb(db), "ZA")).map((e) => e.name)).toContain("Shopquip");
+    expect(parseCreateEntity({ name: "X", defaultCurrency: "ZAR" }).ok).toBe(false);
   });
 
   it("does not look up a reference of another country, and never sees another country's accounts", async () => {
