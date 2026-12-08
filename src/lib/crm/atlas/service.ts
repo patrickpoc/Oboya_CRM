@@ -207,8 +207,38 @@ export async function listEntities(db: Db, country: string) {
     await db.from("crm_entities").select("id, name, country_code, default_currency").eq("active", true).order("sort_order"),
     "entities"
   ) as { id: string; name: string; country_code: string | null; default_currency: string }[];
-  // an entity tied to a country is offered only to that country's Atlas
-  return rows.filter((e) => !e.country_code || e.country_code === country);
+  // every active company of the group can be the selling entity (a company registered in one country may sell into another);
+  // the ones of this installation's country, or with no country, come first
+  const rank = (e: { country_code: string | null }) => (e.country_code === country ? 0 : e.country_code === null ? 1 : 2);
+  return [...rows].sort((a, b) => rank(a) - rank(b));
+}
+
+/** Creates a group company from Atlas (name unique, case-insensitive; a name that exists answers 409 with the existing one). */
+export async function createEntity(
+  db: Db,
+  country: string,
+  input: { name: string; legalName?: string; taxId?: string; defaultCurrency: string }
+): Promise<{ status: 201; body: { entity: { id: string; name: string; country_code: string; default_currency: string } } } | { status: 409; body: { error: "exists"; entity: { id: string; name: string } } }> {
+  input = { ...input, name: input.name.trim() };
+  const same = must(await db.from("crm_entities").select("id, name").ilike("name", likeExact(input.name)).limit(5), "entity by name") as { id: string; name: string }[];
+  const hit = same.find((e) => e.name.trim().toLowerCase() === input.name.trim().toLowerCase());
+  if (hit) return { status: 409, body: { error: "exists", entity: hit } };
+  const last = must(await db.from("crm_entities").select("sort_order").order("sort_order", { ascending: false }).limit(1), "entity order") as { sort_order: number }[];
+  const ins = await db
+    .from("crm_entities")
+    .insert({
+      name: input.name,
+      legal_name: input.legalName ?? null,
+      country_code: country,
+      tax_id: input.taxId ?? null,
+      default_currency: input.defaultCurrency,
+      active: true,
+      sort_order: (last[0]?.sort_order ?? 0) + 10,
+    })
+    .select("id")
+    .single();
+  if (ins.error) throw ins.error;
+  return { status: 201, body: { entity: { id: ins.data.id, name: input.name, country_code: country, default_currency: input.defaultCurrency } } };
 }
 
 export type AccountItem = AtlasStatus & { taxId: string | null; externalRef: string | null; city: string | null; state: string | null };
@@ -265,19 +295,18 @@ function describe(country: string, c: AtlasCompany): string {
   if (c.fit !== undefined) parts.push(`Fit: ${c.fit}/100`);
   if (c.tradeName && c.tradeName !== c.name) parts.push(`Trade name: ${c.tradeName}`);
   if (c.atlasUrl) parts.push(c.atlasUrl);
-  return parts.join(" · ").slice(0, 2000);
+  return parts.join(" Â· ").slice(0, 2000);
 }
 
 type Entity = { id: string; country_code: string | null; default_currency: string };
 
-async function loadEntity(db: Db, country: string, entityId: string): Promise<{ entity: Entity } | { error: SendResult }> {
+async function loadEntity(db: Db, entityId: string): Promise<{ entity: Entity } | { error: SendResult }> {
   const rows = must(
     await db.from("crm_entities").select("id, country_code, default_currency").eq("id", entityId).eq("active", true).limit(1),
     "entity"
   ) as Entity[];
   const entity = rows[0];
   if (!entity) return { error: { status: 400, body: { error: "unknown_entity" } } };
-  if (entity.country_code && entity.country_code !== country) return { error: { status: 400, body: { error: "entity_country_mismatch" } } };
   return { entity };
 }
 
@@ -303,7 +332,7 @@ async function insertOpportunity(
   return db
     .from("crm_opportunities")
     .insert({
-      name: `${a.name} — Atlas`.slice(0, 200),
+      name: `${a.name} â€” Atlas`.slice(0, 200),
       account_id: a.accountId,
       pipeline_id: a.pipelineId,
       stage_id: a.stageId,
@@ -336,7 +365,7 @@ export async function sendCompany(db: Db, country: string, payload: SendPayload,
     let stage = status.stage;
     if (!opportunityId) {
       // an account without its opportunity (a send that was cut short): finish it instead of replaying an empty answer
-      const e = await loadEntity(db, country, payload.entityId);
+      const e = await loadEntity(db, payload.entityId);
       if ("error" in e) return e.error;
       const st = await firstOpenStage(db);
       if ("error" in st) return st.error;
@@ -349,7 +378,7 @@ export async function sendCompany(db: Db, country: string, payload: SendPayload,
     return { status: 200, body: { accountId: mine.id, opportunityId, url: status.url, ownerName: status.ownerName, stage, replayed: true } };
   }
 
-  const e = await loadEntity(db, country, payload.entityId);
+  const e = await loadEntity(db, payload.entityId);
   if ("error" in e) return e.error;
   const entity = e.entity;
 

@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { authenticateAtlas, atlasSignatureHeader, secretForCountry, signedBytes } from "../signature";
 import { normalizeName, normalizeRegistration, sameCity, atlasRefCountry } from "../normalize";
-import { parseAccountsQuery, parseLookup, parseSend } from "../schema";
+import { parseAccountsQuery, parseCreateEntity, parseLookup, parseSend } from "../schema";
 import { buildStatus, pickOpportunity, type OpportunityRow } from "../status";
-import { accountsPage, listEntities, lookup, sendCompany } from "../service";
+import { accountsPage, createEntity, listEntities, lookup, sendCompany } from "../service";
 
 // ---------------------------------------------------------------------------------------------------------------------
 // signature
@@ -61,6 +61,16 @@ describe("atlas signature", () => {
     // a country with no secret looks like a bad signature: the answer does not reveal which countries are configured
     expect(auth({ env: {} })).toEqual({ ok: false, status: 401 });
     expect(secretForCountry(ENV, "za")).toBeNull(); // lower case is not a country code
+  });
+
+  it("uses one shared secret for every country, unless a country has its own", () => {
+    const shared = { ATLAS_INTEGRATION_SECRET: "one-for-all" };
+    expect(secretForCountry(shared, "ZA")).toBe("one-for-all");
+    expect(secretForCountry(shared, "BR")).toBe("one-for-all");
+    expect(secretForCountry({ ...shared, ATLAS_INTEGRATION_SECRET_ZA: "za-own" }, "ZA")).toBe("za-own");
+    expect(secretForCountry({ ...shared, ATLAS_INTEGRATION_SECRET_ZA: "za-own" }, "BR")).toBe("one-for-all");
+    const h = atlasSignatureHeader("one-for-all", "POST", "/api/inbound/atlas/send", "BR", "{}", NOW);
+    expect(auth({ env: shared, countryHeader: "BR", signatureHeader: h, rawBody: Buffer.from("{}") })).toEqual({ ok: true, country: "BR" });
   });
 
   it("produces the header Oboya Atlas (Go) produces: one test vector, asserted in both repositories", () => {
@@ -392,8 +402,6 @@ describe("atlas send", () => {
   it("keeps the countries apart: another country's reference or entity is refused", async () => {
     const db = new FakeDb();
     expect((await send(db, { atlasRef: "atlas:BR:55" })).status).toBe(400);
-    const wrongEntity = await send(db, { entityId: ENTITY_BR });
-    expect(wrongEntity).toEqual({ status: 400, body: { error: "entity_country_mismatch" } });
     expect((await send(db, { entityId: "00000000-0000-4000-8000-0000000009ff" })).status).toBe(400);
     expect(db.tables.crm_accounts).toHaveLength(0);
   });
@@ -472,6 +480,16 @@ describe("atlas lookup, entities and sync page", () => {
     expect(none.matches).toHaveLength(0);
   });
 
+  it("creates a group company, refuses a name that exists, and then offers it to send", async () => {
+    const db = new FakeDb();
+    const made = await createEntity(asDb(db), "ZA", { name: "Shopquip", defaultCurrency: "USD" });
+    expect(made.status).toBe(201);
+    expect(db.tables.crm_entities.at(-1)).toMatchObject({ name: "Shopquip", country_code: "ZA", default_currency: "USD", active: true, sort_order: 30 });
+    expect((await createEntity(asDb(db), "ZA", { name: "  shopquip ", defaultCurrency: "USD" })).status).toBe(409);
+    expect((await listEntities(asDb(db), "ZA")).map((e) => e.name)).toContain("Shopquip");
+    expect(parseCreateEntity({ name: "X", defaultCurrency: "ZAR" }).ok).toBe(false);
+  });
+
   it("does not look up a reference of another country, and never sees another country's accounts", async () => {
     const db = new FakeDb();
     await send(db);
@@ -479,10 +497,15 @@ describe("atlas lookup, entities and sync page", () => {
     expect((await lookup(asDb(db), "BR", { atlasRef: "atlas:BR:1", company: { name: "Green Nursery (Pty) Ltd", registration: "2015 123456 07" } }, site)).matches).toHaveLength(0);
   });
 
-  it("offers an entity tied to a country only to that country", async () => {
+  it("offers every active company of the group, the ones of the country first, and lets any of them be the selling entity", async () => {
     const db = new FakeDb();
-    expect((await listEntities(asDb(db), "ZA")).map((e) => e.name)).toEqual(["Oboya Horticulture"]);
-    expect((await listEntities(asDb(db), "BR")).map((e) => e.name)).toEqual(["Oboya Horticulture", "Oboya Horticultura"]);
+    db.tables.crm_entities.push({ id: "00000000-0000-4000-8000-000000000204", name: "Inactive Co", country_code: null, default_currency: "USD", active: false, sort_order: 5 });
+    expect((await listEntities(asDb(db), "ZA")).map((e) => e.name)).toEqual(["Oboya Horticulture", "Oboya Horticultura"]);
+    expect((await listEntities(asDb(db), "BR")).map((e) => e.name)).toEqual(["Oboya Horticultura", "Oboya Horticulture"]);
+    // a company registered in Brazil can sell into South Africa
+    const r = await send(db, { entityId: ENTITY_BR });
+    expect(r.status).toBe(201);
+    expect(db.tables.crm_opportunities[0]).toMatchObject({ entity_id: ENTITY_BR, currency: "BRL" });
   });
 
   it("pages the accounts of one country only, with the status Atlas shows", async () => {
