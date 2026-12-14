@@ -145,11 +145,11 @@
     }
   },
   "event": {
-    "label": "活动",
-    "standalone": "无活动",
-    "choose": "选择活动",
-    "createNew": "新建活动",
-    "quickCreateTitle": "创建活动"
+    "label": "展会活动",
+    "standalone": "不关联展会活动",
+    "choose": "选择展会活动",
+    "createNew": "新建展会活动",
+    "quickCreateTitle": "创建展会活动"
   },
   "commit": {
     "save": "保存",
@@ -158,7 +158,7 @@
     "openAccount": "打开客户",
     "openContact": "打开联系人",
     "openLead": "打开线索",
-    "openEvent": "打开活动",
+    "openEvent": "打开展会活动",
     "nextCard": "下一张名片",
     "error": {
       "forbidden": "您无法使用此记录。",

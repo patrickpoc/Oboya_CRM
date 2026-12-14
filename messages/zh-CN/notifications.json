@@ -54,7 +54,7 @@
     },
     "lead_nominated": {
       "title": "已被推荐为线索负责人",
-      "body": "{by} 将 {name} 提名为线索{hasEvent, select, yes {(来自 {event})} other {}}。"
+      "body": "{by} 将 {name} 提名为线索{hasEvent, select, yes {(来自展会活动 {event})} other {}}。"
     }
   }
 }

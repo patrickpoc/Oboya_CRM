@@ -1,13 +1,13 @@
 {
-  "title": "活动",
-  "singular": "活动",
-  "description": "展会、交流会等活动，以及在每场活动中采集的联系人。",
+  "title": "展会活动",
+  "singular": "展会活动",
+  "description": "展会、交流会等活动，以及在每个展会活动中采集的联系人。",
   "list": {
-    "searchPlaceholder": "搜索活动",
-    "empty": "暂无活动。",
-    "emptyFiltered": "没有符合这些筛选条件的活动。",
-    "count": "{count, plural, other {# 场活动}}",
-    "new": "新建活动",
+    "searchPlaceholder": "搜索展会活动",
+    "empty": "暂无展会活动。",
+    "emptyFiltered": "没有符合这些筛选条件的展会活动。",
+    "count": "{count, plural, other {# 个展会活动}}",
+    "new": "新建展会活动",
     "filterType": "类型",
     "filterPeriod": "时间段",
     "period": {
@@ -35,19 +35,19 @@
     "other": "其他"
   },
   "form": {
-    "createTitle": "新建活动",
-    "editTitle": "编辑活动",
+    "createTitle": "新建展会活动",
+    "editTitle": "编辑展会活动",
     "save": "保存",
     "cancel": "取消",
-    "saved": "活动已保存。",
-    "deleted": "活动已删除。",
-    "confirmDelete": "删除此活动？已采集的记录将保留。"
+    "saved": "展会活动已保存。",
+    "deleted": "展会活动已删除。",
+    "confirmDelete": "删除此展会活动？已采集的记录将保留。"
   },
   "detail": {
     "overview": "概览",
     "members": "已采集记录",
-    "captureMore": "为此活动采集联系人",
-    "noMembers": "此活动尚未采集任何内容。",
+    "captureMore": "为此展会活动采集联系人",
+    "noMembers": "此展会活动尚未采集任何内容。",
     "capturedBy": "采集人",
     "capturedAt": "采集时间",
     "lastActivity": "最近活动",
@@ -57,16 +57,16 @@
       "account": "客户",
       "contact": "联系人"
     },
-    "unlink": "从活动中移除",
-    "confirmUnlink": "将此记录从活动中移除？记录本身将保留。"
+    "unlink": "从展会活动中移除",
+    "confirmUnlink": "将此记录从展会活动中移除？记录本身将保留。"
   },
   "recordCard": {
-    "title": "活动",
-    "empty": "未在任何活动中采集。"
+    "title": "展会活动",
+    "empty": "未在任何展会活动中采集。"
   },
   "errors": {
-    "notFound": "未找到该活动。",
-    "forbidden": "您无权访问此活动。",
+    "notFound": "未找到该展会活动。",
+    "forbidden": "您无权访问此展会活动。",
     "datesOrder": "结束日期不能早于开始日期。"
   }
 }
