@@ -1,0 +1,82 @@
+{
+  "title": "Account pool",
+  "description": "Accounts returned after a period without activity. Claim one to become its owner.",
+  "tabs": { "available": "Available", "requests": "Reclaim requests" },
+  "columns": {
+    "name": "Account",
+    "country": "Country",
+    "entities": "Group companies",
+    "segment": "Segment",
+    "formerOwner": "Former owner",
+    "pooledAt": "In pool since",
+    "lastActivity": "Last activity",
+    "requester": "Requested by",
+    "reason": "Reason",
+    "status": "Status",
+    "requestedAt": "Requested"
+  },
+  "empty": {
+    "available": "No accounts in the pool.",
+    "requests": "No reclaim requests."
+  },
+  "actions": {
+    "claim": "Claim",
+    "requestReclaim": "Request reclaim",
+    "assign": "Assign",
+    "approve": "Approve",
+    "reject": "Reject",
+    "cancelRequest": "Cancel request"
+  },
+  "claim": {
+    "confirmTitle": "Claim this account?",
+    "confirmBody": "You will become the owner of {name}.",
+    "transferNote": "The former owner's contacts and open opportunities on this account move to you.",
+    "success": "You now own {name}."
+  },
+  "request": {
+    "title": "Request reclaim",
+    "reasonLabel": "Why should you get this account back?",
+    "reasonPlaceholder": "Explain the context for your manager",
+    "submitted": "Request sent to your manager.",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    }
+  },
+  "decide": {
+    "title": "Review request",
+    "noteLabel": "Note (optional)",
+    "approved": "{name} was assigned to the requester.",
+    "rejected": "Request for {name} rejected."
+  },
+  "assign": {
+    "title": "Assign account",
+    "userLabel": "New owner",
+    "success": "{name} assigned to {user}."
+  },
+  "banner": {
+    "warning": "No recent activity. This account returns to the account pool on {date} unless you log activity.",
+    "pooled": "This account is in the account pool since {date}.",
+    "locked": "You cannot reclaim this account until {date} without management approval."
+  },
+  "record": {
+    "lastActivity": "Last activity",
+    "releaseOn": "Returns to pool on",
+    "poolOwner": "Account pool"
+  },
+  "errors": {
+    "notInPool": "This account is no longer in the pool.",
+    "reclaimLocked": "You cannot reclaim this account until {date} without management approval.",
+    "requestPending": "You already have a pending request for this account.",
+    "notAllowed": "You are not allowed to do this.",
+    "rateLimited": "Too many attempts. Try again in a moment.",
+    "notLocked": "This account has no active reclaim lock.",
+    "requestNotPending": "This request has already been decided or cancelled.",
+    "invalidOwner": "Choose an active user to assign this account to.",
+    "invalidReason": "Enter a reason for the request.",
+    "invalidDecision": "Choose approve or reject."
+  }
+}

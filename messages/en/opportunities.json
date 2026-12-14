@@ -15,6 +15,7 @@
     "amount": "Amount",
     "currency": "Currency",
     "closeDate": "Close date",
+    "productCategory": "Product category",
     "leadSource": "Lead source",
     "entity": "Group company",
     "owner": "Owner",

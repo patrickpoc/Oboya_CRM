@@ -14,9 +14,18 @@
     "owner": "负责人",
     "description": "描述",
     "createdAt": "创建时间",
-    "updatedAt": "最后修改时间"
+    "updatedAt": "最后修改时间",
+    "locale": "语言",
+    "emailOptOut": "邮件退订",
+    "emailOptOutAt": "退订时间"
   },
   "related": {
     "opportunities": "商机"
+  },
+  "locales": {
+    "en": "英语",
+    "pt-BR": "葡萄牙语（巴西）",
+    "es": "西班牙语",
+    "zh-CN": "简体中文"
   }
 }

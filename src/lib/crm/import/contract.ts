@@ -84,6 +84,7 @@ export type ImportErrorCode =
   | "forbidden"
   | "constraint"
   | "duplicate"
+  | "pooled"
   | "failed";
 
 export type ImportRowResult = {

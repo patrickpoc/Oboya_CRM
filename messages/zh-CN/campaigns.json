@@ -1,0 +1,205 @@
+{
+  "title": "营销活动",
+  "description": "向已保存的受众发送新闻通讯、产品动态和促销信息，并使用每位联系人的语言。",
+  "new": "新建营销活动",
+  "singular": "营销活动",
+  "back": "返回营销活动",
+  "save": "保存草稿",
+  "saved": "已保存。",
+  "delete": "删除草稿",
+  "deleteConfirm": "删除此营销活动草稿？",
+  "count": "{count, plural, other {# 个营销活动}}",
+  "empty": {
+    "title": "暂无营销活动",
+    "description": "创建草稿，选择受众，为每种语言撰写一个模板，然后安排发送。"
+  },
+  "readOnly": "此营销活动不是草稿，无法再编辑。",
+  "howSending": {
+    "title": "发送方式",
+    "body": "邮件通过您自己的邮箱，以小批量限速方式发出。每日定时任务会自动发送队列。营销活动发送期间，如果此页面保持打开，系统还会每 30 秒处理一次队列，您也可以点击“立即处理”。"
+  },
+  "kinds": {
+    "newsletter": "新闻通讯",
+    "product_info": "产品资讯",
+    "campaign": "营销活动",
+    "promotion": "促销"
+  },
+  "status": {
+    "draft": "草稿",
+    "scheduled": "已排期",
+    "sending": "发送中",
+    "sent": "已发送",
+    "cancelled": "已取消",
+    "failed": "失败"
+  },
+  "fields": {
+    "name": "名称",
+    "kind": "类型",
+    "sender": "发送邮箱",
+    "scheduledAt": "计划发送时间",
+    "batchSize": "批次大小",
+    "sendInterval": "邮件间隔（毫秒）",
+    "audience": "受众",
+    "sent": "已发送",
+    "failed": "失败",
+    "skipped": "已跳过",
+    "createdBy": "创建人",
+    "details": "详情",
+    "advanced": "限速设置",
+    "notScheduled": "未排期",
+    "choose": "选择邮箱"
+  },
+  "segment": {
+    "title": "受众",
+    "countries": "国家（ISO 代码，以逗号分隔）",
+    "clientCategories": "客户类别",
+    "industries": "行业",
+    "accountTypes": "客户类型",
+    "productInterests": "产品意向",
+    "languages": "联系人语言",
+    "any": "不限",
+    "clear": "清除筛选",
+    "visibilityHint": "仅包含您有权查看的联系人。如需覆盖全部联系人，请联系管理员开通“全部”可见范围。"
+  },
+  "audience": {
+    "title": "受众预览",
+    "count": "{count, plural, =0 {无收件人} other {# 位收件人}}",
+    "byLanguage": "按语言",
+    "excluded": "已排除",
+    "noEmail": "无邮箱：{count}",
+    "optOut": "已退订：{count}",
+    "suppressed": "已屏蔽：{count}",
+    "sample": "示例",
+    "empty": "没有联系人符合这些筛选条件。",
+    "tooLarge": "受众超过 20,000 位收件人的上限，请缩小筛选范围。",
+    "loading": "正在统计...",
+    "failed": "无法统计受众。"
+  },
+  "templates": {
+    "title": "模板",
+    "subject": "主题",
+    "preheader": "预览文字",
+    "body": "正文",
+    "bodyHint": "带简单格式的纯文本。产品卡片会添加在正文下方。",
+    "mergeFields": "合并字段：{fields}",
+    "missingUsesEnglish": "此语言没有模板，使用该语言的联系人将收到英文模板。",
+    "englishRequired": "排期前必须有英文模板。",
+    "unknownFields": "未知的合并字段：{fields}",
+    "locales": {
+      "en": "英语",
+      "pt-BR": "葡萄牙语（巴西）",
+      "es": "西班牙语",
+      "zh-CN": "简体中文"
+    }
+  },
+  "products": {
+    "title": "产品卡片",
+    "add": "添加产品",
+    "remove": "移除",
+    "search": "搜索产品",
+    "inactive": "已停用的产品（发送时将跳过）",
+    "empty": "没有产品卡片。",
+    "none": "未找到产品。"
+  },
+  "preview": {
+    "title": "预览",
+    "asLanguage": "预览语言",
+    "sampleName": "Alex",
+    "sampleAccount": "示例农场",
+    "entity": "Oboya 集团"
+  },
+  "test": {
+    "title": "发送测试",
+    "description": "通过您自己的邮箱，将所选模板发送到最多 5 个地址。不会记录任何收件人。",
+    "recipients": "地址（以逗号分隔）",
+    "send": "发送测试",
+    "sent": "测试邮件已发送。",
+    "rateLimited": "测试次数过多，请等待几分钟后再试。",
+    "saveFirst": "请先保存营销活动，再发送测试。"
+  },
+  "schedule": {
+    "title": "发送",
+    "now": "立即发送",
+    "at": "定时发送",
+    "confirm": "安排营销活动",
+    "confirmBody": "将发送给 {count, plural, other {# 位收件人}}。确认后，收件人名单即被锁定。",
+    "cancel": "取消发送",
+    "cancelled": "营销活动已取消。",
+    "scheduled": "营销活动已排期。",
+    "processNow": "立即处理",
+    "processed": "队列已处理。",
+    "progress": "已处理 {sent} / {total}",
+    "date": "日期和时间",
+    "needSender": "请先选择发送邮箱。",
+    "needEnglish": "请先添加英文模板。"
+  },
+  "log": {
+    "title": "收件人记录",
+    "open": "收件人记录",
+    "status": "状态",
+    "email": "邮箱",
+    "language": "语言",
+    "sentAt": "发送时间",
+    "error": "错误",
+    "attempts": "尝试次数",
+    "export": "导出 CSV",
+    "filterAll": "全部状态",
+    "empty": "暂无收件人。"
+  },
+  "recipientStatus": {
+    "queued": "排队中",
+    "sending": "发送中",
+    "sent": "已发送",
+    "failed": "失败",
+    "skipped_suppressed": "已跳过（已屏蔽）",
+    "skipped_opt_out": "已跳过（已退订）"
+  },
+  "suppressions": {
+    "title": "屏蔽名单",
+    "open": "屏蔽名单",
+    "description": "永远不会收到营销活动邮件的地址，例如已退订的人。",
+    "add": "添加地址",
+    "email": "邮箱",
+    "reason": "原因",
+    "date": "添加时间",
+    "remove": "移除",
+    "removeConfirm": "将 {email} 从屏蔽名单中移除？之后该地址可再次收到营销活动邮件。",
+    "empty": "屏蔽名单为空。",
+    "reasons": {
+      "unsubscribe": "已退订",
+      "bounce": "退信",
+      "complaint": "投诉",
+      "manual": "手动添加"
+    }
+  },
+  "footer": {
+    "unsubscribe": "退订",
+    "reason": "您收到这封邮件，是因为您是我们集团的联系人。"
+  },
+  "unsubscribe": {
+    "title": "退订",
+    "confirm": "您是否希望不再接收我们的营销邮件？",
+    "button": "退订",
+    "done": "您已成功退订，今后不会再收到我们的营销邮件。",
+    "invalid": "此退订链接无效。"
+  },
+  "errors": {
+    "noSender": "请选择发送邮箱。",
+    "notDraft": "只有草稿可以编辑。",
+    "saveFailed": "无法保存营销活动。",
+    "sendFailed": "无法发送营销活动。",
+    "name": "请输入营销活动名称。",
+    "campaign_not_draft": "只有草稿可以编辑。",
+    "en_template_required": "必须提供英文模板。",
+    "sender_required": "请选择发送邮箱。",
+    "audience_empty": "受众为空。",
+    "audience_too_large": "受众超过 20,000 位收件人的上限。",
+    "sender_not_allowed": "请使用您自己的邮箱。",
+    "invalid_schedule": "请选择一个未来的日期。",
+    "campaign_not_cancellable": "此营销活动已无法取消。",
+    "invalid_segment": "受众筛选条件无效。",
+    "record_not_found": "此记录已不存在。",
+    "campaign_not_active": "此营销活动当前未在发送。",
+    "suppression_protected": "已退订或投诉的地址不能从名单中移除。"
+  }
+}

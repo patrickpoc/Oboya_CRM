@@ -82,7 +82,10 @@
     "audit_logs": "审计日志",
     "automation": "自动化",
     "products": "产品(编辑 = 立即同步)",
-    "setup_import": "设置：数据导入（创建 = 可导入；需要“全部记录”可见范围）"
+    "setup_import": "设置：数据导入（创建 = 可导入；需要“全部记录”可见范围）",
+    "account_pool": "客户公海（查看 = 查看公海，创建 = 认领或申请，编辑 = 审批和分配）",
+    "events": "活动与联系人采集（创建 = 采集联系人并添加活动）",
+    "campaigns": "邮件营销活动（仅限超级管理员）"
   },
   "landing": {
     "title": "设置",
@@ -336,7 +339,9 @@
       "segment": "细分市场",
       "industry": "行业",
       "loss_reason": "输单原因",
-      "tag": "标签"
+      "tag": "标签",
+      "product_category": "产品类别",
+      "product_interest": "产品意向"
     },
     "label": "标签",
     "value": "存储值",

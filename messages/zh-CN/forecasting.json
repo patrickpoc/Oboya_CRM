@@ -1,0 +1,79 @@
+{
+  "title": "销售预测",
+  "description": "按预计成交月份显示未来 12 个月的进行中商机。",
+  "filters": {
+    "owner": "负责人",
+    "allOwners": "全部负责人",
+    "mine": "我的",
+    "team": "团队",
+    "allTeams": "全部团队",
+    "entity": "公司",
+    "allEntities": "全部公司",
+    "pipeline": "销售管道",
+    "allPipelines": "全部销售管道",
+    "category": "类别",
+    "allCategories": "全部类别",
+    "uncategorized": "未分类",
+    "reset": "重置筛选"
+  },
+  "view": {
+    "groupBy": "分组方式",
+    "groupNone": "不分组",
+    "groupCategory": "产品类别",
+    "metric": "指标",
+    "total": "合计",
+    "weighted": "加权"
+  },
+  "summary": {
+    "total": "12 个月合计",
+    "weighted": "加权",
+    "count": "进行中商机",
+    "overdue": "已逾期",
+    "overdueHint": "进行中，预计成交日期早于本月：{count}（{amount}）",
+    "undated": "无预计成交日期",
+    "undatedHint": "没有预计成交日期的进行中商机：{count}",
+    "truncated": "结果过大：仅统计了前若干行，因此合计可能不完整。",
+    "missingRates": "缺少{currencies}的汇率。这些金额未计入合计。",
+    "noFx": "尚未设置汇率，因此图表显示的是商机数量。"
+  },
+  "chart": {
+    "title": "按成交月份的预测",
+    "amountIn": "金额单位：{currency}",
+    "countTitle": "按成交月份的商机数",
+    "total": "合计",
+    "weighted": "加权",
+    "opportunities": "商机",
+    "month": "月份",
+    "other": "其他",
+    "uncategorized": "未分类",
+    "empty": "此期间没有进行中的商机预计成交。",
+    "tableCaption": "按成交月份的进行中商机",
+    "selectMonth": "显示{month}：{value}",
+    "monthsNav": "成交月份"
+  },
+  "drilldown": {
+    "title": "{month}预计成交的商机",
+    "close": "关闭",
+    "count": "{count, plural, other {# 个商机}}",
+    "empty": "没有符合该月份和筛选条件的商机。",
+    "openInList": "在列表中打开",
+    "restricted": "受限",
+    "truncated": "按金额从大到小显示前 {shown} 个，共 {total} 个。",
+    "fields": {
+      "name": "商机",
+      "account": "客户",
+      "owner": "负责人",
+      "stage": "阶段",
+      "probability": "概率",
+      "amount": "金额",
+      "converted": "折算后",
+      "weighted": "加权",
+      "closeDate": "预计成交日期",
+      "category": "类别"
+    }
+  },
+  "errors": {
+    "load": "无法加载销售预测。",
+    "retry": "重试"
+  }
+}

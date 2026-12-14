@@ -82,7 +82,10 @@
     "audit_logs": "Log de auditoria",
     "automation": "Automação",
     "products": "Produtos (Editar = Sincronizar agora)",
-    "setup_import": "Configuração: Importação de dados (Criar = pode importar; exige visibilidade de Todos os registros)"
+    "setup_import": "Configuração: Importação de dados (Criar = pode importar; exige visibilidade de Todos os registros)",
+    "account_pool": "Pool de contas (Ver = ver o pool, Criar = retomar ou solicitar, Editar = aprovar e atribuir)",
+    "events": "Eventos e captura de contatos (Criar = capturar contatos e adicionar eventos)",
+    "campaigns": "Campanhas de e-mail (somente superadministrador)"
   },
   "landing": {
     "title": "Configuração",
@@ -336,7 +339,9 @@
       "segment": "Segmento",
       "industry": "Setor",
       "loss_reason": "Motivo da perda",
-      "tag": "Tags"
+      "tag": "Tags",
+      "product_category": "Categoria de produto",
+      "product_interest": "Interesse em produto"
     },
     "label": "Rótulo",
     "value": "Valor armazenado",

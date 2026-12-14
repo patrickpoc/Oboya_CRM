@@ -35,6 +35,26 @@
     "lead_assigned": {
       "title": "Nuevo lead asignado a ti",
       "body": "{name} te fue asignado."
+    },
+    "account_inactivity_warning": {
+      "title": "La cuenta volverá al pool",
+      "body": "{name} no ha tenido actividad. Volverá al pool de cuentas el {date} salvo que registre actividad."
+    },
+    "account_released": {
+      "title": "Cuenta devuelta al pool",
+      "body": "{name} estuvo {months} meses sin actividad y volvió al pool de cuentas."
+    },
+    "account_reclaim_requested": {
+      "title": "Solicitud de recuperación pendiente de decisión",
+      "body": "{requester} ha pedido recuperar {name}."
+    },
+    "account_reclaim_decided": {
+      "title": "Solicitud de recuperación resuelta",
+      "body": "{decision, select, approve {Su solicitud para recuperar {name} fue aprobada.} reject {Su solicitud para recuperar {name} fue rechazada.} other {Su solicitud para {name} fue actualizada.}}"
+    },
+    "lead_nominated": {
+      "title": "Lead propuesto",
+      "body": "{by} nominó a {name} como lead{hasEvent, select, yes { en {event}} other {}}."
     }
   }
 }

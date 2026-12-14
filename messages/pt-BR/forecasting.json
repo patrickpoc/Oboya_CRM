@@ -1,0 +1,79 @@
+{
+  "title": "Previsão de vendas",
+  "description": "Oportunidades em aberto por mês previsto de fechamento nos próximos 12 meses.",
+  "filters": {
+    "owner": "Proprietário",
+    "allOwners": "Todos os proprietários",
+    "mine": "Minhas",
+    "team": "Equipe",
+    "allTeams": "Todas as equipes",
+    "entity": "Empresa",
+    "allEntities": "Todas as empresas",
+    "pipeline": "Pipeline",
+    "allPipelines": "Todos os pipelines",
+    "category": "Categoria",
+    "allCategories": "Todas as categorias",
+    "uncategorized": "Sem categoria",
+    "reset": "Limpar filtros"
+  },
+  "view": {
+    "groupBy": "Agrupar por",
+    "groupNone": "Nenhum",
+    "groupCategory": "Categoria de produto",
+    "metric": "Métrica",
+    "total": "Total",
+    "weighted": "Ponderado"
+  },
+  "summary": {
+    "total": "Total em 12 meses",
+    "weighted": "Ponderado",
+    "count": "Oportunidades em aberto",
+    "overdue": "Atrasadas",
+    "overdueHint": "Em aberto, com data de fechamento anterior a este mês: {count} ({amount})",
+    "undated": "Sem data de fechamento",
+    "undatedHint": "Oportunidades em aberto sem data de fechamento: {count}",
+    "truncated": "Resultado muito grande: apenas as primeiras linhas foram contadas, então os totais podem estar incompletos.",
+    "missingRates": "Sem taxa de câmbio para {currencies}. Esses valores ficam fora dos totais.",
+    "noFx": "Não há taxas de câmbio configuradas, por isso o gráfico mostra o número de oportunidades."
+  },
+  "chart": {
+    "title": "Previsão por mês de fechamento",
+    "amountIn": "Valores em {currency}",
+    "countTitle": "Oportunidades por mês de fechamento",
+    "total": "Total",
+    "weighted": "Ponderado",
+    "opportunities": "Oportunidades",
+    "month": "Mês",
+    "other": "Outras",
+    "uncategorized": "Sem categoria",
+    "empty": "Nenhuma oportunidade em aberto fecha neste período.",
+    "tableCaption": "Oportunidades em aberto por mês de fechamento",
+    "selectMonth": "Mostrar {month}: {value}",
+    "monthsNav": "Meses de fechamento"
+  },
+  "drilldown": {
+    "title": "Oportunidades que fecham em {month}",
+    "close": "Fechar",
+    "count": "{count, plural, one {# oportunidade} other {# oportunidades}}",
+    "empty": "Nenhuma oportunidade corresponde a este mês e a estes filtros.",
+    "openInList": "Abrir na lista",
+    "restricted": "Restrito",
+    "truncated": "Exibindo as primeiras {shown} de {total}, dos maiores valores para os menores.",
+    "fields": {
+      "name": "Oportunidade",
+      "account": "Conta",
+      "owner": "Proprietário",
+      "stage": "Etapa",
+      "probability": "Probabilidade",
+      "amount": "Valor",
+      "converted": "Convertido",
+      "weighted": "Ponderado",
+      "closeDate": "Data de fechamento",
+      "category": "Categoria"
+    }
+  },
+  "errors": {
+    "load": "Não foi possível carregar a previsão.",
+    "retry": "Tentar novamente"
+  }
+}

@@ -35,6 +35,26 @@
     "lead_assigned": {
       "title": "Novo lead atribuído a você",
       "body": "{name} foi atribuído a você."
+    },
+    "account_inactivity_warning": {
+      "title": "A conta vai voltar ao pool",
+      "body": "{name} está sem atividade. Ela volta ao pool de contas em {date}, a menos que você registre atividade."
+    },
+    "account_released": {
+      "title": "Conta devolvida ao pool",
+      "body": "{name} ficou {months} meses sem atividade e voltou ao pool de contas."
+    },
+    "account_reclaim_requested": {
+      "title": "Solicitação de retomada aguarda decisão",
+      "body": "{requester} pediu para retomar {name}."
+    },
+    "account_reclaim_decided": {
+      "title": "Solicitação de retomada decidida",
+      "body": "{decision, select, approve {Sua solicitação para retomar {name} foi aprovada.} reject {Sua solicitação para retomar {name} foi rejeitada.} other {Sua solicitação para {name} foi atualizada.}}"
+    },
+    "lead_nominated": {
+      "title": "Lead indicado",
+      "body": "{by} indicou {name} como lead{hasEvent, select, yes { em {event}} other {}}."
     }
   }
 }

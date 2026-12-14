@@ -81,6 +81,9 @@
     "setup_lead_assignment": "Setup: Lead assignment",
     "audit_logs": "Audit log",
     "automation": "Automation",
+    "account_pool": "Account pool (View = see pool, Create = claim or request, Edit = approve and assign)",
+    "events": "Events and contact capture (Create = capture contacts and add events)",
+    "campaigns": "Mail campaigns (super admin only)",
     "products": "Products (Edit = Sync now)",
     "setup_import": "Setup: Data import (Create = may import; needs All-records visibility)"
   },
@@ -336,7 +339,9 @@
       "segment": "Segment",
       "industry": "Industry",
       "loss_reason": "Loss reason",
-      "tag": "Tags"
+      "tag": "Tags",
+      "product_category": "Product category",
+      "product_interest": "Product interest"
     },
     "label": "Label",
     "value": "Stored value",

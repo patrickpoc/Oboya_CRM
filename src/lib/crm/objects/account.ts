@@ -81,6 +81,14 @@ export const accountConfig: RecordConfig = {
       picklist: { kind: "picklist", picklist: "industry" },
       sortable: true,
     },
+    {
+      key: "product_interests",
+      labelKey: "fields.productInterests",
+      type: "multipicklist",
+      picklist: { kind: "picklist", picklist: "product_interest" },
+      filterable: true,
+      wide: true,
+    },
     { key: "phone", labelKey: "fields.phone", type: "phone", searchable: true },
     { key: "email", labelKey: "fields.email", type: "email", searchable: true },
     { key: "website", labelKey: "fields.website", type: "url", searchable: true },
@@ -102,6 +110,10 @@ export const accountConfig: RecordConfig = {
       sortable: true,
     },
     { key: "updated_at", labelKey: "fields.updatedAt", type: "datetime", editable: false, sortable: true },
+    { key: "pooled_at", labelKey: "fields.pooledAt", type: "datetime", editable: false, hideInDetails: true },
+    // Read from crm_account_inactivity (see repositories/virtual-fields.ts); the clock mirrors account-pool/clock.ts.
+    { key: "last_activity_at", labelKey: "fields.lastActivity", type: "datetime", virtual: true, editable: false },
+    { key: "release_on", labelKey: "fields.releaseOn", type: "datetime", virtual: true, editable: false },
   ],
   highlights: ["type", "primary_entity", "country_code"],
   listColumns: ["name", "type", "country_code", "segment", "entities", "owner_id", "created_at"],
@@ -128,4 +140,6 @@ export const accountConfig: RecordConfig = {
     { key: "delete", labelKey: "delete", permission: "delete", kind: "delete", icon: Trash2 },
   ],
   timeline: true,
+  // A pooled account (owner_id null) changes only through the pool RPCs (claim / assign).
+  readOnly: (row) => Boolean(row.pooled_at),
 };

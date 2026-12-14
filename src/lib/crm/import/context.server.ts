@@ -35,6 +35,8 @@ export async function loadImportContext(
       .from("crm_accounts")
       .select("id, name, phone, email, website, external_ref")
       .is("deleted_at", null)
+      // Pooled accounts are claimed through the account pool, never matched/merged by an import.
+      .is("pooled_at", null)
       .order("id")
       .range(from, from + PAGE - 1)
       .returns<AccountRow[]>();

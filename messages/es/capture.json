@@ -1,0 +1,189 @@
+{
+  "title": "Captura de contactos",
+  "description": "Escanee tarjetas de visita, logotipos o páginas de directorios, revise los datos y guárdelos en el CRM.",
+  "intake": {
+    "takePhoto": "Tomar foto",
+    "uploadImages": "Subir imágenes",
+    "pasteText": "Pegar texto",
+    "pasteTextPlaceholder": "Pegue el texto de una tarjeta o de una página de directorio",
+    "modeSingle": "Tarjeta única",
+    "modeBatch": "Lote",
+    "modeDirectory": "Página de directorio",
+    "languages": "Idiomas de reconocimiento",
+    "languageChinese": "Chino",
+    "prepareOffline": "Preparar el reconocimiento sin conexión",
+    "preparing": "Descargando datos de idioma...",
+    "prepared": "Listo para funcionar sin conexión.",
+    "unsupportedFile": "Este archivo no es una imagen.",
+    "fileTooLarge": "Esta imagen supera los 15 MB.",
+    "tooMany": "Demasiadas imágenes a la vez."
+  },
+  "ocr": {
+    "loading": "Cargando el reconocimiento de texto...",
+    "recognizing": "Leyendo la imagen...",
+    "progress": "{percent}%",
+    "failed": "No se pudo leer esta imagen.",
+    "retry": "Reintentar",
+    "noText": "No se encontró texto en esta imagen."
+  },
+  "queue": {
+    "title": "Cola",
+    "count": "{count, plural, one {# elemento} other {# elementos}}",
+    "remove": "Quitar",
+    "saveAllReady": "Guardar todos los listos",
+    "status": {
+      "pending": "En espera",
+      "reading": "Leyendo",
+      "review": "Por revisar",
+      "ready": "Listo",
+      "saving": "Guardando",
+      "saved": "Guardado",
+      "error": "Error"
+    }
+  },
+  "fields": {
+    "firstName": "Nombre",
+    "lastName": "Apellidos",
+    "title": "Cargo",
+    "company": "Empresa",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "mobile": "Móvil",
+    "website": "Sitio web",
+    "street": "Calle",
+    "city": "Ciudad",
+    "state": "Provincia/Estado",
+    "postalCode": "Código postal",
+    "country": "País",
+    "registration": "Número de registro",
+    "rawText": "Texto reconocido",
+    "confidenceLow": "Compruebe este valor"
+  },
+  "atlas": {
+    "title": "Oboya Atlas",
+    "notConfigured": "Atlas no está configurado para este país.",
+    "unavailable": "Atlas no está disponible en este momento.",
+    "searching": "Buscando en Atlas...",
+    "noResults": "No se encontró ninguna empresa en Atlas.",
+    "exact": "Coincidencia exacta",
+    "similar": "Similar",
+    "reason": {
+      "registration": "Mismo número de registro",
+      "domain": "Mismo sitio web",
+      "name": "Nombre similar"
+    },
+    "select": "Seleccionar",
+    "selected": "Seleccionada",
+    "noneOfThese": "Ninguna de estas",
+    "openInAtlas": "Abrir en Atlas",
+    "skip": "Omitir Atlas",
+    "create": {
+      "title": "Añadir a Atlas",
+      "segment": "Segmento",
+      "activity": "Actividad",
+      "place": "Municipio",
+      "submit": "Añadir a Atlas",
+      "created": "Empresa añadida a Atlas.",
+      "exists": "Esta empresa ya existe en Atlas."
+    },
+    "searchAgain": "Buscar de nuevo",
+    "change": "Cambiar",
+    "skipped": "Atlas omitido para esta tarjeta.",
+    "backToResults": "Volver a los resultados",
+    "errors": {
+      "not_configured": "Atlas no está configurado para este país.",
+      "unauthorized": "Atlas rechazó la solicitud.",
+      "wrong_country": "Atlas no cubre este país.",
+      "crm_off": "El CRM de Atlas está desactivado para este país.",
+      "rate_limited": "Demasiadas solicitudes a Atlas, espere un momento e inténtelo de nuevo.",
+      "invalid_response": "Atlas devolvió una respuesta inesperada.",
+      "unavailable": "Atlas no está disponible en este momento.",
+      "exists": "Esta empresa ya existe en Atlas.",
+      "name_required": "Se requiere el nombre de la empresa.",
+      "bad_cnpj": "El CNPJ no es válido.",
+      "bad_cnae": "El código de actividad no es válido.",
+      "bad_municipality": "El municipio no es válido.",
+      "bad_phone": "El teléfono no es válido.",
+      "bad_segment": "El segmento no es válido.",
+      "busy": "Atlas está ocupado, inténtelo de nuevo en un momento.",
+      "capture_key_reused": "Esta tarjeta ya se envió a Atlas con datos distintos; inicie una nueva captura."
+    }
+  },
+  "crm": {
+    "title": "CRM",
+    "searching": "Comprobando el CRM...",
+    "accountMatches": "Cuentas",
+    "contactMatches": "Contactos",
+    "noMatches": "No se encontró ninguna cuenta ni contacto.",
+    "useExisting": "Usar este",
+    "createNew": "Crear nuevo",
+    "noContact": "Sin contacto",
+    "hiddenRecord": "Este registro ya existe en el CRM.",
+    "ownedBy": "Propietario: {name}",
+    "unowned": "Sin propietario activo",
+    "exactBlocks": "Este registro ya existe, por lo que no se puede crear uno nuevo.",
+    "confirmSimilar": "Es una empresa distinta",
+    "addNoteOnly": "Añadir solo una nota",
+    "noAccount": "Sin cuenta"
+  },
+  "owner": {
+    "title": "Propietario",
+    "self": "Seré el propietario",
+    "other": "Proponer a otro vendedor",
+    "pickUser": "Elija un vendedor",
+    "leadExplanation": "Se crea un lead para ese vendedor, a quien se le avisa.",
+    "notApplicable": "La cuenta ya tiene propietario.",
+    "currentOwner": "Propietario actual: {name}"
+  },
+  "comment": {
+    "label": "Comentario",
+    "placeholder": "Nota opcional",
+    "target": {
+      "contact": "Guardado como nota en el contacto",
+      "account": "Guardado como nota en la cuenta",
+      "lead": "Guardado como nota en el lead"
+    }
+  },
+  "event": {
+    "label": "Evento",
+    "standalone": "Sin evento",
+    "choose": "Elija un evento",
+    "createNew": "Nuevo evento",
+    "quickCreateTitle": "Crear evento"
+  },
+  "commit": {
+    "save": "Guardar",
+    "saving": "Guardando...",
+    "saved": "Guardado.",
+    "openAccount": "Abrir cuenta",
+    "openContact": "Abrir contacto",
+    "openLead": "Abrir lead",
+    "openEvent": "Abrir evento",
+    "nextCard": "Siguiente tarjeta",
+    "error": {
+      "forbidden": "No puede usar este registro.",
+      "exists": "Este registro ya existe.",
+      "bad_nominee": "Este vendedor no puede recibirlo.",
+      "owner_taken": "Esta cuenta ya tiene propietario.",
+      "rate_limited": "Demasiadas solicitudes. Inténtelo de nuevo en un momento.",
+      "validation": "Revise el formulario.",
+      "unavailable": "No se pudo guardar. Inténtelo de nuevo.",
+      "not_configured": "Atlas no está configurado para este país."
+    },
+    "accountPool": "Esta cuenta está en el pool. Reclámela desde el Pool de cuentas."
+  },
+  "review": {
+    "blocked": {
+      "atlasPending": "Elija una empresa en Atlas, añádala u omita Atlas primero.",
+      "matching": "Comprobando el CRM...",
+      "nothing": "Elija una cuenta o un contacto para guardar.",
+      "company": "Introduzca el nombre de la empresa.",
+      "country": "Introduzca el código de país de 2 letras.",
+      "lastName": "Introduzca los apellidos del contacto.",
+      "exactAccount": "Esta cuenta ya existe. Úsela en lugar de crear una nueva.",
+      "confirmSimilar": "Confirme que es una empresa distinta o use la existente.",
+      "exactContact": "Este contacto ya existe. Úselo para añadir solo una nota.",
+      "nominee": "Elija el vendedor que será el propietario."
+    }
+  }
+}

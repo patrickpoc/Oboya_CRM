@@ -1,0 +1,189 @@
+{
+  "title": "联系人采集",
+  "description": "扫描名片、标志或名录页面，核对数据后保存到 CRM。",
+  "intake": {
+    "takePhoto": "拍照",
+    "uploadImages": "上传图片",
+    "pasteText": "粘贴文本",
+    "pasteTextPlaceholder": "粘贴名片或名录页面的文字",
+    "modeSingle": "单张名片",
+    "modeBatch": "批量",
+    "modeDirectory": "名录页面",
+    "languages": "识别语言",
+    "languageChinese": "中文",
+    "prepareOffline": "准备离线识别",
+    "preparing": "正在下载语言数据...",
+    "prepared": "已可离线使用。",
+    "unsupportedFile": "该文件不是图片。",
+    "fileTooLarge": "该图片超过 15 MB。",
+    "tooMany": "一次上传的图片过多。"
+  },
+  "ocr": {
+    "loading": "正在加载文字识别...",
+    "recognizing": "正在读取图片...",
+    "progress": "{percent}%",
+    "failed": "无法读取该图片。",
+    "retry": "重试",
+    "noText": "该图片中未找到文字。"
+  },
+  "queue": {
+    "title": "队列",
+    "count": "{count, plural, other {# 项}}",
+    "remove": "移除",
+    "saveAllReady": "保存全部就绪项",
+    "status": {
+      "pending": "等待中",
+      "reading": "读取中",
+      "review": "待核对",
+      "ready": "就绪",
+      "saving": "保存中",
+      "saved": "已保存",
+      "error": "错误"
+    }
+  },
+  "fields": {
+    "firstName": "名",
+    "lastName": "姓",
+    "title": "职位",
+    "company": "公司",
+    "email": "邮箱",
+    "phone": "电话",
+    "mobile": "手机",
+    "website": "网站",
+    "street": "街道",
+    "city": "城市",
+    "state": "省/州",
+    "postalCode": "邮政编码",
+    "country": "国家",
+    "registration": "注册号",
+    "rawText": "识别文本",
+    "confidenceLow": "请核对此值"
+  },
+  "atlas": {
+    "title": "Oboya Atlas",
+    "notConfigured": "此国家尚未配置 Atlas。",
+    "unavailable": "Atlas 暂时不可用。",
+    "searching": "正在搜索 Atlas...",
+    "noResults": "在 Atlas 中未找到公司。",
+    "exact": "完全匹配",
+    "similar": "相似",
+    "reason": {
+      "registration": "注册号相同",
+      "domain": "网站相同",
+      "name": "名称相似"
+    },
+    "select": "选择",
+    "selected": "已选择",
+    "noneOfThese": "都不是",
+    "openInAtlas": "在 Atlas 中打开",
+    "skip": "跳过 Atlas",
+    "create": {
+      "title": "添加到 Atlas",
+      "segment": "细分市场",
+      "activity": "经营范围",
+      "place": "市/区",
+      "submit": "添加到 Atlas",
+      "created": "公司已添加到 Atlas。",
+      "exists": "该公司已存在于 Atlas 中。"
+    },
+    "searchAgain": "重新搜索",
+    "change": "更改",
+    "skipped": "此名片已跳过 Atlas。",
+    "backToResults": "返回结果",
+    "errors": {
+      "not_configured": "此国家/地区尚未配置 Atlas。",
+      "unauthorized": "Atlas 拒绝了该请求。",
+      "wrong_country": "Atlas 不覆盖此国家/地区。",
+      "crm_off": "此国家/地区已关闭 Atlas CRM。",
+      "rate_limited": "对 Atlas 的请求过多,请稍候再试。",
+      "invalid_response": "Atlas 返回了意外的响应。",
+      "unavailable": "Atlas 当前不可用。",
+      "exists": "该公司已存在于 Atlas。",
+      "name_required": "请填写公司名称。",
+      "bad_cnpj": "CNPJ 无效。",
+      "bad_cnae": "活动代码无效。",
+      "bad_municipality": "市镇无效。",
+      "bad_phone": "电话号码无效。",
+      "bad_segment": "细分市场无效。",
+      "busy": "Atlas 正忙,请稍后再试。",
+      "capture_key_reused": "此名片已用不同的信息发送到 Atlas;请重新开始采集。"
+    }
+  },
+  "crm": {
+    "title": "CRM",
+    "searching": "正在检查 CRM...",
+    "accountMatches": "客户",
+    "contactMatches": "联系人",
+    "noMatches": "未找到客户或联系人。",
+    "useExisting": "使用此项",
+    "createNew": "新建",
+    "noContact": "无联系人",
+    "hiddenRecord": "该记录已存在于 CRM 中。",
+    "ownedBy": "负责人：{name}",
+    "unowned": "无在职负责人",
+    "exactBlocks": "该记录已存在，因此无法新建。",
+    "confirmSimilar": "这是另一家公司",
+    "addNoteOnly": "仅添加备注",
+    "noAccount": "无客户"
+  },
+  "owner": {
+    "title": "负责人",
+    "self": "由我负责",
+    "other": "推荐给其他销售",
+    "pickUser": "选择销售人员",
+    "leadExplanation": "将为该销售人员创建一条线索，并通知对方。",
+    "notApplicable": "该客户已有负责人。",
+    "currentOwner": "当前负责人：{name}"
+  },
+  "comment": {
+    "label": "备注",
+    "placeholder": "可选备注",
+    "target": {
+      "contact": "将保存为联系人的备注",
+      "account": "将保存为客户的备注",
+      "lead": "将保存为线索的备注"
+    }
+  },
+  "event": {
+    "label": "活动",
+    "standalone": "无活动",
+    "choose": "选择活动",
+    "createNew": "新建活动",
+    "quickCreateTitle": "创建活动"
+  },
+  "commit": {
+    "save": "保存",
+    "saving": "保存中...",
+    "saved": "已保存。",
+    "openAccount": "打开客户",
+    "openContact": "打开联系人",
+    "openLead": "打开线索",
+    "openEvent": "打开活动",
+    "nextCard": "下一张名片",
+    "error": {
+      "forbidden": "您无法使用此记录。",
+      "exists": "该记录已存在。",
+      "bad_nominee": "该销售人员无法接收。",
+      "owner_taken": "该客户已有负责人。",
+      "rate_limited": "请求过多，请稍后再试。",
+      "validation": "请检查表单。",
+      "unavailable": "无法保存，请重试。",
+      "not_configured": "此国家尚未配置 Atlas。"
+    },
+    "accountPool": "该客户在公海中。请到“客户公海”认领。"
+  },
+  "review": {
+    "blocked": {
+      "atlasPending": "请先在 Atlas 中选择公司、添加公司或跳过 Atlas。",
+      "matching": "正在检查 CRM...",
+      "nothing": "请选择要保存的客户或联系人。",
+      "company": "请输入公司名称。",
+      "country": "请输入两位国家代码。",
+      "lastName": "请输入联系人的姓。",
+      "exactAccount": "该客户已存在，请使用现有客户，不要新建。",
+      "confirmSimilar": "请确认这是另一家公司，或使用现有客户。",
+      "exactContact": "该联系人已存在，请使用它仅添加备注。",
+      "nominee": "请选择将负责此项的销售人员。"
+    }
+  }
+}

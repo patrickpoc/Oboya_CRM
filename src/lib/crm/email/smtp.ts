@@ -37,7 +37,9 @@ export type MailAttachment = {
 export async function sendMail(
   config: SmtpConfig,
   input: Pick<EmailSendInput, "to" | "cc" | "subject" | "text" | "html" | "inReplyTo">,
-  attachments: MailAttachment[] = []
+  attachments: MailAttachment[] = [],
+  /** Extra raw headers (e.g. List-Unsubscribe for bulk mail). */
+  headers?: Record<string, string>
 ): Promise<{ messageId: string }> {
   const info = await transport(config).sendMail({
     from: config.auth.user,
@@ -47,6 +49,7 @@ export async function sendMail(
     text: input.text,
     html: input.html || undefined,
     inReplyTo: input.inReplyTo,
+    headers: headers && Object.keys(headers).length ? headers : undefined,
     attachments: attachments.length
       ? attachments.map((attachment) => ({
           filename: attachment.filename,

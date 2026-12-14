@@ -3,7 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
-import { AlarmClock, Bell, CalendarClock, Hourglass, ListChecks, UserPlus, X, type LucideIcon } from "lucide-react";
+import {
+  AlarmClock,
+  Bell,
+  CalendarClock,
+  ClipboardCheck,
+  HandHelping,
+  Hourglass,
+  ListChecks,
+  Undo2,
+  UserPlus,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { apiFetch } from "@/components/crm/common/api";
 import { useNavCounts } from "@/components/crm/layout/use-nav-counts";
 import {
@@ -15,16 +27,33 @@ import { NOTIFICATION_KIND_META, isNotificationKind } from "@/lib/crm/notificati
 import type { Notification } from "@/lib/crm/notifications/schemas";
 import { cn } from "@/lib/utils";
 
-
-const ICONS: Record<string, LucideIcon> = { AlarmClock, Hourglass, CalendarClock, ListChecks, UserPlus };
+export const ICONS: Record<string, LucideIcon> = {
+  AlarmClock,
+  Hourglass,
+  CalendarClock,
+  ListChecks,
+  UserPlus,
+  Undo2,
+  HandHelping,
+  ClipboardCheck,
+};
 const PAGE = 20;
 /** ICU params every kind message may use; missing ones render empty instead of throwing. */
-const PARAM_KEYS = ["name", "subject", "days", "hours"] as const;
+const PARAM_KEYS = ["name", "subject", "days", "hours", "by", "event"] as const;
 
-function messageValues(params: Notification["params"]): Record<string, string | number> {
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function messageValues(
+  params: Notification["params"],
+  formatDate: (d: Date) => string = (d) => d.toISOString().slice(0, 10)
+): Record<string, string | number> {
   const values: Record<string, string | number> = {};
   for (const key of PARAM_KEYS) values[key] = "";
-  for (const [k, v] of Object.entries(params ?? {})) if (v !== null && v !== undefined) values[k] = v;
+  for (const [k, v] of Object.entries(params ?? {})) {
+    if (v === null || v === undefined) continue;
+    values[k] = k === "date" && typeof v === "string" && ISO_DATE.test(v) ? formatDate(new Date(`${v}T00:00:00Z`)) : v;
+  }
+  values.hasEvent = values.event === "" ? "no" : "yes";
   return values;
 }
 
@@ -216,7 +245,9 @@ export function NotificationBell() {
                 {items.map((n) => {
                   const meta = isNotificationKind(n.kind) ? NOTIFICATION_KIND_META[n.kind] : null;
                   const Icon = (meta && ICONS[meta.icon]) || Bell;
-                  const values = messageValues(n.params);
+                  const values = messageValues(n.params, (d) =>
+                    format.dateTime(d, { dateStyle: "medium", timeZone: "UTC" })
+                  );
                   const unread = !n.readAt;
                   return (
                     <li key={n.id}>

@@ -1,0 +1,72 @@
+{
+  "title": "活动",
+  "singular": "活动",
+  "description": "展会、交流会等活动，以及在每场活动中采集的联系人。",
+  "list": {
+    "searchPlaceholder": "搜索活动",
+    "empty": "暂无活动。",
+    "emptyFiltered": "没有符合这些筛选条件的活动。",
+    "count": "{count, plural, other {# 场活动}}",
+    "new": "新建活动",
+    "filterType": "类型",
+    "filterPeriod": "时间段",
+    "period": {
+      "upcoming": "即将举行",
+      "past": "已结束",
+      "all": "全部"
+    }
+  },
+  "fields": {
+    "name": "名称",
+    "type": "类型",
+    "startsOn": "开始日期",
+    "endsOn": "结束日期",
+    "location": "地点",
+    "country": "国家",
+    "entity": "集团公司",
+    "description": "描述",
+    "owner": "负责人",
+    "members": "已采集记录",
+    "createdAt": "创建时间"
+  },
+  "type": {
+    "exhibition": "展会",
+    "networking": "交流会",
+    "other": "其他"
+  },
+  "form": {
+    "createTitle": "新建活动",
+    "editTitle": "编辑活动",
+    "save": "保存",
+    "cancel": "取消",
+    "saved": "活动已保存。",
+    "deleted": "活动已删除。",
+    "confirmDelete": "删除此活动？已采集的记录将保留。"
+  },
+  "detail": {
+    "overview": "概览",
+    "members": "已采集记录",
+    "captureMore": "为此活动采集联系人",
+    "noMembers": "此活动尚未采集任何内容。",
+    "capturedBy": "采集人",
+    "capturedAt": "采集时间",
+    "lastActivity": "最近活动",
+    "noActivitySince": "活动结束后没有任何跟进",
+    "object": {
+      "lead": "线索",
+      "account": "客户",
+      "contact": "联系人"
+    },
+    "unlink": "从活动中移除",
+    "confirmUnlink": "将此记录从活动中移除？记录本身将保留。"
+  },
+  "recordCard": {
+    "title": "活动",
+    "empty": "未在任何活动中采集。"
+  },
+  "errors": {
+    "notFound": "未找到该活动。",
+    "forbidden": "您无权访问此活动。",
+    "datesOrder": "结束日期不能早于开始日期。"
+  }
+}

@@ -15,8 +15,8 @@ import type { CrmModule } from "@/lib/crm/types";
 const hrefs = (items = crmNavigation) => flattenNavigation(items).map((item) => item.href);
 
 describe("roadmap registry", () => {
-  it("has the 14 roadmap modules with full copy", () => {
-    expect(roadmap).toHaveLength(14);
+  it("has the 15 roadmap modules with full copy", () => {
+    expect(roadmap).toHaveLength(15);
     const modules = roadmapMessages.modules as Record<
       string,
       { title: string; description: string; capabilities: Record<string, string>; dependencies: Record<string, string> }
@@ -26,7 +26,7 @@ describe("roadmap registry", () => {
       expect(copy?.title, entry.id).toBeTruthy();
       expect(copy.description.length).toBeGreaterThan(100);
       expect(entry.capabilityKeys.length).toBeGreaterThanOrEqual(4);
-      expect(entry.capabilityKeys.length).toBeLessThanOrEqual(7);
+      expect(entry.capabilityKeys.length).toBeLessThanOrEqual(8);
       expect(Object.keys(copy.capabilities).sort()).toEqual([...entry.capabilityKeys].sort());
       expect(Object.keys(copy.dependencies).sort()).toEqual([...entry.dependencyKeys].sort());
       for (const dep of entry.dependencyKeys) {
@@ -77,10 +77,41 @@ describe("products roadmap entry", () => {
   });
 });
 
+describe("forecasting entry", () => {
+  const entry = roadmap.find((e) => e.id === "forecasting")!;
+
+  it("is live on opportunities, under Home, with quotas and categories still planned", () => {
+    expect(entry.status).toBe("live");
+    expect(entry.module).toBe("opportunities");
+    expect(entry.navParent).toBe("home");
+    expect(entry.plannedCapabilityKeys).toEqual(["quotas", "categories"]);
+  });
+
+  it("hangs under Home, not Insights, and needs opportunities.view", () => {
+    const home = crmNavigation.find((i) => i.labelKey === "home")!;
+    expect(home.children?.map((c) => c.href)).toEqual(["/forecasting"]);
+    const insights = crmNavigation.find((i) => i.labelKey === "insights")!;
+    expect(insights.children?.map((c) => c.href)).not.toContain("/forecasting");
+    const without = hrefs(filterNavigation(crmNavigation, (m) => m !== "opportunities"));
+    expect(without).not.toContain("/forecasting");
+  });
+
+  it("builds home > forecasting breadcrumbs without a duplicate Home", () => {
+    expect(getBreadcrumbs("/forecasting").map((c) => c.labelKey)).toEqual(["home", "forecasting"]);
+  });
+});
+
 describe("navigation", () => {
   it("shows Setup > Data import only with setup_import", () => {
     expect(hrefs(filterNavigation(crmNavigation, () => true))).toContain("/setup/import");
     expect(hrefs(filterNavigation(crmNavigation, (m) => m !== "setup_import"))).not.toContain("/setup/import");
+  });
+
+  it("shows Capture and Events under Sales only with events.view", () => {
+    expect(hrefs(filterNavigation(crmNavigation, () => true))).toEqual(expect.arrayContaining(["/capture", "/events"]));
+    const without = hrefs(filterNavigation(crmNavigation, (m) => m !== "events"));
+    expect(without).not.toContain("/capture");
+    expect(without).not.toContain("/events");
   });
 
   it("has a nav label for every item", () => {

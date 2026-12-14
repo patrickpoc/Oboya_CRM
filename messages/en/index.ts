@@ -1,4 +1,5 @@
 import dataImport from "./dataImport.json";
+import accountPool from "./accountPool.json";
 import products from "./products.json";
 import notifications from "./notifications.json";
 import automation from "./automation.json";
@@ -23,8 +24,13 @@ import industryNews from "./industryNews.json";
 import email from "./email.json";
 import shell from "./shell.json";
 import profile from "./profile.json";
+import capture from "./capture.json";
+import events from "./events.json";
+import campaigns from "./campaigns.json";
+import forecasting from "./forecasting.json";
 
 const messages = {
+  accountPool,
   dataImport,
   products,
   notifications,
@@ -48,6 +54,10 @@ const messages = {
   email,
   shell,
   profile,
+  capture,
+  events,
+  campaigns,
+  forecasting,
   auth,
   common,
 };

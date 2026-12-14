@@ -41,6 +41,24 @@ export const contactConfig: RecordConfig = {
     { key: "phone", labelKey: "fields.phone", type: "phone", listable: true, searchable: true },
     { key: "mobile", labelKey: "fields.mobile", type: "phone", searchable: true },
     { key: "country_code", labelKey: "fields.country", type: "country", listable: true, sortable: true, filterable: true },
+    {
+      key: "locale",
+      labelKey: "fields.locale",
+      type: "picklist",
+      picklist: {
+        kind: "static",
+        options: [
+          { value: "en", labelKey: "locales.en" },
+          { value: "pt-BR", labelKey: "locales.pt-BR" },
+          { value: "es", labelKey: "locales.es" },
+          { value: "zh-CN", labelKey: "locales.zh-CN" },
+        ],
+      },
+      filterable: true,
+    },
+    { key: "email_opt_out", labelKey: "fields.emailOptOut", type: "boolean", defaultValue: false, filterable: true },
+    // Set by a DB trigger when email_opt_out flips on.
+    { key: "email_opt_out_at", labelKey: "fields.emailOptOutAt", type: "datetime", editable: false },
     { key: "owner_id", labelKey: "fields.owner", type: "owner", listable: true, filterable: true },
     { key: "description", labelKey: "fields.description", type: "textarea", wide: true },
     {

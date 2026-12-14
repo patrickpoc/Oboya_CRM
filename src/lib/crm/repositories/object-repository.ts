@@ -169,6 +169,8 @@ export type BaseQueryOptions = {
   timeZone?: string;
   /** false skips the exact count (default: exact). */
   count?: boolean;
+  /** Keep pooled accounts (owner_id null); lists leave them to /accounts/pool. */
+  includePooled?: boolean;
 };
 
 export function baseQuery(
@@ -194,6 +196,9 @@ export function baseQuery(
     .select(selects.join(","), options.count === false ? undefined : { count: "exact" })
     .is("deleted_at", null);
   for (const embed of embeds) builder = builder.in(embed.column, embed.values);
+  // Pooled accounts (owner_id null) live in /accounts/pool, not in the main lists.
+  // Reports pass includePooled so pooled accounts still count.
+  if (config.object === "account" && !options.includePooled) builder = builder.is("pooled_at", null);
   if (query.view === "mine") builder = builder.eq("owner_id", ctx.userId);
   if (restrictIds) builder = builder.in("id", restrictIds);
 

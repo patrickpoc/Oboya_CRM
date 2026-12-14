@@ -6,7 +6,8 @@
     "assignment": "线索分配",
     "stage-tasks": "阶段任务",
     "alerts": "提醒与 SLA",
-    "runs": "运行记录"
+    "runs": "运行记录",
+    "account-pool": "客户公海"
   },
   "common": {
     "save": "保存",
@@ -238,7 +239,10 @@
       "stalled": "停滞",
       "overdue": "逾期",
       "sla": "SLA",
-      "retention": "已清理"
+      "retention": "已清理",
+      "poolWarned": "公海预警",
+      "poolReleased": "已退回公海",
+      "poolRequestsExpired": "已过期申请"
     },
     "noCounts": "无需处理",
     "errorCount": "{count, plural, =0 {无} one {# 个错误} other {# 个错误}}",
@@ -252,5 +256,21 @@
   "sla": {
     "taskSubject": "线索 {name} 未在首次响应 SLA 内跟进",
     "taskBody": "负责人未在 SLA 内响应。请跟进负责人或直接联系该线索。"
+  },
+  "accountPool": {
+    "title": "客户公海",
+    "description": "没有销售活动的客户会退回共享公海。系统会先提醒负责人，原负责人未经管理层批准不能重新认领该客户。",
+    "enabled": "将不活跃客户退回公海",
+    "warnAfterMonths": "多少个月后提醒负责人",
+    "releaseAfterMonths": "多少个月后退回公海",
+    "lockMonths": "原负责人锁定期（月）",
+    "activeSince": "不活跃时间起算日",
+    "activeSinceHint": "默认为策略启用当天，以免休眠客户被立即释放。选择更早的日期可立即应用该策略。",
+    "notifyManager": "客户退回时同时通知负责人的上级",
+    "activityDefinition": "计入活动的内容：在客户、其联系人或商机上记录的电话、会议、备注和外发邮件；任何标记为已完成的任务；新建或变更的商机（阶段、金额、预计成交日期、下一步）；新增联系人。编辑客户本身、收到的邮件、未完成的任务和自动生成的条目不计入。",
+    "validation": {
+      "warnBeforeRelease": "提醒必须早于客户退回公海的时间。"
+    },
+    "saved": "客户公海设置已保存"
   }
 }

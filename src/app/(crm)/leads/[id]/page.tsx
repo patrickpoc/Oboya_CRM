@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { eventsAside } from "@/components/crm/events/events-aside";
 import { RecordPage } from "@/components/crm/record/RecordPage";
 import {
   getEntityDefaultCurrency,
@@ -33,6 +34,7 @@ export default async function LeadPage({
         const canConvert = !lead.convertedAt && can("leads", "convert");
         const canReassign = !lead.convertedAt && can("leads", "edit");
         return {
+          asideSlot: await eventsAside(supabase, can, "lead", id),
           actionSlot: (
             <>
               {canReassign ? (

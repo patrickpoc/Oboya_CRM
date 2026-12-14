@@ -1,0 +1,85 @@
+{
+  "title": "客户公海",
+  "description": "在一段时间没有活动后退回的客户。认领后即成为该客户的负责人。",
+  "tabs": {
+    "available": "可认领",
+    "requests": "认领申请"
+  },
+  "columns": {
+    "name": "客户",
+    "country": "国家",
+    "entities": "集团公司",
+    "segment": "细分市场",
+    "formerOwner": "原负责人",
+    "pooledAt": "进入公海时间",
+    "lastActivity": "最近活动",
+    "requester": "申请人",
+    "reason": "原因",
+    "status": "状态",
+    "requestedAt": "申请时间"
+  },
+  "empty": {
+    "available": "公海中没有客户。",
+    "requests": "没有认领申请。"
+  },
+  "actions": {
+    "claim": "认领",
+    "requestReclaim": "申请重新认领",
+    "assign": "分配",
+    "approve": "批准",
+    "reject": "驳回",
+    "cancelRequest": "撤销申请"
+  },
+  "claim": {
+    "confirmTitle": "认领此客户？",
+    "confirmBody": "您将成为{name}的负责人。",
+    "transferNote": "原负责人在该客户下的联系人和进行中商机将转给您。",
+    "success": "您现在是{name}的负责人。"
+  },
+  "request": {
+    "title": "申请重新认领",
+    "reasonLabel": "您为什么应当重新获得此客户？",
+    "reasonPlaceholder": "请向您的上级说明情况",
+    "submitted": "申请已发送给您的上级。",
+    "status": {
+      "pending": "待处理",
+      "approved": "已批准",
+      "rejected": "已驳回",
+      "cancelled": "已撤销",
+      "expired": "已过期"
+    }
+  },
+  "decide": {
+    "title": "审核申请",
+    "noteLabel": "备注（可选）",
+    "approved": "{name}已分配给申请人。",
+    "rejected": "已驳回对{name}的申请。"
+  },
+  "assign": {
+    "title": "分配客户",
+    "userLabel": "新负责人",
+    "success": "已将{name}分配给{user}。"
+  },
+  "banner": {
+    "warning": "近期没有活动。除非您记录活动，否则该客户将于{date}退回客户公海。",
+    "pooled": "该客户自{date}起在客户公海中。",
+    "locked": "未经管理层批准，您在{date}之前不能重新认领该客户。"
+  },
+  "record": {
+    "lastActivity": "最近活动",
+    "releaseOn": "退回公海日期",
+    "poolOwner": "客户公海"
+  },
+  "errors": {
+    "notInPool": "该客户已不在公海中。",
+    "reclaimLocked": "未经管理层批准，您在{date}之前不能重新认领该客户。",
+    "requestPending": "您已有针对该客户的待处理申请。",
+    "notAllowed": "您无权执行此操作。",
+    "rateLimited": "尝试次数过多，请稍后再试。",
+    "notLocked": "此客户没有生效中的回收锁定。",
+    "requestNotPending": "此申请已被处理或取消。",
+    "invalidOwner": "请选择一位有效用户来分配此客户。",
+    "invalidReason": "请填写申请理由。",
+    "invalidDecision": "请选择批准或拒绝。"
+  }
+}

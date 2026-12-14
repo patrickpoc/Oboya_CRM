@@ -20,7 +20,7 @@ describe("Casdoor OAuth helpers", () => {
     const url = new URL(
       buildAuthorizeUrl(
         {
-          authorizeUrl: "https://oboss.psorai.eu.org/login/oauth/authorize",
+          authorizeUrl: "https://sso.oboya-horticulture.com/login/oauth/authorize",
           clientId: "51a7f410327c44d55e4e",
           redirectUri: "https://oboyacrm.vercel.app/callback",
         },
@@ -151,8 +151,8 @@ describe("Casdoor profile fetch", () => {
 
     const profile = await fetchCasdoorProfile(
       {
-        userinfoUrl: "https://oboss.psorai.eu.org/api/userinfo",
-        accountUrl: "https://oboss.psorai.eu.org/api/get-account",
+        userinfoUrl: "https://sso.oboya-horticulture.com/api/userinfo",
+        accountUrl: "https://sso.oboya-horticulture.com/api/get-account",
       },
       "access-token",
       idToken

@@ -11,7 +11,8 @@
     "opportunityLineItems": "商机产品明细",
     "erpIntegration": "ERP 集成",
     "campaignIdColumns": "线索和商机上的营销活动关联",
-    "fxRates": "汇率"
+    "fxRates": "汇率",
+    "metaBusinessVerification": "Meta Business 验证"
   },
   "modules": {
     "products": {
@@ -65,17 +66,22 @@
     },
     "campaigns": {
       "title": "营销活动",
-      "summary": "展会、数字营销和邮件营销活动，支持归因分析和 ROI 统计。",
-      "description": "营销活动汇总带来业务的各类市场行动：展会、数字广告、网络研讨会和邮件群发。线索和联系人以成员身份加入活动，并带有状态（已发送、已回复、已参加）。线索和商机会记录其来源营销活动，从而可以将每个活动带来的销售管道和赢单收入与其成本进行对比。",
+      "summary": "面向联系人细分群体的邮件营销活动，支持多语言模板、产品卡片和限速发送。",
+      "description": "营销活动从发送人自己的邮箱向联系人细分群体发送邮件。每个活动对应每种语言一个模板，可选添加目录中的产品卡片，并支持定时和限速发送。收件人可一键退订，每次发送均有记录。WhatsApp 群发已列入计划，需先完成 Meta Business 验证。",
       "capabilities": {
-        "types": "营销活动类型：展会、数字营销、邮件、网络研讨会和合作伙伴活动",
-        "members": "由线索和联系人组成的成员列表，带有响应状态",
-        "attribution": "线索和商机上的主要来源营销活动",
-        "costRoi": "每个营销活动的预算、实际成本、产生的销售管道和赢单收入",
-        "hierarchy": "可汇总多个行动的上级营销活动，例如一整个展会季"
+        "segments": "按联系人和客户筛选条件创建受众细分",
+        "localeTemplates": "每种语言一个模板，以英文作为备用",
+        "productCards": "在邮件中嵌入目录中的产品卡片",
+        "scheduling": "定时在之后的日期和时间发送",
+        "throttledSending": "邮件匀速发送，失败时自动重试",
+        "unsubscribe": "一键退订，退订的收件人不会再收到后续邮件",
+        "sendLog": "按收件人记录发送状态和错误",
+        "whatsappBroadcast": "向已同意接收的联系人进行 WhatsApp 群发（计划中）"
       },
       "dependencies": {
-        "campaignIdColumns": "在线索和商机上新增一个可为空的 campaign_id 列，不会造成破坏性变更。"
+        "email": "营销活动通过发送人已连接的邮箱发送。",
+        "products": "产品卡片来自已同步的产品目录。",
+        "metaBusinessVerification": "WhatsApp 群发需要经过验证的 Meta Business 账户。"
       }
     },
     "email": {
@@ -124,14 +130,16 @@
     },
     "forecasting": {
       "title": "销售预测",
-      "summary": "按销售人员、团队、公司和期间进行预测，并与业绩指标对比。",
-      "description": "销售预测按预计成交日期将进行中的商机汇总到月度和季度期间，按销售人员、团队和集团公司展示预测数据，并与每个人的业绩指标进行对比。加权销售管道（金额 × 赢率）与各预测类别并列显示：销售管道、最佳情况、承诺和已成交。所有币种都会换算为统一的报告币种。",
+      "summary": "按预计成交月份汇总未来 12 个月的进行中商机，含加权金额和明细下钻。",
+      "description": "销售预测按预计成交月份汇总进行中的商机，范围为当月及之后的十一个月。每个月显示合计金额和加权金额（金额 × 概率），统一折算为一种报表币种，点击即可列出对应的商机。筛选条件包括负责人、团队、集团公司、销售管道和产品类别。配额以及承诺、最佳情况等预测类别将在后续推出。",
       "capabilities": {
-        "hierarchy": "按销售人员、团队、集团公司和期间进行预测",
         "quotas": "按用户和期间设置业绩指标，并显示达成率",
-        "weighted": "根据金额 × 阶段赢率计算加权销售管道",
+        "weighted": "加权金额 = 金额 × 商机或阶段概率",
         "categories": "承诺、最佳情况和销售管道类别，可由销售人员调整",
-        "currencyRollup": "多币种汇总为统一的报告币种"
+        "currencyRollup": "多币种汇总为统一的报告币种",
+        "monthly": "按预计成交月份显示未来 12 个月的进行中商机",
+        "drillDown": "点击某个月即可列出对应的商机",
+        "productCategories": "按商机的产品类别对每个月进行堆叠"
       },
       "dependencies": {
         "reports": "预测视图复用报表引擎及其筛选功能。",
@@ -207,7 +215,8 @@
         "erp": "与 ERP 同步客户、订单和发票",
         "whatsapp": "WhatsApp Business 对话记录在时间线上",
         "calendar": "与 Google 和 Microsoft 日历双向同步会议",
-        "health": "每个集成的连接状态、最近同步时间和错误日志"
+        "health": "每个集成的连接状态、最近同步时间和错误日志",
+        "erpConversion": "ERP 对接后，可查看哪些已采集的客户和联系人转化为业务"
       },
       "dependencies": {}
     },
@@ -222,6 +231,23 @@
         "mergeAudit": "合并操作记录在审计日志中，相关记录随之转移"
       },
       "dependencies": {}
+    },
+    "sales-management": {
+      "title": "销售管理",
+      "summary": "来自 ERP 的按销售人员、国家和产品统计的销售额，并与预算对比。",
+      "description": "销售管理将 ERP 中的已开票销售数据引入 CRM。系统按销售人员、国家和产品报告销售额，并与为每位人员和每个国家设定的预算进行对比。预算达成率按个人、按国家和总体显示，管理者无需离开 CRM 即可了解谁进度正常。",
+      "capabilities": {
+        "salesByRep": "按销售人员和期间统计销售额",
+        "salesByCountry": "按国家和集团公司统计销售额",
+        "salesByProduct": "按产品和产品类别统计销售额",
+        "budgets": "按销售人员、国家和期间设定预算",
+        "attainment": "按个人、按国家和总体显示预算达成率"
+      },
+      "dependencies": {
+        "erpIntegration": "来自 ERP 的已开票销售明细数据流。",
+        "products": "用于按产品和类别汇总销售额的产品目录。",
+        "forecasting": "销售预测将预期销售额与实际销售额并列显示。"
+      }
     }
   }
 }

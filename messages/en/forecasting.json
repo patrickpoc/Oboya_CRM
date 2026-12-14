@@ -1,0 +1,79 @@
+{
+  "title": "Forecast",
+  "description": "Open opportunities by expected close month for the next 12 months.",
+  "filters": {
+    "owner": "Owner",
+    "allOwners": "All owners",
+    "mine": "Mine",
+    "team": "Team",
+    "allTeams": "All teams",
+    "entity": "Company",
+    "allEntities": "All companies",
+    "pipeline": "Pipeline",
+    "allPipelines": "All pipelines",
+    "category": "Category",
+    "allCategories": "All categories",
+    "uncategorized": "Uncategorised",
+    "reset": "Reset filters"
+  },
+  "view": {
+    "groupBy": "Group by",
+    "groupNone": "None",
+    "groupCategory": "Product category",
+    "metric": "Metric",
+    "total": "Total",
+    "weighted": "Weighted"
+  },
+  "summary": {
+    "total": "12-month total",
+    "weighted": "Weighted",
+    "count": "Open opportunities",
+    "overdue": "Overdue",
+    "overdueHint": "Open, close date before this month: {count} ({amount})",
+    "undated": "No close date",
+    "undatedHint": "Open opportunities without a close date: {count}",
+    "truncated": "Very large result: only the first rows were counted, so totals may be incomplete.",
+    "missingRates": "No exchange rate for {currencies}. Those amounts are left out of the totals.",
+    "noFx": "No exchange rates are set, so the chart shows the number of opportunities."
+  },
+  "chart": {
+    "title": "Forecast by close month",
+    "amountIn": "Amounts in {currency}",
+    "countTitle": "Opportunities by close month",
+    "total": "Total",
+    "weighted": "Weighted",
+    "opportunities": "Opportunities",
+    "month": "Month",
+    "other": "Other",
+    "uncategorized": "Uncategorised",
+    "empty": "No open opportunities close in this period.",
+    "tableCaption": "Open opportunities by close month",
+    "selectMonth": "Show {month}: {value}",
+    "monthsNav": "Close months"
+  },
+  "drilldown": {
+    "title": "Opportunities closing in {month}",
+    "close": "Close",
+    "count": "{count, plural, one {# opportunity} other {# opportunities}}",
+    "empty": "No opportunities match this month and filters.",
+    "openInList": "Open in list",
+    "restricted": "Restricted",
+    "truncated": "Showing the first {shown} of {total}, largest amounts first.",
+    "fields": {
+      "name": "Opportunity",
+      "account": "Account",
+      "owner": "Owner",
+      "stage": "Stage",
+      "probability": "Probability",
+      "amount": "Amount",
+      "converted": "Converted",
+      "weighted": "Weighted",
+      "closeDate": "Close date",
+      "category": "Category"
+    }
+  },
+  "errors": {
+    "load": "The forecast could not be loaded.",
+    "retry": "Try again"
+  }
+}
