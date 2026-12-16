@@ -36,6 +36,8 @@ export interface CrmNavItem {
   /** English fallback for non-i18n callers */
   label: string;
   href?: string;
+  /** Also active on every path under this prefix (e.g. record pages) when no deeper item matches. */
+  matchPrefix?: string;
   icon?: LucideIcon;
   module?: CrmModule;
   /** When true, sidebar shows only for Super Admin (in addition to can()). */
@@ -107,7 +109,14 @@ const salesGroup: CrmNavItem = {
     { labelKey: "contacts", label: "Contacts", href: "/contacts", icon: Contact, module: "contacts" },
     // the board first: it is the screen sellers work in; the table of the same deals sits right below
     { labelKey: "pipeline", label: "Pipeline", href: "/opportunities/pipeline", icon: Handshake, module: "opportunities" },
-    { labelKey: "opportunities", label: "Opportunities", href: "/opportunities", icon: LayoutList, module: "opportunities" },
+    {
+      labelKey: "opportunities",
+      label: "Opportunities",
+      href: "/opportunities/list",
+      matchPrefix: "/opportunities",
+      icon: LayoutList,
+      module: "opportunities",
+    },
     { labelKey: "tasks", label: "My tasks", href: "/tasks", icon: ListChecks, module: "activities", badge: "tasksDue" },
     { labelKey: "activities", label: "Activities", href: "/activities", icon: CalendarCheck, module: "activities" },
     ...roadmapItems("sales"),
@@ -193,9 +202,13 @@ function matches(pathname: string, href?: string) {
 /** The deepest nav item whose href is the pathname or a prefix of it. */
 export function findActiveHref(pathname: string, items: CrmNavItem[] = crmNavigation) {
   let best: string | undefined;
+  let bestLength = 0;
   for (const item of flattenNavigation(items)) {
-    if (matches(pathname, item.href) && (item.href?.length ?? 0) > (best?.length ?? 0)) {
-      best = item.href;
+    for (const prefix of [item.href, item.matchPrefix]) {
+      if (matches(pathname, prefix) && (prefix?.length ?? 0) > bestLength) {
+        best = item.href;
+        bestLength = prefix?.length ?? 0;
+      }
     }
   }
   return best;

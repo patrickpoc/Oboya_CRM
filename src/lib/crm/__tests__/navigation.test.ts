@@ -102,7 +102,8 @@ describe("navigation", () => {
 
   it("matches the deepest href and builds breadcrumbs", () => {
     expect(findActiveHref("/opportunities/pipeline")).toBe("/opportunities/pipeline");
-    expect(findActiveHref("/opportunities/123")).toBe("/opportunities");
+    expect(findActiveHref("/opportunities/123")).toBe("/opportunities/list");
+    expect(findActiveHref("/opportunities/list")).toBe("/opportunities/list");
     expect(getBreadcrumbs("/opportunities/pipeline").map((c) => c.labelKey)).toEqual([
       "home",
       "sales",

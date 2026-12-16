@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export function OpportunityViewToggle({ current }: { current: "list" | "kanban" }) {
   const t = useTranslations("opportunities.viewToggle");
   const items = [
-    { key: "list" as const, href: "/opportunities", icon: List, label: t("list") },
+    { key: "list" as const, href: "/opportunities/list", icon: List, label: t("list") },
     { key: "kanban" as const, href: "/opportunities/pipeline", icon: Columns3, label: t("kanban") },
   ];
   return (
