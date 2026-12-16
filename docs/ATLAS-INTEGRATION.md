@@ -16,7 +16,7 @@ Same HMAC scheme as `docs/INBOUND-LEADS.md`, with the country in it:
 
 | Header | Value |
 |---|---|
-| `X-Atlas-Country` | ISO alpha-2 of the Atlas installation, e.g. `ZA` |
+| `X-Atlas-Country` | ISO alpha-2 of the country whose Atlas database signs: `BR`, `ZA` or `US` (one Atlas site serves all of them, one database each; every country signs for itself) |
 | `X-Oboya-Signature` | `t=<unix seconds>,v1=<hex HMAC-SHA256(secret, t + "." + METHOD + "\n" + path?query + "\n" + CC + "\n" + rawBody)>` |
 
 The secret is `ATLAS_INTEGRATION_SECRET` (one shared by every Atlas installation) unless a country has its own `ATLAS_INTEGRATION_SECRET_<CC>`, which then wins for that country (server-only on both sides). The country is still signed and every query stays inside it, but with a shared secret the separation between countries rests on each installation's own `country` setting. A signature is valid for one method, one path with its
@@ -27,12 +27,12 @@ Every endpoint works only on the accounts of the country that signed, so a count
 
 | Route | Purpose |
 |---|---|
-| `GET /api/inbound/atlas/entities` | Group entities this country can send to (an entity tied to another country is left out). |
+| `GET /api/inbound/atlas/entities` | Active group entities the seller can sell as: those of this country first, then those with no country, then the other countries' (a company registered in one country may sell into another). Atlas lets the seller pick one. |
 | `GET /api/inbound/atlas/accounts?cursor=<id>&limit=<1-100, default 100>` | One page (keyset on id) of the country's accounts with `taxId`, `externalRef`, `city`, `state`, `ownerName`, `stage {label, kind}`, `opportunityId`, `lastActivityAt`, `url`. Atlas reads every page to refresh its copy. Response: `{ accounts, nextCursor, serverTime }`. |
 | `POST /api/inbound/atlas/lookup` | `{ atlasRef, company: { name, registration?, city? } }` -> `{ matches: [{ match: "exact" \| "similar", ...status }] }`. |
 | `POST /api/inbound/atlas/send` | `{ atlasRef, entityId, userEmail, confirmSimilar?, company: {...} }` creates the account and the opportunity. |
 
-`atlasRef` is `atlas:<CC>:<key>` and `<CC>` must be the signing country (`400 country_mismatch` otherwise). `company` fields: `name`, `tradeName`,
+`atlasRef` is `atlas:<CC>:<key>` (`<key>` is the establishment id in Atlas for `BR` and `ZA`, and the company uuid for `US`) and `<CC>` must be the signing country (`400 country_mismatch` otherwise). `company` fields: `name`, `tradeName`,
 `registration`, `website`, `phone` (international form), `email`, `street`, `city`, `state`, `postalCode`, `activityCode`, `activityName`, `lens`,
 `segment`, `fit`, `atlasUrl`. Unknown keys are dropped.
 
