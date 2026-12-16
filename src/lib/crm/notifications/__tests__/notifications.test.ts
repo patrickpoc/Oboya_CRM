@@ -12,6 +12,8 @@ describe("notification kinds", () => {
       expect(m.titleKey && m.bodyKey && m.icon).toBeTruthy();
     }
     expect(NOTIFICATION_KIND_META.lead_assigned.href("lead", "abc")).toBe("/leads/abc");
+    expect(NOTIFICATION_KIND_META.lead_nominated.href("lead", "l1")).toBe("/leads/l1");
+    expect(NOTIFICATION_KIND_META.account_released.href("account", "a1")).toBe("/accounts/a1");
     expect(NOTIFICATION_KIND_META.stalled_deal.href("opportunity", "o1")).toBe("/opportunities/o1");
   });
 });

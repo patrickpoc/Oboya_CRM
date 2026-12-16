@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -9,13 +9,20 @@ import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { AuthCard, FormError } from "../_components/AuthCard";
+import { Turnstile, type TurnstileHandle } from "../_components/Turnstile";
 
-export function ForgotPasswordForm() {
+export function ForgotPasswordForm({
+  turnstileSiteKey = null,
+}: {
+  turnstileSiteKey?: string | null;
+}) {
   const t = useTranslations("auth");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const turnstile = useRef<TurnstileHandle>(null);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -26,9 +33,17 @@ export function ForgotPasswordForm() {
     }
     setLoading(true);
     const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`;
-    // The result is not shown, so the form does not reveal which emails exist.
-    await createClient().auth.resetPasswordForEmail(email.trim(), { redirectTo });
+    // Account existence is not revealed.
+    const { error: resetError } = await createClient().auth.resetPasswordForEmail(email.trim(), {
+      redirectTo,
+      captchaToken: captchaToken ?? undefined,
+    });
+    turnstile.current?.reset();
     setLoading(false);
+    if (resetError?.code === "captcha_failed" || /captcha/i.test(resetError?.message ?? "")) {
+      setError(t("captchaFailed"));
+      return;
+    }
     setSent(true);
   };
 
@@ -51,8 +66,22 @@ export function ForgotPasswordForm() {
               autoComplete="email"
             />
           </div>
+          <Turnstile
+            ref={turnstile}
+            siteKey={turnstileSiteKey}
+            onToken={(tok) => {
+              setCaptchaToken(tok);
+              if (tok) setError((e) => (e === t("captchaFailed") || e === t("captchaExpired") ? null : e));
+            }}
+            onError={() => setError(t("captchaFailed"))}
+            onExpire={() => setError(t("captchaExpired"))}
+          />
           <FormError message={error} />
-          <Button type="submit" className="w-full rounded-full" disabled={loading}>
+          <Button
+            type="submit"
+            className="w-full rounded-full"
+            disabled={loading || (Boolean(turnstileSiteKey) && !captchaToken)}
+          >
             {loading ? t("sending") : t("sendResetLink")}
           </Button>
         </form>

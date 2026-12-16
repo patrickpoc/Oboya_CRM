@@ -5,6 +5,7 @@ import { CRM_MODULES, FULL_ACTIONS } from "./access-types";
 const FULL: PermissionLevel = "full";
 const NONE: PermissionLevel = "none";
 const VIEW: CrmAction[] = ["view"];
+const POOL_MANAGER: CrmAction[] = ["view", "create", "edit"];
 const READ_EXPORT: CrmAction[] = ["view", "export"];
 
 function row(
@@ -33,6 +34,8 @@ export const BUILTIN_MATRIX: AccessMatrix = {
     home: FULL,
     reports: FULL,
     automation: VIEW,
+    account_pool: POOL_MANAGER,
+    events: FULL,
     leads: FULL,
     accounts: FULL,
     contacts: FULL,
@@ -49,6 +52,8 @@ export const BUILTIN_MATRIX: AccessMatrix = {
     reports: ["view", "create", "edit", "delete", "export"],
     leads: ["view", "create", "edit", "convert", "export"],
     accounts: ["view", "create", "edit", "export"],
+    account_pool: ["view", "create"],
+    events: ["view", "create", "edit"],
     contacts: ["view", "create", "edit", "export"],
     opportunities: ["view", "create", "edit", "export"],
     activities: ["view", "create", "edit", "delete"],
@@ -62,6 +67,8 @@ export const BUILTIN_MATRIX: AccessMatrix = {
     reports: READ_EXPORT,
     leads: READ_EXPORT,
     accounts: READ_EXPORT,
+    account_pool: VIEW,
+    events: VIEW,
     contacts: READ_EXPORT,
     opportunities: READ_EXPORT,
     activities: READ_EXPORT,

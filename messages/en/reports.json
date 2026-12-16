@@ -115,6 +115,7 @@
   },
   "engine": {
     "restricted": "(restricted)",
+    "accountPool": "Account pool",
     "empty": "(none)",
     "total": "Total",
     "agg": {

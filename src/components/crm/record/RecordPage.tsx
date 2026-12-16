@@ -17,7 +17,7 @@ import { RecordView } from "./RecordView";
  * `slots` builds them from the record already loaded here, so object pages
  * never read the record a second time.
  */
-export type RecordSlots = { actionSlot?: React.ReactNode; pathSlot?: React.ReactNode };
+export type RecordSlots = { actionSlot?: React.ReactNode; pathSlot?: React.ReactNode; asideSlot?: React.ReactNode };
 
 export async function RecordPage({
   object,
@@ -55,6 +55,7 @@ export async function RecordPage({
       lookups={lookups}
       actionSlot={built.actionSlot ?? actionSlot}
       pathSlot={built.pathSlot ?? pathSlot}
+      asideSlot={built.asideSlot}
     />
   );
 }

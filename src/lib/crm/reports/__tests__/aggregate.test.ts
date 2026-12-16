@@ -183,6 +183,10 @@ describe("makeLabeler", () => {
     expect(l(field("lead_source"), "")).toBe("(none)");
   });
 
+  it("labels a null owner (pooled account) as Account pool", () => {
+    expect(label()(field("owner_id"), "")).toBe("Account pool");
+  });
+
   it("shows (restricted), never the id, for references the viewer cannot read", () => {
     const l = label(new Map([["acc1", "Acme"]]));
     expect(l(field("owner_id"), "u-hidden")).toBe("(restricted)");

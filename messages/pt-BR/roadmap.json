@@ -11,7 +11,8 @@
     "opportunityLineItems": "Itens de linha da oportunidade",
     "erpIntegration": "Integração com o ERP",
     "campaignIdColumns": "Vínculo de campanha em leads e oportunidades",
-    "fxRates": "Taxas de câmbio"
+    "fxRates": "Taxas de câmbio",
+    "metaBusinessVerification": "Verificação do Meta Business"
   },
   "modules": {
     "products": {
@@ -65,17 +66,22 @@
     },
     "campaigns": {
       "title": "Campanhas",
-      "summary": "Feiras, campanhas digitais e de e-mail, com atribuição e ROI.",
-      "description": "As campanhas agrupam as ações de marketing que geram negócios: feiras, anúncios digitais, webinars e envios de e-mail. Leads e contatos entram como membros com um status (enviado, respondeu, compareceu). Leads e oportunidades registram a campanha de origem, para que o pipeline e a receita ganha de cada campanha possam ser comparados com o seu custo.",
+      "summary": "Campanhas de e-mail para segmentos de contatos, com modelos por idioma, cartões de produto e envio controlado.",
+      "description": "As campanhas enviam e-mail a um segmento de contatos a partir da caixa de correio do próprio remetente. Cada campanha tem um modelo por idioma, cartões de produto opcionais do catálogo, agendamento e envio controlado. Os destinatários podem cancelar a inscrição com um clique, e cada envio fica registrado. Os envios em massa por WhatsApp estão planejados e dependem da verificação do Meta Business.",
       "capabilities": {
-        "types": "Tipos de campanha: feira, digital, e-mail, webinar e evento de parceiro",
-        "members": "Listas de membros com leads e contatos e um status de resposta",
-        "attribution": "Campanha de origem principal em leads e oportunidades",
-        "costRoi": "Orçamento, custo real, pipeline gerado e receita ganha por campanha",
-        "hierarchy": "Campanhas principais que consolidam várias ações, como uma temporada de feiras"
+        "segments": "Segmentos de público criados com filtros de contatos e contas",
+        "localeTemplates": "Um modelo por idioma, com inglês como alternativa",
+        "productCards": "Cartões de produto do catálogo dentro do e-mail",
+        "scheduling": "Agendamento de envio para data e hora futuras",
+        "throttledSending": "As mensagens saem em ritmo constante, com novas tentativas em caso de falha",
+        "unsubscribe": "Cancelamento de inscrição com um clique, que mantém o destinatário fora dos envios seguintes",
+        "sendLog": "Status de envio e erros por destinatário",
+        "whatsappBroadcast": "Envios em massa por WhatsApp para contatos que deram consentimento (planejado)"
       },
       "dependencies": {
-        "campaignIdColumns": "Uma coluna campaign_id opcional em leads e oportunidades, adicionada sem quebrar a compatibilidade."
+        "email": "As campanhas são enviadas pela caixa de correio conectada do remetente.",
+        "products": "Os cartões de produto vêm do catálogo sincronizado.",
+        "metaBusinessVerification": "Os envios por WhatsApp exigem uma conta Meta Business verificada."
       }
     },
     "email": {
@@ -124,14 +130,16 @@
     },
     "forecasting": {
       "title": "Previsão de vendas",
-      "summary": "Previsões por vendedor, equipe, empresa e período, comparadas com as metas.",
-      "description": "A previsão de vendas consolida as oportunidades em aberto pela data de fechamento, em períodos mensais e trimestrais. Ela mostra a previsão por vendedor, equipe e empresa do grupo em relação à meta de cada pessoa. O pipeline ponderado (valor × probabilidade) aparece ao lado das categorias de previsão: pipeline, melhor cenário, compromisso e fechado. Todas as moedas são convertidas para uma única moeda de relatório.",
+      "summary": "Pipeline em aberto por mês previsto de fechamento nos próximos 12 meses, com valor ponderado e detalhamento.",
+      "description": "A previsão de vendas consolida as oportunidades em aberto por mês de fechamento, do mês atual aos onze seguintes. Cada mês mostra o total e o valor ponderado (valor × probabilidade) em uma única moeda de relatório, e um clique lista as oportunidades correspondentes. Os filtros cobrem proprietário, equipe, empresa do grupo, pipeline e categoria de produto. Metas e categorias de previsão, como compromisso e melhor cenário, ainda virão.",
       "capabilities": {
-        "hierarchy": "Previsão por vendedor, equipe, empresa do grupo e período",
         "quotas": "Metas por usuário e período, com percentual de atingimento",
-        "weighted": "Pipeline ponderado a partir do valor × probabilidade da etapa",
+        "weighted": "Valor ponderado a partir de valor × probabilidade da oportunidade ou da etapa",
         "categories": "Categorias compromisso, melhor cenário e pipeline, ajustáveis pelos vendedores",
-        "currencyRollup": "Consolidação multimoeda em uma única moeda de relatório"
+        "currencyRollup": "Consolidação multimoeda em uma única moeda de relatório",
+        "monthly": "Pipeline em aberto por mês de fechamento nos próximos 12 meses",
+        "drillDown": "Clique em um mês para listar as oportunidades correspondentes",
+        "productCategories": "Empilhe cada mês pela categoria de produto da oportunidade"
       },
       "dependencies": {
         "reports": "As visões de previsão reaproveitam o mecanismo de relatórios e seus filtros.",
@@ -207,7 +215,8 @@
         "erp": "Sincronização com o ERP de contas, pedidos e faturas",
         "whatsapp": "Conversas do WhatsApp Business registradas na linha do tempo",
         "calendar": "Sincronização bidirecional de reuniões com os calendários do Google e da Microsoft",
-        "health": "Status da conexão, horário da última sincronização e log de erros por integração"
+        "health": "Status da conexão, horário da última sincronização e log de erros por integração",
+        "erpConversion": "Ver quais contas e contatos capturados viraram negócio, quando o vínculo com o ERP existir"
       },
       "dependencies": {}
     },
@@ -222,6 +231,23 @@
         "mergeAudit": "As mesclagens ficam registradas no log de auditoria, com os registros relacionados transferidos"
       },
       "dependencies": {}
+    },
+    "sales-management": {
+      "title": "Gestão de vendas",
+      "summary": "Vendas por vendedor, país e produto vindas do ERP, comparadas com os orçamentos.",
+      "description": "A gestão de vendas traz para o CRM as vendas faturadas do ERP. Ela reporta as vendas por vendedor, por país e por produto e as compara com o orçamento definido para cada pessoa e país. O atingimento é exibido por pessoa, por país e no total, para que os gestores vejam quem está no ritmo sem sair do CRM.",
+      "capabilities": {
+        "salesByRep": "Vendas por vendedor e período",
+        "salesByCountry": "Vendas por país e empresa do grupo",
+        "salesByProduct": "Vendas por produto e categoria de produto",
+        "budgets": "Orçamentos por vendedor, país e período",
+        "attainment": "Atingimento do orçamento por pessoa, por país e no total"
+      },
+      "dependencies": {
+        "erpIntegration": "Um feed de linhas de vendas faturadas do ERP.",
+        "products": "O catálogo de produtos, para agrupar as vendas por produto e categoria.",
+        "forecasting": "A previsão mostra as vendas esperadas ao lado das vendas realizadas."
+      }
     }
   }
 }

@@ -1,0 +1,205 @@
+{
+  "title": "Campañas",
+  "description": "Envíe newsletters, novedades de productos y promociones a una audiencia guardada, en el idioma de cada contacto.",
+  "new": "Nueva campaña",
+  "singular": "Campaña",
+  "back": "Volver a las campañas",
+  "save": "Guardar borrador",
+  "saved": "Guardado.",
+  "delete": "Eliminar borrador",
+  "deleteConfirm": "¿Eliminar este borrador de campaña?",
+  "count": "{count, plural, one {# campaña} other {# campañas}}",
+  "empty": {
+    "title": "Aún no hay campañas",
+    "description": "Cree un borrador, elija una audiencia, escriba una plantilla por idioma y programe el envío."
+  },
+  "readOnly": "Esta campaña ya no se puede editar porque no es un borrador.",
+  "howSending": {
+    "title": "Cómo funciona el envío",
+    "body": "Los mensajes salen desde su propio buzón, en pequeños lotes controlados. Una tarea diaria programada envía la cola automáticamente. Mientras una campaña se está enviando y esta página está abierta, la cola también se procesa cada 30 segundos, o puede pulsar «Procesar ahora»."
+  },
+  "kinds": {
+    "newsletter": "Newsletter",
+    "product_info": "Información de producto",
+    "campaign": "Campaña",
+    "promotion": "Promoción"
+  },
+  "status": {
+    "draft": "Borrador",
+    "scheduled": "Programada",
+    "sending": "Enviando",
+    "sent": "Enviada",
+    "cancelled": "Cancelada",
+    "failed": "Fallida"
+  },
+  "fields": {
+    "name": "Nombre",
+    "kind": "Tipo",
+    "sender": "Buzón del remitente",
+    "scheduledAt": "Programada para",
+    "batchSize": "Tamaño del lote",
+    "sendInterval": "Pausa entre mensajes (ms)",
+    "audience": "Audiencia",
+    "sent": "Enviados",
+    "failed": "Fallidos",
+    "skipped": "Omitidos",
+    "createdBy": "Creada",
+    "details": "Detalles",
+    "advanced": "Control de ritmo",
+    "notScheduled": "Sin programar",
+    "choose": "Elija un buzón"
+  },
+  "segment": {
+    "title": "Audiencia",
+    "countries": "Países (códigos ISO, separados por comas)",
+    "clientCategories": "Categoría de cliente",
+    "industries": "Sector",
+    "accountTypes": "Tipo de cuenta",
+    "productInterests": "Intereses en productos",
+    "languages": "Idioma del contacto",
+    "any": "Cualquiera",
+    "clear": "Borrar filtros",
+    "visibilityHint": "Solo se incluyen los contactos que usted puede ver. Para llegar a todos, pida a un administrador el alcance de visibilidad «todos»."
+  },
+  "audience": {
+    "title": "Vista previa de la audiencia",
+    "count": "{count, plural, =0 {Sin destinatarios} one {# destinatario} other {# destinatarios}}",
+    "byLanguage": "Por idioma",
+    "excluded": "Excluidos",
+    "noEmail": "Sin correo: {count}",
+    "optOut": "Dados de baja: {count}",
+    "suppressed": "Suprimidos: {count}",
+    "sample": "Muestra",
+    "empty": "Ningún contacto coincide con estos filtros.",
+    "tooLarge": "La audiencia supera el límite de 20.000 destinatarios. Acote los filtros.",
+    "loading": "Contando...",
+    "failed": "No se pudo contar la audiencia."
+  },
+  "templates": {
+    "title": "Plantillas",
+    "subject": "Asunto",
+    "preheader": "Texto de vista previa",
+    "body": "Mensaje",
+    "bodyHint": "Texto sin formato con formato sencillo. Las fichas de producto se añaden debajo del mensaje.",
+    "mergeFields": "Campos de combinación: {fields}",
+    "missingUsesEnglish": "No hay plantilla para este idioma. Los contactos de este idioma reciben la versión en inglés.",
+    "englishRequired": "Se necesita una plantilla en inglés antes de programar.",
+    "unknownFields": "Campos de combinación desconocidos: {fields}",
+    "locales": {
+      "en": "Inglés",
+      "pt-BR": "Portugués (Brasil)",
+      "es": "Español",
+      "zh-CN": "Chino (simplificado)"
+    }
+  },
+  "products": {
+    "title": "Fichas de producto",
+    "add": "Añadir producto",
+    "remove": "Quitar",
+    "search": "Buscar productos",
+    "inactive": "Producto inactivo (se omite al enviar)",
+    "empty": "No hay fichas de producto.",
+    "none": "No se encontraron productos."
+  },
+  "preview": {
+    "title": "Vista previa",
+    "asLanguage": "Ver como",
+    "sampleName": "Alex",
+    "sampleAccount": "Finca de ejemplo",
+    "entity": "Grupo Oboya"
+  },
+  "test": {
+    "title": "Enviar una prueba",
+    "description": "Envía la plantilla seleccionada a un máximo de 5 direcciones desde su propio buzón. No se registra ningún destinatario.",
+    "recipients": "Direcciones (separadas por comas)",
+    "send": "Enviar prueba",
+    "sent": "Prueba enviada.",
+    "rateLimited": "Demasiadas pruebas. Espere unos minutos e inténtelo de nuevo.",
+    "saveFirst": "Guarde la campaña antes de enviar una prueba."
+  },
+  "schedule": {
+    "title": "Enviar",
+    "now": "Enviar ahora",
+    "at": "Programar para una fecha",
+    "confirm": "Programar campaña",
+    "confirmBody": "Se enviará a {count, plural, one {# destinatario} other {# destinatarios}}. La lista de destinatarios queda fijada al confirmar.",
+    "cancel": "Cancelar el envío",
+    "cancelled": "Campaña cancelada.",
+    "scheduled": "Campaña programada.",
+    "processNow": "Procesar ahora",
+    "processed": "Cola procesada.",
+    "progress": "{sent} de {total} procesados",
+    "date": "Fecha y hora",
+    "needSender": "Elija primero un buzón de remitente.",
+    "needEnglish": "Añada primero la plantilla en inglés."
+  },
+  "log": {
+    "title": "Registro de destinatarios",
+    "open": "Registro de destinatarios",
+    "status": "Estado",
+    "email": "Correo electrónico",
+    "language": "Idioma",
+    "sentAt": "Enviado el",
+    "error": "Error",
+    "attempts": "Intentos",
+    "export": "Exportar CSV",
+    "filterAll": "Todos los estados",
+    "empty": "Aún no hay destinatarios."
+  },
+  "recipientStatus": {
+    "queued": "En cola",
+    "sending": "Enviando",
+    "sent": "Enviado",
+    "failed": "Fallido",
+    "skipped_suppressed": "Omitido (suprimido)",
+    "skipped_opt_out": "Omitido (dado de baja)"
+  },
+  "suppressions": {
+    "title": "Lista de supresión",
+    "open": "Lista de supresión",
+    "description": "Direcciones que nunca reciben una campaña, por ejemplo, personas que se dieron de baja.",
+    "add": "Añadir dirección",
+    "email": "Correo electrónico",
+    "reason": "Motivo",
+    "date": "Añadida",
+    "remove": "Quitar",
+    "removeConfirm": "¿Quitar a {email} de la lista de supresión? Podrá volver a recibir campañas.",
+    "empty": "La lista de supresión está vacía.",
+    "reasons": {
+      "unsubscribe": "Se dio de baja",
+      "bounce": "Rebotado",
+      "complaint": "Queja",
+      "manual": "Añadido manualmente"
+    }
+  },
+  "footer": {
+    "unsubscribe": "Darse de baja",
+    "reason": "Recibe este correo porque es contacto de nuestro grupo."
+  },
+  "unsubscribe": {
+    "title": "Darse de baja",
+    "confirm": "¿Desea dejar de recibir nuestros correos de marketing?",
+    "button": "Darme de baja",
+    "done": "Se ha dado de baja correctamente. No recibirá más correos de marketing.",
+    "invalid": "Este enlace de baja no es válido."
+  },
+  "errors": {
+    "noSender": "Elija un buzón de remitente.",
+    "notDraft": "Solo se pueden editar los borradores.",
+    "saveFailed": "No se pudo guardar la campaña.",
+    "sendFailed": "No se pudo enviar la campaña.",
+    "name": "Introduzca el nombre de la campaña.",
+    "campaign_not_draft": "Solo se pueden editar los borradores.",
+    "en_template_required": "Se necesita una plantilla en inglés.",
+    "sender_required": "Elija un buzón de remitente.",
+    "audience_empty": "La audiencia está vacía.",
+    "audience_too_large": "La audiencia supera el límite de 20.000 destinatarios.",
+    "sender_not_allowed": "Use uno de sus propios buzones.",
+    "invalid_schedule": "Elija una fecha futura.",
+    "campaign_not_cancellable": "Esta campaña ya no se puede cancelar.",
+    "invalid_segment": "Los filtros de la audiencia no son válidos.",
+    "record_not_found": "Este registro ya no existe.",
+    "campaign_not_active": "Esta campaña no se está enviando.",
+    "suppression_protected": "Las direcciones que se dieron de baja o presentaron una queja no se pueden quitar de la lista."
+  }
+}

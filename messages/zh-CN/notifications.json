@@ -35,6 +35,26 @@
     "lead_assigned": {
       "title": "你有一条新线索",
       "body": "{name} 已分配给你。"
+    },
+    "account_inactivity_warning": {
+      "title": "客户即将退回公海",
+      "body": "{name}一直没有活动。除非您记录活动，否则将于{date}退回客户公海。"
+    },
+    "account_released": {
+      "title": "客户已退回公海",
+      "body": "{name}已连续{months}个月没有活动，已退回客户公海。"
+    },
+    "account_reclaim_requested": {
+      "title": "认领申请待处理",
+      "body": "{requester}申请重新认领{name}。"
+    },
+    "account_reclaim_decided": {
+      "title": "认领申请已处理",
+      "body": "{decision, select, approve {您重新认领{name}的申请已获批准。} reject {您重新认领{name}的申请已被驳回。} other {您对{name}的申请已更新。}}"
+    },
+    "lead_nominated": {
+      "title": "已被推荐为线索负责人",
+      "body": "{by} 将 {name} 提名为线索{hasEvent, select, yes {(来自展会活动 {event})} other {}}。"
     }
   }
 }

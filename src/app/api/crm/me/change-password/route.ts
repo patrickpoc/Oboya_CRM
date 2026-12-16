@@ -1,30 +1,12 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { clearMustChangePassword } from "@/lib/crm/server/admin-only/auth-metadata";
 import { crmGuard } from "@/lib/crm/server/require-crm-auth";
-import { getSupabaseEnv } from "@/lib/supabase/env";
 
 const bodySchema = z.object({
   currentPassword: z.string().min(1).max(200),
   password: z.string().min(8).max(200),
 });
-
-/**
- * Checks the current password on a throwaway, non-persisting client so the
- * cookie-bound session (and its AAL2 level) is never replaced.
- */
-async function verifyCurrentPassword(email: string, password: string): Promise<boolean> {
-  const { url, anonKey } = getSupabaseEnv();
-  const probe = createClient(url, anonKey, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-  });
-  const { error } = await probe.auth.signInWithPassword({ email, password });
-  // "local" revokes only this probe session; the default "global" would sign
-  // the user out everywhere.
-  if (!error) await probe.auth.signOut({ scope: "local" });
-  return !error;
-}
 
 export async function POST(request: Request) {
   const guard = await crmGuard(undefined, "view", { allowPasswordChangePending: true });
@@ -39,21 +21,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "same_password" }, { status: 400 });
   }
 
-  // 5 attempts per 15 minutes per user. Fails closed if the RPC is missing.
-  const { data: allowed, error: limitError } = await guard.supabase.rpc("crm_rate_limit_hit", {
-    p_bucket: "change_password",
-    p_max: 5,
-    p_window_seconds: 900,
-  });
-  if (limitError) {
-    console.error("crm_rate_limit_hit failed:", limitError.message);
+  // Checked in the database (bcrypt against the caller's own row, so the
+  // cookie-bound session is untouched and no CAPTCHA-gated GoTrue grant is
+  // used). It also applies the rate limit: 5 attempts per 15 minutes per user.
+  const { data: valid, error: verifyError } = await guard.supabase.rpc(
+    "crm_verify_current_password",
+    { p_password: currentPassword }
+  );
+  if (verifyError) {
+    if (verifyError.code === "P0429" || verifyError.message.includes("rate_limited")) {
+      return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+    }
+    console.error("crm_verify_current_password failed:", verifyError.message);
     return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
   }
-  if (allowed !== true) {
-    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
-  }
-
-  if (!(await verifyCurrentPassword(guard.user.email, currentPassword))) {
+  if (valid !== true) {
     return NextResponse.json({ error: "wrong_current_password" }, { status: 400 });
   }
 

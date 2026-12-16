@@ -123,7 +123,8 @@
       "avg": "Média de {field}",
       "min": "Mínimo de {field}",
       "max": "Máximo de {field}"
-    }
+    },
+    "accountPool": "Pool de contas"
   },
   "table": {
     "empty": "Nenhum registro corresponde a este relatório.",

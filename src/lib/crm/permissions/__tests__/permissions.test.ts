@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CrmModule, PermissionOverrides } from "@/lib/crm/types";
@@ -51,8 +51,37 @@ describe("BUILTIN_MATRIX (mirrors the SQL seed)", () => {
     expect(seed).not.toBeNull();
     // The cases seed predates the "reports", "automation" and "products" modules.
     expect(
-      without(parseAccessMatrix(JSON.parse(seed![1])), "reports", "automation", "products", "setup_import")
-    ).toEqual(without(BUILTIN_MATRIX, "reports", "automation", "products", "setup_import"));
+      without(parseAccessMatrix(JSON.parse(seed![1])), "reports", "automation", "products", "setup_import", "account_pool", "events", "campaigns")
+    ).toEqual(without(BUILTIN_MATRIX, "reports", "automation", "products", "setup_import", "account_pool", "events", "campaigns"));
+  });
+
+  it("events defaults equal the events/capture migration $json$ block when it exists", () => {
+    const planned = {
+      super_admin: "full",
+      sales_manager: "full",
+      sales_rep: ["view", "create", "edit"],
+      read_only: ["view"],
+    };
+    for (const [role, level] of Object.entries(planned)) {
+      expect(BUILTIN_MATRIX[role].events).toEqual(level);
+    }
+    const file = "20261214000500_crm_events_capture.sql";
+    const dir = path.resolve(__dirname, "../../../../../supabase/migrations");
+    if (existsSync(path.join(dir, file))) {
+      const seed = migration(file).match(/\$json\$([\s\S]*?)\$json\$/);
+      expect(seed).not.toBeNull();
+      expect(JSON.parse(seed![1])).toEqual(planned);
+    }
+  });
+
+  it("campaigns defaults equal the campaigns migration $json$ block", () => {
+    const seed = migration("20261214000200_crm_campaigns.sql").match(/\$json\$([\s\S]*?)\$json\$/);
+    expect(seed).not.toBeNull();
+    const defaults = JSON.parse(seed![1]) as Record<string, unknown>;
+    expect(defaults).toEqual({ super_admin: "full", sales_manager: "none", sales_rep: "none", read_only: "none" });
+    for (const [role, level] of Object.entries(defaults)) {
+      expect(BUILTIN_MATRIX[role].campaigns).toEqual(level);
+    }
   });
 
   it("setup_import defaults equal the XBB import migration $json$ block", () => {
@@ -82,6 +111,26 @@ describe("BUILTIN_MATRIX (mirrors the SQL seed)", () => {
     expect(defaults).toEqual({ super_admin: "full", sales_manager: ["view"], sales_rep: "none", read_only: "none" });
     for (const [role, level] of Object.entries(defaults)) {
       expect(BUILTIN_MATRIX[role].automation).toEqual(level);
+    }
+  });
+
+  it("account_pool defaults equal the planned account-pool migration $json$ block", () => {
+    const planned = {
+      super_admin: "full",
+      sales_manager: ["view", "create", "edit"],
+      sales_rep: ["view", "create"],
+      read_only: ["view"],
+    };
+    for (const [role, level] of Object.entries(planned)) {
+      expect(BUILTIN_MATRIX[role].account_pool).toEqual(level);
+    }
+    // Pending Task 1: the migration does not exist yet; once it does, it must match.
+    const file = "20261214000300_crm_account_pool.sql";
+    const dir = path.resolve(__dirname, "../../../../../supabase/migrations");
+    if (existsSync(path.join(dir, file))) {
+      const seed = migration(file).match(/\$json\$([\s\S]*?)\$json\$/);
+      expect(seed).not.toBeNull();
+      expect(JSON.parse(seed![1])).toEqual(planned);
     }
   });
 

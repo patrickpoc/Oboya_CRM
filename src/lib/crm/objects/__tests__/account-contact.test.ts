@@ -58,6 +58,14 @@ describe("account config", () => {
     expect(create.safeParse({ ...base, entities: [{ entityId: "nope", isPrimary: true }] }).success).toBe(false);
   });
 
+  it("stores product interests as a filterable multi-picklist", () => {
+    expect(create.parse({ name: "A", type: "customer", product_interests: ["pots", "trays"] }).product_interests).toEqual([
+      "pots",
+      "trays",
+    ]);
+    expect(getField(accountConfig, "product_interests")?.filterable).toBe(true);
+  });
+
   it("filters on type, country, segment, entity and owner", () => {
     const filterable = accountConfig.fields.filter((f) => f.filterable).map((f) => f.key);
     expect(filterable).toEqual(
@@ -91,6 +99,12 @@ describe("contact config", () => {
     expect(update.safeParse({ account_id: null }).success).toBe(false);
     expect(update.safeParse({ full_name: "X" }).success).toBe(false);
     expect(update.safeParse({ title: "Buyer" }).success).toBe(true);
+  });
+
+  it("accepts opt-out and locale, never writes email_opt_out_at", () => {
+    const parsed = update.parse({ email_opt_out: true, locale: "pt-BR", email_opt_out_at: "2026-01-01T00:00:00Z" });
+    expect(parsed).toEqual({ email_opt_out: true, locale: "pt-BR" });
+    expect(update.safeParse({ locale: "fr" }).success).toBe(false);
   });
 
   it("lists opportunities where the contact is primary", () => {

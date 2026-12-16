@@ -8,6 +8,7 @@ export type Translate = (key: string, values?: Record<string, string | number>) 
 const FALLBACKS: Record<string, string> = {
   "reports.engine.restricted": "(restricted)",
   "reports.engine.empty": "(none)",
+  "reports.engine.accountPool": "Account pool",
   "reports.engine.total": "Total",
   "record.yes": "Yes",
   "record.no": "No",
@@ -36,7 +37,8 @@ export function makeLabeler(ctx: LabelContext) {
   const resolve = (field: FieldConfig, key: string, bucket?: ReportBucket): { text: string; restricted: boolean } => {
     const ok = (text: string) => ({ text, restricted: false });
     const hidden = () => ({ text: restricted(), restricted: true });
-    if (key === "") return ok(t("reports.engine.empty"));
+    // A null owner is a pooled account.
+    if (key === "") return ok(t(field.type === "owner" ? "reports.engine.accountPool" : "reports.engine.empty"));
     if (bucket && (field.type === "date" || field.type === "datetime")) return ok(bucketLabel(key, bucket, locale));
     const found = (text: string | undefined) => (text === undefined ? hidden() : ok(text));
     switch (field.type) {

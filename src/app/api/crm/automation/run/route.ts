@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { RunResponse } from "@/lib/crm/automation/api-contract";
+import { runAccountPool } from "@/lib/crm/server/admin-only/account-pool-run";
 import { runAutomation } from "@/lib/crm/server/admin-only/automation-run";
 import { crmGuard } from "@/lib/crm/server/require-crm-auth";
 import { dbErrorResponse, jsonError } from "@/lib/crm/setup/api.server";
@@ -22,6 +23,7 @@ export async function POST() {
 
   try {
     const run: RunResponse = { run: await runAutomation({ trigger: "manual", actorId: guard.user.id }) };
+    await runAccountPool({ trigger: "manual", actorId: guard.user.id }).catch((e) => console.error("[account pool run]", (e as { code?: string })?.code));
     return NextResponse.json(run);
   } catch (error) {
     return dbErrorResponse(error as { code?: string; message?: string }, "Automation run");

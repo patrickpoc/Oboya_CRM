@@ -117,6 +117,7 @@
     "invalid_entity": "The selected company is not available.",
     "constraint": "The data was rejected by a database rule.",
     "duplicate": "A duplicate record already exists.",
+    "pooled": "The matched account is in the account pool and cannot be updated by import.",
     "failed": "The row could not be imported.",
     "network": "Network error. The batch could not be sent.",
     "cancelled": "The import was cancelled.",

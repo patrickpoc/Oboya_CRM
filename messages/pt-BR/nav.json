@@ -35,5 +35,9 @@
   "picklists": "Listas de opções",
   "leadAssignment": "Atribuição de leads",
   "auditLog": "Log de auditoria",
-  "dataImport": "Importação de dados"
+  "dataImport": "Importação de dados",
+  "accountPool": "Pool de contas",
+  "capture": "Captura",
+  "events": "Eventos",
+  "sales-management": "Gestão de vendas"
 }

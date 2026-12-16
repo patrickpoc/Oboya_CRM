@@ -24,7 +24,8 @@
     "description": "描述",
     "closedAt": "关闭时间",
     "createdAt": "创建时间",
-    "updatedAt": "最后修改时间"
+    "updatedAt": "最后修改时间",
+    "productCategory": "产品类别"
   },
   "status": {
     "open": "进行中",

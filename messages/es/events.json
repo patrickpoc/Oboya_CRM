@@ -1,0 +1,72 @@
+{
+  "title": "Eventos",
+  "singular": "Evento",
+  "description": "Ferias, networking y otros eventos, con los contactos captados en cada uno.",
+  "list": {
+    "searchPlaceholder": "Buscar eventos",
+    "empty": "Aún no hay eventos.",
+    "emptyFiltered": "Ningún evento coincide con estos filtros.",
+    "count": "{count, plural, one {# evento} other {# eventos}}",
+    "new": "Nuevo evento",
+    "filterType": "Tipo",
+    "filterPeriod": "Periodo",
+    "period": {
+      "upcoming": "Próximos",
+      "past": "Pasados",
+      "all": "Todos"
+    }
+  },
+  "fields": {
+    "name": "Nombre",
+    "type": "Tipo",
+    "startsOn": "Comienza el",
+    "endsOn": "Termina el",
+    "location": "Lugar",
+    "country": "País",
+    "entity": "Empresa del grupo",
+    "description": "Descripción",
+    "owner": "Propietario",
+    "members": "Registros captados",
+    "createdAt": "Creado"
+  },
+  "type": {
+    "exhibition": "Feria",
+    "networking": "Networking",
+    "other": "Otro"
+  },
+  "form": {
+    "createTitle": "Nuevo evento",
+    "editTitle": "Editar evento",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "saved": "Evento guardado.",
+    "deleted": "Evento eliminado.",
+    "confirmDelete": "¿Eliminar este evento? Los registros captados se conservan."
+  },
+  "detail": {
+    "overview": "Resumen",
+    "members": "Registros captados",
+    "captureMore": "Captar contactos para este evento",
+    "noMembers": "Aún no se ha captado nada en este evento.",
+    "capturedBy": "Captado por",
+    "capturedAt": "Captado el",
+    "lastActivity": "Última actividad",
+    "noActivitySince": "Sin actividad desde el evento",
+    "object": {
+      "lead": "Lead",
+      "account": "Cuenta",
+      "contact": "Contacto"
+    },
+    "unlink": "Quitar del evento",
+    "confirmUnlink": "¿Quitar este registro del evento? El registro en sí se conserva."
+  },
+  "recordCard": {
+    "title": "Eventos",
+    "empty": "No captado en ningún evento."
+  },
+  "errors": {
+    "notFound": "Evento no encontrado.",
+    "forbidden": "No tiene acceso a este evento.",
+    "datesOrder": "La fecha de fin no puede ser anterior a la de inicio."
+  }
+}

@@ -52,7 +52,8 @@
       "one_primary_required": "Elige exactamente una empresa del grupo como principal.",
       "duplicate": "Ya existe un registro con estos datos.",
       "forbidden": "No tienes permiso para hacer esto.",
-      "no_assignee": "No hay ningún propietario elegible disponible para este lead. Se queda con el propietario actual."
+      "no_assignee": "No hay ningún propietario elegible disponible para este lead. Se queda con el propietario actual.",
+      "reclaim_locked": "El bloqueo de recuperación de este usuario sobre esta cuenta sigue activo."
     }
   },
   "deleteDialog": {

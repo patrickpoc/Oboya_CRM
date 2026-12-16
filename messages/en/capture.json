@@ -1,0 +1,189 @@
+{
+  "title": "Capture contacts",
+  "description": "Scan name cards, logos or directory pages, review the data, and save it to the CRM.",
+  "intake": {
+    "takePhoto": "Take photo",
+    "uploadImages": "Upload images",
+    "pasteText": "Paste text",
+    "pasteTextPlaceholder": "Paste the text of a card or directory page",
+    "modeSingle": "Single card",
+    "modeBatch": "Batch",
+    "modeDirectory": "Directory page",
+    "languages": "Recognition languages",
+    "languageChinese": "Chinese",
+    "prepareOffline": "Prepare offline recognition",
+    "preparing": "Downloading language data...",
+    "prepared": "Ready to work offline.",
+    "unsupportedFile": "This file is not an image.",
+    "fileTooLarge": "This image is larger than 15 MB.",
+    "tooMany": "Too many images at once."
+  },
+  "ocr": {
+    "loading": "Loading text recognition...",
+    "recognizing": "Reading the image...",
+    "progress": "{percent}%",
+    "failed": "Could not read this image.",
+    "retry": "Try again",
+    "noText": "No text found in this image."
+  },
+  "queue": {
+    "title": "Queue",
+    "count": "{count, plural, one {# item} other {# items}}",
+    "remove": "Remove",
+    "saveAllReady": "Save all ready",
+    "status": {
+      "pending": "Waiting",
+      "reading": "Reading",
+      "review": "To review",
+      "ready": "Ready",
+      "saving": "Saving",
+      "saved": "Saved",
+      "error": "Error"
+    }
+  },
+  "fields": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "title": "Job title",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone",
+    "mobile": "Mobile",
+    "website": "Website",
+    "street": "Street",
+    "city": "City",
+    "state": "State",
+    "postalCode": "Postal code",
+    "country": "Country",
+    "registration": "Registration number",
+    "rawText": "Recognized text",
+    "confidenceLow": "Please check this value"
+  },
+  "atlas": {
+    "title": "Oboya Atlas",
+    "notConfigured": "Atlas is not configured for this country.",
+    "unavailable": "Atlas is not available right now.",
+    "searching": "Searching Atlas...",
+    "noResults": "No company found in Atlas.",
+    "exact": "Exact match",
+    "similar": "Similar",
+    "reason": {
+      "registration": "Same registration number",
+      "domain": "Same website",
+      "name": "Similar name"
+    },
+    "select": "Select",
+    "selected": "Selected",
+    "noneOfThese": "None of these",
+    "openInAtlas": "Open in Atlas",
+    "skip": "Skip Atlas",
+    "create": {
+      "title": "Add to Atlas",
+      "segment": "Segment",
+      "activity": "Activity",
+      "place": "Municipality",
+      "submit": "Add to Atlas",
+      "created": "Company added to Atlas.",
+      "exists": "This company already exists in Atlas."
+    },
+    "errors": {
+      "not_configured": "Atlas is not configured for this country.",
+      "unauthorized": "Atlas rejected the request.",
+      "wrong_country": "Atlas does not cover this country.",
+      "crm_off": "Atlas CRM is turned off for this country.",
+      "rate_limited": "Too many requests to Atlas, wait a moment and try again.",
+      "invalid_response": "Atlas returned an unexpected answer.",
+      "unavailable": "Atlas is not available right now.",
+      "exists": "This company already exists in Atlas.",
+      "name_required": "A company name is required.",
+      "bad_cnpj": "The CNPJ is not valid.",
+      "bad_cnae": "The activity code is not valid.",
+      "bad_municipality": "The municipality is not valid.",
+      "bad_phone": "The phone number is not valid.",
+      "bad_segment": "The segment is not valid.",
+      "busy": "Atlas is busy, try again in a moment.",
+      "capture_key_reused": "This card was already sent to Atlas with different details; start a new capture."
+    },
+    "searchAgain": "Search again",
+    "change": "Change",
+    "skipped": "Atlas skipped for this card.",
+    "backToResults": "Back to results"
+  },
+  "crm": {
+    "title": "CRM",
+    "searching": "Checking the CRM...",
+    "accountMatches": "Accounts",
+    "contactMatches": "Contacts",
+    "noMatches": "No account or contact found.",
+    "useExisting": "Use this one",
+    "createNew": "Create new",
+    "noContact": "No contact",
+    "hiddenRecord": "This record already exists in the CRM.",
+    "ownedBy": "Owned by {name}",
+    "unowned": "No active owner",
+    "exactBlocks": "This record already exists, so a new one cannot be created.",
+    "confirmSimilar": "This is a different company",
+    "addNoteOnly": "Add a note only",
+    "noAccount": "No account"
+  },
+  "owner": {
+    "title": "Owner",
+    "self": "I will own it",
+    "other": "Nominate another seller",
+    "pickUser": "Choose a seller",
+    "leadExplanation": "A lead is created for that seller, who is notified.",
+    "notApplicable": "The account already has an owner.",
+    "currentOwner": "Current owner: {name}"
+  },
+  "comment": {
+    "label": "Comment",
+    "placeholder": "Optional note",
+    "target": {
+      "contact": "Saved as a note on the contact",
+      "account": "Saved as a note on the account",
+      "lead": "Saved as a note on the lead"
+    }
+  },
+  "event": {
+    "label": "Event",
+    "standalone": "No event",
+    "choose": "Choose an event",
+    "createNew": "New event",
+    "quickCreateTitle": "Create event"
+  },
+  "commit": {
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Saved.",
+    "openAccount": "Open account",
+    "openContact": "Open contact",
+    "openLead": "Open lead",
+    "openEvent": "Open event",
+    "nextCard": "Next card",
+    "error": {
+      "forbidden": "You cannot use this record.",
+      "exists": "This record already exists.",
+      "bad_nominee": "This seller cannot receive it.",
+      "owner_taken": "This account already has an owner.",
+      "rate_limited": "Too many requests. Try again in a moment.",
+      "validation": "Please check the form.",
+      "unavailable": "Could not save. Try again.",
+      "not_configured": "Atlas is not configured for this country."
+    },
+    "accountPool": "This account is in the pool. Claim it from the Account pool."
+  },
+  "review": {
+    "blocked": {
+      "atlasPending": "Pick a company in Atlas, add it, or skip Atlas first.",
+      "matching": "Checking the CRM...",
+      "nothing": "Choose an account or a contact to save.",
+      "company": "Enter the company name.",
+      "country": "Enter the 2-letter country code.",
+      "lastName": "Enter the contact's last name.",
+      "exactAccount": "This account already exists. Use it instead of creating a new one.",
+      "confirmSimilar": "Confirm that this is a different company, or use the existing one.",
+      "exactContact": "This contact already exists. Use it to add a note only.",
+      "nominee": "Choose the seller who will own it."
+    }
+  }
+}

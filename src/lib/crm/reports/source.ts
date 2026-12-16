@@ -64,6 +64,7 @@ export async function scanRows(
       select: opts.select,
       timeZone: opts.timeZone,
       count,
+      includePooled: true,
     });
     if (opts.order) builder = builder.order(opts.order.field, { ascending: opts.order.asc, nullsFirst: false });
     const size = Math.min(SCAN_CHUNK, opts.wanted - offset);

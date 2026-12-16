@@ -22,7 +22,11 @@
     "billingCountry": "País de facturación",
     "description": "Descripción",
     "createdAt": "Creado",
-    "updatedAt": "Última modificación"
+    "updatedAt": "Última modificación",
+    "productInterests": "Intereses en productos",
+    "pooledAt": "Devuelta al pool",
+    "lastActivity": "Última actividad",
+    "releaseOn": "Vuelve al pool el"
   },
   "types": {
     "customer": "Cliente",

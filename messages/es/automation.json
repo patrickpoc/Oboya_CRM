@@ -6,7 +6,8 @@
     "assignment": "Asignación de leads",
     "stage-tasks": "Tareas por etapa",
     "alerts": "Alertas y SLA",
-    "runs": "Ejecuciones"
+    "runs": "Ejecuciones",
+    "account-pool": "Pool de cuentas"
   },
   "common": {
     "save": "Guardar",
@@ -238,7 +239,10 @@
       "stalled": "Estancadas",
       "overdue": "Vencidas",
       "sla": "SLA",
-      "retention": "Limpiados"
+      "retention": "Limpiados",
+      "poolWarned": "Avisos del pool",
+      "poolReleased": "Devueltas al pool",
+      "poolRequestsExpired": "Solicitudes caducadas"
     },
     "noCounts": "Nada que hacer",
     "errorCount": "{count, plural, =0 {Ninguno} one {# error} other {# errores}}",
@@ -252,5 +256,21 @@
   "sla": {
     "taskSubject": "El lead {name} incumplió el SLA de primera respuesta",
     "taskBody": "El responsable no respondió dentro del SLA. Haz seguimiento con él o contacta al lead."
+  },
+  "accountPool": {
+    "title": "Pool de cuentas",
+    "description": "Las cuentas sin actividad comercial se devuelven a un pool compartido. Primero se avisa al propietario, y el antiguo propietario no puede recuperar la cuenta sin la aprobación de la dirección.",
+    "enabled": "Devolver al pool las cuentas inactivas",
+    "warnAfterMonths": "Avisar al propietario después de (meses)",
+    "releaseAfterMonths": "Devolver al pool después de (meses)",
+    "lockMonths": "Bloqueo del antiguo propietario durante (meses)",
+    "activeSince": "Contar la inactividad desde",
+    "activeSinceHint": "Por defecto es el día en que se activa la política, para que las cuentas dormidas no se liberen de golpe. Elija una fecha anterior para aplicar la política de inmediato.",
+    "notifyManager": "Avisar también al responsable del propietario cuando se devuelva una cuenta",
+    "activityDefinition": "Qué cuenta como actividad: llamadas, reuniones, notas y correos enviados registrados en la cuenta, sus contactos o sus oportunidades; cualquier tarea marcada como hecha; una oportunidad nueva o modificada (etapa, importe, fecha de cierre, siguiente paso); un contacto nuevo. No cuentan la edición de la propia cuenta, los correos recibidos, las tareas abiertas ni los elementos automáticos.",
+    "validation": {
+      "warnBeforeRelease": "El aviso debe darse antes de que la cuenta se devuelva al pool."
+    },
+    "saved": "Configuración del pool de cuentas guardada"
   }
 }
