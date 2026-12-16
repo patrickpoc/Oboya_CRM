@@ -1,5 +1,10 @@
 {
   "title": "活动",
+  "viewToggle": {
+    "label": "视图",
+    "tasks": "我的任务",
+    "list": "所有活动"
+  },
   "singular": "活动",
   "fields": {
     "subject": "主题",

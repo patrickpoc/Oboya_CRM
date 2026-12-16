@@ -3,7 +3,6 @@ import {
   Briefcase,
   Building2,
   Globe2,
-  CalendarCheck,
   CalendarDays,
   ChartColumn,
   Contact,
@@ -130,8 +129,16 @@ const salesGroup: CrmNavItem = {
       icon: LayoutList,
       module: "opportunities",
     },
-    { labelKey: "tasks", label: "My tasks", href: "/tasks", icon: ListChecks, module: "activities", badge: "tasksDue" },
-    { labelKey: "activities", label: "Activities", href: "/activities", icon: CalendarCheck, module: "activities" },
+    // one entry for both: the day view of my tasks and the table of every activity (switch in the page header)
+    {
+      labelKey: "tasks",
+      label: "Tasks & activities",
+      href: "/tasks",
+      matchPrefix: "/activities",
+      icon: ListChecks,
+      module: "activities",
+      badge: "tasksDue",
+    },
     ...roadmapItems("sales"),
   ],
 };

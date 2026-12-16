@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ActivityViewToggle } from "@/components/crm/activities/ActivityViewToggle";
 import { ObjectListView } from "@/components/crm/list/ObjectListView";
 import { AccessDenied } from "@/components/crm/permissions/AccessDenied";
 import { activityConfig } from "@/lib/crm/objects/activity";
@@ -41,6 +42,7 @@ export default async function ActivitiesPage({
       object="activity"
       lookups={lookups}
       initial={initial ? { key, ...initial } : undefined}
+      headerActions={<ActivityViewToggle current="list" />}
     />
   );
 }

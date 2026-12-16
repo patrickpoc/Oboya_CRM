@@ -157,9 +157,9 @@ describe("navigation", () => {
     }
   });
 
-  it("orders Sales like the work: leads, accounts, contacts, events, pipeline, deals, tasks, activities", () => {
+  it("orders Sales like the work: leads, accounts, contacts, events, pipeline, deals, tasks and activities", () => {
     const sales = crmNavigation.find((i) => i.labelKey === "sales")!;
-    expect(sales.children?.slice(0, 10).map((c) => c.labelKey)).toEqual([
+    expect(sales.children?.slice(0, 9).map((c) => c.labelKey)).toEqual([
       "leads",
       "accounts",
       "accountPool",
@@ -169,8 +169,10 @@ describe("navigation", () => {
       "pipeline",
       "opportunities",
       "tasks",
-      "activities",
     ]);
+    // tasks and activities share one entry, still active on the activity pages
+    expect(findActiveHref("/activities")).toBe("/tasks");
+    expect(findActiveHref("/activities/123")).toBe("/tasks");
   });
 
   it("sums badges of a group", () => {
