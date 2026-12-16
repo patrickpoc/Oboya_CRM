@@ -295,7 +295,7 @@ function describe(country: string, c: AtlasCompany): string {
   if (c.fit !== undefined) parts.push(`Fit: ${c.fit}/100`);
   if (c.tradeName && c.tradeName !== c.name) parts.push(`Trade name: ${c.tradeName}`);
   if (c.atlasUrl) parts.push(c.atlasUrl);
-  return parts.join(" Â· ").slice(0, 2000);
+  return parts.join(" · ").slice(0, 2000);
 }
 
 type Entity = { id: string; country_code: string | null; default_currency: string };
@@ -332,7 +332,7 @@ async function insertOpportunity(
   return db
     .from("crm_opportunities")
     .insert({
-      name: `${a.name} â€” Atlas`.slice(0, 200),
+      name: `${a.name} — Atlas`.slice(0, 200),
       account_id: a.accountId,
       pipeline_id: a.pipelineId,
       stage_id: a.stageId,

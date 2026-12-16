@@ -67,6 +67,9 @@ describe("atlas signature", () => {
     const shared = { ATLAS_INTEGRATION_SECRET: "one-for-all" };
     expect(secretForCountry(shared, "ZA")).toBe("one-for-all");
     expect(secretForCountry(shared, "BR")).toBe("one-for-all");
+    expect(secretForCountry(shared, "US")).toBe("one-for-all");
+    expect(secretForCountry({ ...shared, ATLAS_INTEGRATION_SECRET_US: "us-own" }, "US")).toBe("us-own");
+    expect(secretForCountry({ ...shared, ATLAS_INTEGRATION_SECRET_US: "us-own" }, "ZA")).toBe("one-for-all");
     expect(secretForCountry({ ...shared, ATLAS_INTEGRATION_SECRET_ZA: "za-own" }, "ZA")).toBe("za-own");
     expect(secretForCountry({ ...shared, ATLAS_INTEGRATION_SECRET_ZA: "za-own" }, "BR")).toBe("one-for-all");
     const h = atlasSignatureHeader("one-for-all", "POST", "/api/inbound/atlas/send", "BR", "{}", NOW);
@@ -111,6 +114,8 @@ describe("atlas normalize", () => {
   it("reads the country of an Atlas reference", () => {
     expect(atlasRefCountry("atlas:ZA:12345")).toBe("ZA");
     expect(atlasRefCountry("rfq:12345")).toBeNull();
+    // the United States keys its companies by uuid
+    expect(atlasRefCountry("atlas:US:01a25aef-8186-798d-95a8-d7f4e05080c4")).toBe("US");
   });
 });
 
