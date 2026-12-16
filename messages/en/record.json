@@ -52,6 +52,7 @@
       "one_primary_required": "Choose exactly one primary group company.",
       "duplicate": "A record with these details already exists.",
       "forbidden": "You do not have permission to do this.",
+      "owner_without_country": "That person does not work in this record's country, so they could not open it. Choose someone from the same country (Setup > Countries).",
       "no_assignee": "No eligible owner is available for this lead. It stays with the current owner.",
       "reclaim_locked": "This user's reclaim lock on this account is still active."
     }

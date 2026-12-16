@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { BRAZIL_FIXTURE_SQL } from "./country-fixture";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -90,6 +91,7 @@ beforeAll(async () => {
   await db.exec(`
     insert into auth.users (id, email) values ('${alice}', 'alice@example.com'), ('${bob}', 'bob@example.com'), ('${admin}', 'admin@example.com'), ('${unrelated}', 'unrelated@example.com');
     update public.crm_users set status = 'active', role = case id when '${alice}'::uuid then 'sales_manager' when '${admin}'::uuid then 'super_admin' else 'sales_rep' end;
+    ${BRAZIL_FIXTURE_SQL}
     insert into public.crm_accounts (id, name, owner_id) values ('${account}', 'Alice account', '${alice}');
     insert into public.crm_leads (id, last_name, owner_id, status, converted_at, converted_account_id)
       values ('${lead}', 'Converted buyer', '${alice}', 'qualified', now(), '${account}');

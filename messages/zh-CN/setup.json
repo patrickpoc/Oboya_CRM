@@ -281,6 +281,10 @@
     "new": "新阶段",
     "edit": "编辑阶段",
     "invariantTitle": "更改未保存",
+    "sharedBody": "{country} 使用所有国家共享的销售漏斗。为 {country} 创建专属漏斗即可使用不同的阶段；已在共享漏斗中的商机会保留在原处。",
+    "createOwn": "创建 {country} 的漏斗",
+    "ownCreated": "已为该国家创建漏斗",
+    "ownPipeline": "{country} 的漏斗",
     "rulesHint": "销售管道始终至少保留一个已启用的进行中阶段、恰好一个赢单阶段和至少一个输单阶段。",
     "reorderHint": "拖动阶段或使用箭头调整顺序。",
     "kinds": {

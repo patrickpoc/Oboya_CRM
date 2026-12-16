@@ -4,7 +4,8 @@ import { authenticateAtlas, atlasSignatureHeader, secretForCountry, signedBytes 
 import { normalizeName, normalizeRegistration, sameCity, atlasRefCountry } from "../normalize";
 import { parseAccountsQuery, parseCreateEntity, parseLookup, parseSend } from "../schema";
 import { buildStatus, pickOpportunity, type OpportunityRow } from "../status";
-import { accountsPage, createEntity, listEntities, lookup, sendCompany } from "../service";
+import { accountsPage, createEntity, listEntities, listStages, lookup, sendCompany } from "../service";
+import { publicSiteUrl } from "../site-url";
 
 // ---------------------------------------------------------------------------------------------------------------------
 // signature
@@ -293,6 +294,8 @@ class FakeDb {
   failInsert = "";
   failUpdate = "";
   pickOwner: string | null = null;
+  /** Who works in which country (crm_user_countries); super_admin works everywhere. */
+  access: Record<string, string[]> = { "u-seller": ["ZA", "BR"], "u-owner": ["ZA"], "u-read": ["ZA"] };
   tables: Record<string, Row[]> = {
     crm_accounts: [],
     crm_account_entities: [],
@@ -305,10 +308,10 @@ class FakeDb {
     ],
     crm_roles: [{ id: "sales_rep", can_write: true }, { id: "read_only", can_write: false }],
     crm_entities: [
-      { id: ENTITY_INTL, name: "Oboya Horticulture", country_code: null, default_currency: "USD", active: true, sort_order: 10 },
+      { id: ENTITY_INTL, name: "Oboya Horticulture", country_code: "ZA", default_currency: "USD", active: true, sort_order: 10 },
       { id: ENTITY_BR, name: "Oboya Horticultura", country_code: "BR", default_currency: "BRL", active: true, sort_order: 20 },
     ],
-    crm_pipelines: [{ id: "p1", is_default: true, active: true, sort_order: 10 }],
+    crm_pipelines: [{ id: "p1", name: "Sales", country_code: null, is_default: true, active: true, sort_order: 10 }],
     crm_pipeline_stages: [
       { id: "s-lost", pipeline_id: "p1", label: "Closed lost", probability: 0, sort_order: 90, kind: "lost", active: true },
       { id: "s2", pipeline_id: "p1", label: "Qualification", probability: 20, sort_order: 20, kind: "open", active: true },
@@ -318,6 +321,7 @@ class FakeDb {
   from(table: string) { return new Query(this, table); }
   rpc(name: string, args: Record<string, unknown>) {
     if (name === "crm_atlas_pick_owner") return Promise.resolve({ data: this.pickOwner, error: null });
+    if (name === "crm_user_has_country") return Promise.resolve({ data: (this.access[String(args.p_user)] ?? []).includes(String(args.p_code)), error: null });
     if (name === "crm_atlas_similar_accounts") {
       const data = this.tables.crm_accounts
         .filter((a) => !a.deleted_at && a.country_code === args.p_country)
@@ -502,17 +506,96 @@ describe("atlas lookup, entities and sync page", () => {
     expect((await lookup(asDb(db), "BR", { atlasRef: "atlas:BR:1", company: { name: "Green Nursery (Pty) Ltd", registration: "2015 123456 07" } }, site)).matches).toHaveLength(0);
   });
 
-  it("offers every active company of the group, the ones of the country first, and lets any of them be the selling entity", async () => {
+  it("offers each country only its own companies, and refuses a company of another country as the selling entity", async () => {
     const db = new FakeDb();
-    db.tables.crm_entities.push({ id: "00000000-0000-4000-8000-000000000204", name: "Inactive Co", country_code: null, default_currency: "USD", active: false, sort_order: 5 });
-    expect((await listEntities(asDb(db), "ZA")).map((e) => e.name)).toEqual(["Oboya Horticulture", "Oboya Horticultura"]);
-    expect((await listEntities(asDb(db), "BR")).map((e) => e.name)).toEqual(["Oboya Horticultura", "Oboya Horticulture"]);
-    // a company registered in Brazil can sell into South Africa
-    const r = await send(db, { entityId: ENTITY_BR });
-    expect(r.status).toBe(201);
+    db.tables.crm_entities.push({ id: "00000000-0000-4000-8000-000000000204", name: "Inactive Co", country_code: "ZA", default_currency: "USD", active: false, sort_order: 5 });
+    db.tables.crm_entities.push({ id: "00000000-0000-4000-8000-000000000205", name: "Nobody Yet", country_code: null, default_currency: "USD", active: true, sort_order: 6 });
+    expect((await listEntities(asDb(db), "ZA")).map((e) => e.name)).toEqual(["Oboya Horticulture"]);
+    expect((await listEntities(asDb(db), "BR")).map((e) => e.name)).toEqual(["Oboya Horticultura"]);
+    expect(await listEntities(asDb(db), "US")).toEqual([]);
+    // a company registered in Brazil cannot sell into South Africa, and neither can one that belongs to no country
+    expect(await send(db, { entityId: ENTITY_BR })).toEqual({ status: 400, body: { error: "unknown_entity" } });
+    expect(await send(db, { entityId: "00000000-0000-4000-8000-000000000205" })).toEqual({ status: 400, body: { error: "unknown_entity" } });
+    expect(db.tables.crm_accounts).toHaveLength(0);
+    // its own company works, with the currency of that company
+    const ok = await send(db, { atlasRef: "atlas:BR:9", entityId: ENTITY_BR, userEmail: "seller@oboya.com", company: { registration: "11222333000181" } }, "BR");
+    expect(ok.status).toBe(201);
     expect(db.tables.crm_opportunities[0]).toMatchObject({ entity_id: ENTITY_BR, currency: "BRL" });
   });
 
+  it("lists the pipelines of a country: its own when it has any, else the shared ones, open stages only", async () => {
+    const db = new FakeDb();
+    const shared = await listStages(asDb(db), "ZA");
+    expect(shared).toEqual([{ id: "p1", name: "Sales", default: true, stages: [{ id: "s1", label: "Prospecting", probability: 10 }, { id: "s2", label: "Qualification", probability: 20 }] }]);
+    db.tables.crm_pipelines.push({ id: "p-us", name: "US sales", country_code: "US", is_default: true, active: true, sort_order: 5 });
+    db.tables.crm_pipelines.push({ id: "p-us-off", name: "US old", country_code: "US", is_default: false, active: false, sort_order: 6 });
+    db.tables.crm_pipelines.push({ id: "p-us-empty", name: "US empty", country_code: "US", is_default: false, active: true, sort_order: 7 });
+    db.tables.crm_pipeline_stages.push({ id: "us1", pipeline_id: "p-us", label: "Cold lead", probability: 5, sort_order: 1, kind: "open", active: true });
+    db.tables.crm_pipeline_stages.push({ id: "us-off", pipeline_id: "p-us", label: "Retired", probability: 5, sort_order: 2, kind: "open", active: false });
+    db.tables.crm_pipeline_stages.push({ id: "us-won", pipeline_id: "p-us", label: "Won", probability: 100, sort_order: 3, kind: "won", active: true });
+    expect((await listStages(asDb(db), "US")).map((p) => [p.id, p.stages.map((s) => s.id)])).toEqual([["p-us", ["us1"]]]);
+    // the other countries are not changed by it
+    expect((await listStages(asDb(db), "ZA")).map((p) => p.id)).toEqual(["p1"]);
+    // no pipeline at all for the country: nothing to choose
+    db.tables.crm_pipelines.length = 0;
+    expect(await listStages(asDb(db), "ZA")).toEqual([]);
+  });
+
+  it("sends into the stage the seller chose, and only into a stage of the country", async () => {
+    const db = new FakeDb();
+    const r = await send(db, { stageId: "s2" });
+    expect(r.status).toBe(201);
+    expect(db.tables.crm_opportunities[0]).toMatchObject({ stage_id: "s2", pipeline_id: "p1" });
+    expect(r.status === 201 && r.body.stage).toEqual({ label: "Qualification", kind: "open" });
+
+    const db2 = new FakeDb();
+    db2.tables.crm_pipelines.push({ id: "p-us", name: "US sales", country_code: "US", is_default: true, active: true, sort_order: 5 });
+    db2.tables.crm_pipeline_stages.push({ id: "us1", pipeline_id: "p-us", label: "Cold lead", probability: 5, sort_order: 1, kind: "open", active: true });
+    // ZA has no pipeline of its own: it uses the shared one, never the US one; a closed stage is not a place to send a lead
+    expect(await send(db2, { stageId: "us1" })).toEqual({ status: 400, body: { error: "invalid_stage" } });
+    expect(await send(db2, { stageId: "s-lost" })).toEqual({ status: 400, body: { error: "invalid_stage" } });
+    expect(await send(db2, { stageId: "11111111-1111-4111-8111-111111111111" })).toEqual({ status: 400, body: { error: "invalid_stage" } });
+    expect(db2.tables.crm_accounts).toHaveLength(0);
+    // US: the US pipeline's first stage when none is chosen
+    db2.tables.crm_entities.push({ id: "00000000-0000-4000-8000-000000000206", name: "Oboya US", country_code: "US", default_currency: "USD", active: true, sort_order: 40 });
+    db2.access["u-seller"] = ["ZA", "US"];
+    const us = await send(db2, { atlasRef: "atlas:US:77", entityId: "00000000-0000-4000-8000-000000000206", company: { registration: "" } }, "US");
+    expect(us.status).toBe(201);
+    expect(db2.tables.crm_opportunities[0]).toMatchObject({ stage_id: "us1", pipeline_id: "p-us" });
+  });
+
+  it("keeps the old behaviour without a stage: the first open stage of the default pipeline, and says when there is none", async () => {
+    const db = new FakeDb();
+    db.tables.crm_pipeline_stages = db.tables.crm_pipeline_stages.filter((s) => s.kind !== "open");
+    expect(await send(db)).toEqual({ status: 400, body: { error: "no_pipeline" } });
+    expect(db.tables.crm_accounts).toHaveLength(0);
+  });
+
+  it("does not make someone the owner of a country they do not work in", async () => {
+    const db = new FakeDb();
+    // the seller is a CRM user who can write, but only works in Brazil: the rules decide, and a rule owner must work in the country too
+    db.access["u-seller"] = ["BR"];
+    db.pickOwner = "u-owner";
+    expect((await send(db)).status).toBe(201);
+    expect(db.tables.crm_accounts[0].owner_id).toBe("u-owner");
+
+    const db2 = new FakeDb();
+    db2.access["u-seller"] = ["BR"];
+    db2.pickOwner = "u-seller"; // a rule that points at someone without the country
+    expect(await send(db2)).toEqual({ status: 422, body: { error: "no_owner" } });
+    expect(db2.tables.crm_accounts).toHaveLength(0);
+  });
+
+  it("builds the links on the address Atlas called, not on a wrong NEXT_PUBLIC_SITE_URL", () => {
+    const url = new URL("https://crm.oboya-horticulture.com/api/inbound/atlas/send");
+    expect(publicSiteUrl(new Request(url), url)).toBe("https://crm.oboya-horticulture.com");
+    // behind a proxy the forwarded host is the public one
+    const fwd = new Request(url, { headers: { "x-forwarded-host": "crm.oboya-horticulture.com", "x-forwarded-proto": "https" } });
+    expect(publicSiteUrl(fwd, new URL("http://localhost:3000/api/inbound/atlas/send"))).toBe("https://crm.oboya-horticulture.com");
+    // a forged host with something other than a host name is ignored
+    const bad = new Request(url, { headers: { "x-forwarded-host": "evil.com/x?y" } });
+    expect(publicSiteUrl(bad, url)).toBe("https://crm.oboya-horticulture.com");
+  });
   it("pages the accounts of one country only, with the status Atlas shows", async () => {
     const db = new FakeDb();
     await send(db);

@@ -1,5 +1,10 @@
 {
   "title": "Atividades",
+  "viewToggle": {
+    "label": "Visualização",
+    "tasks": "Minhas tarefas",
+    "list": "Todas as atividades"
+  },
   "singular": "Atividade",
   "fields": {
     "subject": "Assunto",

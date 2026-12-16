@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type {
   CrmAction,
@@ -15,6 +16,8 @@ import type { AccessMatrix } from "@/lib/crm/permissions/access-types";
 import { canAccessUser, resolvePermissions } from "@/lib/crm/permissions/access-resolve";
 import { getBuiltinRoleLabel } from "@/lib/crm/permissions/defaults";
 import { loadAccessMatrix } from "@/lib/crm/server/access-control.server";
+import { loadCountryAccess } from "@/lib/crm/server/country-access";
+import { COUNTRY_COOKIE, pickActiveCountry, type CrmCountry } from "@/lib/crm/countries";
 import { isLocale, defaultLocale } from "@/i18n/routing";
 import { isCasdoorSessionRevoked } from "@/lib/auth/casdoor/revocation";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -26,6 +29,12 @@ export type CrmAuthOk = {
   user: CrmUser;
   supabase: CrmSupabaseClient;
   matrix: AccessMatrix;
+  /** Countries this person may work in (super_admin: all open ones). Empty = no access to any workspace. */
+  countries: CrmCountry[];
+  /** Country they opened the CRM on (cookie, else their only one). Null = they still have to choose. */
+  activeCountry: string | null;
+  /** The one marked as their default, to highlight on the country page. */
+  defaultCountry: string | null;
 };
 export type CrmAuthFailReason =
   | "unauthenticated"
@@ -146,7 +155,20 @@ const resolveCrmSession = cache(async (): Promise<CrmAuthResult> => {
     matrix = {};
   }
 
-  return { ok: true, user: crmUser, supabase, matrix };
+  let countries: CrmCountry[] = [];
+  let defaultCountry: string | null = null;
+  try {
+    const access = await loadCountryAccess(supabase, crmUser);
+    countries = access.countries;
+    defaultCountry = access.defaultCode;
+  } catch (countryError) {
+    // The migration is not applied yet or the read failed: fail closed (no workspace), never open.
+    console.error("Country access unavailable:", countryError);
+    return FAIL.unavailable;
+  }
+  const activeCountry = pickActiveCountry(countries, (await cookies()).get(COUNTRY_COOKIE)?.value);
+
+  return { ok: true, user: crmUser, supabase, matrix, countries, activeCountry, defaultCountry };
 });
 
 /** Non-throwing check, optionally for one module/action. */
@@ -189,7 +211,15 @@ export async function requireCrmAuth(): Promise<CrmPageAuth> {
   };
 }
 
-export type CrmGuardOk = { ok: true; user: CrmUser; supabase: CrmSupabaseClient; matrix: AccessMatrix };
+export type CrmGuardOk = {
+  ok: true;
+  user: CrmUser;
+  supabase: CrmSupabaseClient;
+  matrix: AccessMatrix;
+  countries: CrmCountry[];
+  /** Null for an API call of someone who has not picked a country yet: lists are then not narrowed (RLS still applies). */
+  activeCountry: string | null;
+};
 export type CrmGuardResult = CrmGuardOk | NextResponse;
 export type CrmGuardOptions = {
   /** Only for /api/crm/me and /api/crm/me/change-password. */
@@ -220,5 +250,12 @@ export async function crmGuard(
   if (module && !canAccessUser(session.user, module, action, session.matrix)) {
     return failResponse(FAIL.forbidden);
   }
-  return { ok: true, user: session.user, supabase: session.supabase, matrix: session.matrix };
+  return {
+    ok: true,
+    user: session.user,
+    supabase: session.supabase,
+    matrix: session.matrix,
+    countries: session.countries,
+    activeCountry: session.activeCountry,
+  };
 }

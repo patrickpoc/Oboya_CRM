@@ -133,11 +133,11 @@ describe("navigation", () => {
 
   it("matches the deepest href and builds breadcrumbs", () => {
     expect(findActiveHref("/opportunities/pipeline")).toBe("/opportunities/pipeline");
-    expect(findActiveHref("/opportunities/123")).toBe("/opportunities");
+    expect(findActiveHref("/opportunities/123")).toBe("/opportunities/list");
+    expect(findActiveHref("/opportunities/list")).toBe("/opportunities/list");
     expect(getBreadcrumbs("/opportunities/pipeline").map((c) => c.labelKey)).toEqual([
       "home",
       "sales",
-      "opportunities",
       "pipeline",
     ]);
     expect(getBreadcrumbs("/leads/abc").map((c) => c.labelKey)).toEqual([
@@ -146,6 +146,33 @@ describe("navigation", () => {
       "leads",
       "detail",
     ]);
+  });
+
+  it("keeps planned modules together in the collapsed Later group, not mixed with live ones", () => {
+    const later = crmNavigation.find((i) => i.labelKey === "later")!;
+    const planned = roadmap.filter((e) => e.status === "planned").map((e) => e.href);
+    expect(later.children?.map((c) => c.href).sort()).toEqual([...planned].sort());
+    for (const group of crmNavigation.filter((i) => i.labelKey !== "later")) {
+      for (const child of flattenNavigation(group.children ?? [])) expect(child.soon, child.href).toBeFalsy();
+    }
+  });
+
+  it("orders Sales like the work: leads, accounts, contacts, events, pipeline, deals, tasks and activities", () => {
+    const sales = crmNavigation.find((i) => i.labelKey === "sales")!;
+    expect(sales.children?.slice(0, 9).map((c) => c.labelKey)).toEqual([
+      "leads",
+      "accounts",
+      "accountPool",
+      "contacts",
+      "capture",
+      "events",
+      "pipeline",
+      "opportunities",
+      "tasks",
+    ]);
+    // tasks and activities share one entry, still active on the activity pages
+    expect(findActiveHref("/activities")).toBe("/tasks");
+    expect(findActiveHref("/activities/123")).toBe("/tasks");
   });
 
   it("sums badges of a group", () => {

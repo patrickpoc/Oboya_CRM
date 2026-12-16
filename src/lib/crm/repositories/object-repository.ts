@@ -25,6 +25,7 @@ import {
 } from "@/lib/crm/objects/types";
 import { addDays } from "@/lib/crm/activities/due";
 import { zonedMidnight } from "@/lib/crm/dashboard/time";
+import { COUNTRY_COLUMN } from "@/lib/crm/countries";
 import { fetchInChunks } from "./chunk";
 import { getEntities, getPicklists, getStages, getUsers } from "./lookups";
 import { getVirtualHandler } from "./virtual-fields";
@@ -35,7 +36,8 @@ import { getVirtualHandler } from "./virtual-fields";
  * row guard and audit triggers run as the user. Never the service role.
  */
 
-export type RepoContext = { userId: string };
+/** `country`: the workspace on screen; lists show only its records (the database already hides the countries the person does not have). */
+export type RepoContext = { userId: string; country?: string | null };
 export type ListResult = { rows: RecordRow[]; total: number };
 
 const RECENT_LIMIT = 100;
@@ -200,6 +202,8 @@ export function baseQuery(
   // Reports pass includePooled so pooled accounts still count.
   if (config.object === "account" && !options.includePooled) builder = builder.is("pooled_at", null);
   if (query.view === "mine") builder = builder.eq("owner_id", ctx.userId);
+  const countryColumn = COUNTRY_COLUMN[config.table];
+  if (ctx.country && countryColumn) builder = builder.eq(countryColumn, ctx.country);
   if (restrictIds) builder = builder.in("id", restrictIds);
 
   for (const [key, values] of Object.entries(query.filters)) {
@@ -353,9 +357,15 @@ async function saveVirtual(
 export async function create(
   client: CrmSupabaseClient,
   config: RecordConfig,
-  input: Record<string, unknown>
+  input: Record<string, unknown>,
+  /** The workspace on screen: a record made without a country goes to it (the database then keeps it equal to its account's). */
+  country?: string | null
 ): Promise<RecordRow> {
   const { columns, virtual } = splitInput(config, input);
+  const countryColumn = COUNTRY_COLUMN[config.table];
+  if (country && countryColumn && (columns[countryColumn] === undefined || columns[countryColumn] === null || columns[countryColumn] === "")) {
+    columns[countryColumn] = country;
+  }
   // A virtual value with an atomic create (account + entity links) inserts
   // the record and that value in one call, so a failure leaves nothing behind.
   const atomicIndex = virtual.findIndex(

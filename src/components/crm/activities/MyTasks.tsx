@@ -16,6 +16,7 @@ import { updateRecord, useApiErrorMessage } from "@/components/crm/record/api";
 import { useCrm } from "@/contexts/CrmContext";
 import { DUE_BUCKETS, completedSince, groupByDue, type DueBucket } from "@/lib/crm/activities/due";
 import type { RecordRow } from "@/lib/crm/objects/types";
+import { ActivityViewToggle } from "./ActivityViewToggle";
 import { CompleteCheckbox, DueDate, RelatedLink, createActivity, localInputToIso, useViewerClock } from "./activity-parts";
 
 const PRIORITY_TONES: Record<string, PillTone> = { low: "muted", high: "warning", urgent: "danger" };
@@ -172,7 +173,7 @@ export function MyTasks({ open, done }: { open: RecordRow[] | null; done: Record
 
   return (
     <>
-      <CrmPageHeader title={t("title")} description={t("description")} />
+      <CrmPageHeader title={t("title")} description={t("description")} actions={<ActivityViewToggle current="tasks" />} />
       {canCreate ? (
         <form onSubmit={quickAdd} className="mb-4 flex flex-wrap items-end gap-2 rounded-xl border border-border/60 bg-white p-3">
           <div className="min-w-48 flex-[2] space-y-1">

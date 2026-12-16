@@ -4,6 +4,13 @@ import { cache } from "react";
 import type { CrmSupabaseClient } from "@/lib/supabase/server";
 import type { Option, RecordLookups, StageOption, UserOption } from "@/lib/crm/objects/types";
 import { parseSlaHours, type SlaHours } from "@/lib/crm/leads/sla";
+import { getCrmAuth } from "@/lib/crm/server/require-crm-auth";
+
+/** The country on screen for this request (null outside a signed-in request). */
+async function activeCountry(): Promise<string | null> {
+  const auth = await getCrmAuth();
+  return auth.ok ? auth.activeCountry : null;
+}
 
 /**
  * Option lists shared by record pages, list views and the API. Read with the
@@ -45,10 +52,12 @@ export const getUsers = cache(async (client: CrmSupabaseClient): Promise<UserOpt
   }));
 });
 
+/** Active group companies, the ones of the country on screen first (every company stays listed: a record may still point to another one). */
 export const getEntities = cache(async (client: CrmSupabaseClient): Promise<Option[]> => {
+  const country = await activeCountry();
   const { data, error } = await client
     .from("crm_entities")
-    .select("id, name")
+    .select("id, name, country_code")
     .eq("active", true)
     .order("sort_order")
     .order("name");
@@ -56,14 +65,20 @@ export const getEntities = cache(async (client: CrmSupabaseClient): Promise<Opti
     console.error("entities read failed:", error.code);
     return [];
   }
-  return ((data ?? []) as Array<{ id: string; name: string }>).map((e) => ({ value: e.id, label: e.name }));
+  const rows = (data ?? []) as Array<{ id: string; name: string; country_code: string | null }>;
+  const rank = (e: { country_code: string | null }) => (country && e.country_code === country ? 0 : 1);
+  return rows
+    .map((e, i) => ({ e, i }))
+    .sort((a, b) => rank(a.e) - rank(b.e) || a.i - b.i)
+    .map(({ e }) => ({ value: e.id, label: e.name }));
 });
 
-/** Active stages of the default pipeline, in order. */
+/** Active stages of the default pipeline of the country on screen (else the shared default), in order. */
 export const getStages = cache(async (client: CrmSupabaseClient): Promise<StageOption[]> => {
+  const country = await activeCountry();
   const { data, error } = await client
     .from("crm_pipeline_stages")
-    .select("id, label, kind, probability, color_token, crm_pipelines!inner(is_default)")
+    .select("id, label, kind, probability, color_token, crm_pipelines!inner(is_default, country_code)")
     .eq("active", true)
     .eq("crm_pipelines.is_default", true)
     .order("sort_order");
@@ -71,15 +86,19 @@ export const getStages = cache(async (client: CrmSupabaseClient): Promise<StageO
     console.error("stages read failed:", error.code);
     return [];
   }
-  return (
-    (data ?? []) as unknown as Array<{
-      id: string;
-      label: string;
-      kind: StageOption["kind"];
-      probability: number;
-      color_token: string | null;
-    }>
-  ).map((s) => ({
+  const all = (data ?? []) as unknown as Array<{
+    id: string;
+    label: string;
+    kind: StageOption["kind"];
+    probability: number;
+    color_token: string | null;
+    crm_pipelines: { country_code: string | null } | { country_code: string | null }[] | null;
+  }>;
+  const countryOf = (s: (typeof all)[number]) =>
+    (Array.isArray(s.crm_pipelines) ? s.crm_pipelines[0] : s.crm_pipelines)?.country_code ?? null;
+  const own = country ? all.filter((s) => countryOf(s) === country) : [];
+  const shared = all.filter((s) => countryOf(s) === null);
+  return (own.length > 0 ? own : shared.length > 0 ? shared : all).map((s) => ({
     value: s.id,
     label: s.label,
     kind: s.kind,

@@ -23,7 +23,7 @@ export async function PATCH(request: Request, { params }: IdParams) {
   if (body instanceof NextResponse) return body;
   const patch = body.data;
 
-  const current = await loadDefaultPipeline(guard.supabase);
+  const current = await loadDefaultPipeline(guard.supabase, guard.activeCountry);
   if ("error" in current) return dbErrorResponse(current.error, "Stages read");
   if (!current.stages.some((s) => s.id === id)) return jsonError(404, "not_found", "Stage not found");
 
@@ -45,7 +45,7 @@ export async function PATCH(request: Request, { params }: IdParams) {
   if (error) return dbErrorResponse(error, "Stage update");
   if (!data?.length) return jsonError(403, "forbidden", "Forbidden");
 
-  const result = await loadDefaultPipeline(guard.supabase);
+  const result = await loadDefaultPipeline(guard.supabase, guard.activeCountry);
   if ("error" in result) return dbErrorResponse(result.error, "Stages read");
   return NextResponse.json(result);
 }
@@ -64,7 +64,7 @@ export async function DELETE(request: Request, { params }: IdParams) {
   });
   if (!query.success) return jsonError(400, "invalid_input", "Invalid target stage");
 
-  const current = await loadDefaultPipeline(guard.supabase);
+  const current = await loadDefaultPipeline(guard.supabase, guard.activeCountry);
   if ("error" in current) return dbErrorResponse(current.error, "Stages read");
   const plan = planStageDelete(current.stages, id);
   if (!plan.ok) {
@@ -91,7 +91,7 @@ export async function DELETE(request: Request, { params }: IdParams) {
   });
   if (error) return dbErrorResponse(error, "Stage delete");
 
-  const result = await loadDefaultPipeline(guard.supabase);
+  const result = await loadDefaultPipeline(guard.supabase, guard.activeCountry);
   if ("error" in result) return dbErrorResponse(result.error, "Stages read");
   return NextResponse.json({ ...result, moved: moved ?? 0 });
 }

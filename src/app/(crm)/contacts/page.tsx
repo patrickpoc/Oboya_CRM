@@ -18,7 +18,7 @@ export default async function ContactsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase, user, can } = await requireCrmAuth();
+  const { supabase, user, can, activeCountry } = await requireCrmAuth();
   if (!can(contactConfig.module, "view")) return <AccessDenied />;
 
   const raw = await searchParams;
@@ -30,7 +30,7 @@ export default async function ContactsPage({
 
   const [lookups, initial] = await Promise.all([
     loadLookups(supabase),
-    list(supabase, contactConfig, query, { userId: user.id }).catch((error) => {
+    list(supabase, contactConfig, query, { userId: user.id, country: activeCountry }).catch((error) => {
       console.error("contacts list failed:", error);
       return null;
     }),

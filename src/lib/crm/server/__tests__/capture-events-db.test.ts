@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- untyped SQL result rows */
+import { BRAZIL_FIXTURE_SQL } from "./country-fixture";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -61,6 +62,7 @@ beforeAll(async () => {
   for (const [k, v] of Object.entries(U)) await db.exec(`insert into auth.users (id,email) values ('${v}','${k}@x.com')`);
   const roles: Record<Who, string> = { admin: "super_admin", mgr: "sales_manager", a: "sales_rep", b: "sales_rep", gone: "sales_rep", ro: "read_only", far: "sales_rep" };
   for (const [k, r] of Object.entries(roles)) await db.exec(`update crm_users set role='${r}', status='active' where id='${U[k as Who]}'`);
+  await db.exec(BRAZIL_FIXTURE_SQL);
   await db.exec(`insert into crm_teams (id,name,manager_id) values ('${id(21)}','A','${U.mgr}'); update crm_users set team_id='${id(21)}' where id in ('${U.a}','${U.b}','${U.gone}')`);
   await db.exec(`insert into crm_teams (id,name) values ('${id(22)}','Far'); update crm_users set team_id='${id(22)}' where id='${U.far}'`);
   await db.exec(`update crm_users set status='disabled' where id in ('${U.gone}','${U.far}')`);

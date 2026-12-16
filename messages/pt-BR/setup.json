@@ -281,6 +281,10 @@
     "new": "Nova etapa",
     "edit": "Editar etapa",
     "invariantTitle": "A alteração não foi salva",
+    "sharedBody": "{country} usa o funil compartilhado por todos os países. Crie um funil próprio para dar etapas diferentes a {country}; as oportunidades que já estão no funil compartilhado continuam lá.",
+    "createOwn": "Criar o funil de {country}",
+    "ownCreated": "Funil criado para este país",
+    "ownPipeline": "Funil de {country}",
     "rulesHint": "O pipeline sempre mantém pelo menos uma etapa aberta ativa, exatamente uma etapa de ganho e pelo menos uma etapa de perda.",
     "reorderHint": "Arraste as etapas, ou use as setas, para mudar a ordem.",
     "kinds": {

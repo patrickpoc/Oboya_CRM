@@ -281,6 +281,10 @@
     "new": "New stage",
     "edit": "Edit stage",
     "invariantTitle": "The change was not saved",
+    "sharedBody": "{country} uses the pipeline shared by every country. Create its own pipeline to give {country} different stages; opportunities already in the shared pipeline stay there.",
+    "createOwn": "Create the pipeline of {country}",
+    "ownCreated": "Pipeline created for this country",
+    "ownPipeline": "Pipeline of {country}",
     "rulesHint": "The pipeline always keeps at least one active open stage, exactly one won stage and at least one lost stage.",
     "reorderHint": "Drag stages, or use the arrows, to change the order.",
     "kinds": {

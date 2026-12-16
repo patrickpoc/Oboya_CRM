@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ActivityViewToggle } from "@/components/crm/activities/ActivityViewToggle";
 import { ObjectListView } from "@/components/crm/list/ObjectListView";
 import { AccessDenied } from "@/components/crm/permissions/AccessDenied";
 import { activityConfig } from "@/lib/crm/objects/activity";
@@ -18,7 +19,7 @@ export default async function ActivitiesPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase, user, can } = await requireCrmAuth();
+  const { supabase, user, can, activeCountry } = await requireCrmAuth();
   if (!can(activityConfig.module, "view")) return <AccessDenied />;
 
   const raw = await searchParams;
@@ -30,7 +31,7 @@ export default async function ActivitiesPage({
 
   const [lookups, initial] = await Promise.all([
     loadLookups(supabase),
-    list(supabase, activityConfig, query, { userId: user.id }).catch((error) => {
+    list(supabase, activityConfig, query, { userId: user.id, country: activeCountry }).catch((error) => {
       console.error("activities list failed:", error);
       return null;
     }),
@@ -41,6 +42,7 @@ export default async function ActivitiesPage({
       object="activity"
       lookups={lookups}
       initial={initial ? { key, ...initial } : undefined}
+      headerActions={<ActivityViewToggle current="list" />}
     />
   );
 }

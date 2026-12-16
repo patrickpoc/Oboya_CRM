@@ -10,6 +10,7 @@ export const RULE_CODES = [
   "stage_unavailable",
   "one_primary_required",
   "no_assignee",
+  "owner_without_country",
   "reclaim_locked",
 ] as const;
 export type RuleCode = (typeof RULE_CODES)[number];

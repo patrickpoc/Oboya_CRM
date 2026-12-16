@@ -50,6 +50,8 @@ export const lookupSchema = z.object({
 export const sendSchema = z.object({
   atlasRef: z.string().regex(ATLAS_REF_RE),
   entityId: z.string().regex(UUID_RE),
+  /** An open stage of a pipeline of the signing country; left out = the first open stage of its default pipeline. */
+  stageId: z.string().regex(UUID_RE).optional(),
   userEmail: z.string().trim().toLowerCase().max(254).regex(EMAIL_RE),
   confirmSimilar: z.boolean().optional().default(false),
   company: companySchema,

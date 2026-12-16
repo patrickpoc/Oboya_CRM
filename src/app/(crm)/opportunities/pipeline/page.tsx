@@ -20,7 +20,7 @@ export default async function OpportunityPipelinePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase, user, can } = await requireCrmAuth();
+  const { supabase, user, can, activeCountry } = await requireCrmAuth();
   if (!can(opportunityConfig.module, "view")) return <AccessDenied />;
 
   const raw = await searchParams;
@@ -32,7 +32,7 @@ export default async function OpportunityPipelinePage({
 
   const [lookups, initial] = await Promise.all([
     loadLookups(supabase),
-    list(supabase, opportunityConfig, query, { userId: user.id }).catch((error) => {
+    list(supabase, opportunityConfig, query, { userId: user.id, country: activeCountry }).catch((error) => {
       console.error("opportunity pipeline failed:", error);
       return null;
     }),

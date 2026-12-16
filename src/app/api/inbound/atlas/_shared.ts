@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient, isServiceRoleConfigured } from "@/lib/supabase/admin";
 import { MAX_BODY_BYTES, decodeUtf8Strict } from "@/lib/crm/inbound/signature";
 import { COUNTRY_HEADER, SIGNATURE_HEADER, authenticateAtlas } from "@/lib/crm/atlas/signature";
+import { publicSiteUrl } from "@/lib/crm/atlas/site-url";
 
 /**
  * Shared by the Oboya Atlas endpoints (contract in docs/ATLAS-INTEGRATION.md). No user session: the caller is an Atlas
@@ -46,8 +47,7 @@ export type AtlasContext = {
 };
 
 export async function atlasRoute(request: Request, method: "GET" | "POST", handler: (ctx: AtlasContext) => Promise<Response>): Promise<Response> {
-  // without the public site URL the "open in CRM" links would be broken
-  if (!isServiceRoleConfigured() || !process.env.NEXT_PUBLIC_SITE_URL?.trim()) return json({ error: "Service unavailable" }, 503);
+  if (!isServiceRoleConfigured()) return json({ error: "Service unavailable" }, 503);
 
   let raw: Buffer;
   try {
@@ -74,7 +74,7 @@ export async function atlasRoute(request: Request, method: "GET" | "POST", handl
   if (body === null) return json({ error: "Invalid encoding" }, 400);
 
   try {
-    return await handler({ db: createServiceClient(), country: auth.country, siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "", body, url });
+    return await handler({ db: createServiceClient(), country: auth.country, siteUrl: publicSiteUrl(request, url), body, url });
   } catch (error) {
     const code = (error as { code?: string } | null)?.code;
     console.error("[inbound/atlas] failed", code ?? (error instanceof Error ? error.message : "unknown"));

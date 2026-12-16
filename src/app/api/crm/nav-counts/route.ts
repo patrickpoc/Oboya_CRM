@@ -31,6 +31,7 @@ export async function GET(request: Request) {
           .eq("owner_id", userId)
           .eq("status", "new")
           .is("deleted_at", null)
+          .match(guard.activeCountry ? { country_code: guard.activeCountry } : {})
       : null,
     can("activities")
       ? guard.supabase
@@ -41,6 +42,7 @@ export async function GET(request: Request) {
           .eq("status", "open")
           .lt("due_at", end.toISOString())
           .is("deleted_at", null)
+          .match(guard.activeCountry ? { market: guard.activeCountry } : {})
       : null,
     guard.supabase
       .from("crm_notifications")
