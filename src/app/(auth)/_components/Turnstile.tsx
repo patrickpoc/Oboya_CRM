@@ -82,6 +82,7 @@ export function Turnstile({ siteKey, onToken, onError, onExpire, ref }: Props) {
           sitekey: siteKey,
           language: LANGUAGES[locale] ?? "auto",
           size: "flexible",
+          theme: "light",
           callback: (token: string) => callbacks.current.onToken(token),
           "expired-callback": () => {
             callbacks.current.onToken(null);
