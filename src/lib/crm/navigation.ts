@@ -10,6 +10,7 @@ import {
   Handshake,
   History,
   House,
+  Hourglass,
   LayoutList,
   LifeBuoy,
   ListChecks,
@@ -63,21 +64,38 @@ const GROUP_LABELS: Record<RoadmapGroup, string> = {
 };
 
 /**
- * Roadmap entries in a sidebar group. Planned entries keep the "Soon" flag and
- * stay visible to everyone; live entries carry their permission module.
+ * Live roadmap entries of a sidebar group (each carries its permission module).
+ * Planned ones are not mixed in: they wait together in the "Later" group.
  */
 function roadmapItems(group: RoadmapGroup): CrmNavItem[] {
   return roadmap
-    .filter((entry) => entry.group === group)
+    .filter((entry) => entry.group === group && entry.status === "live")
     .map((entry) => ({
       labelKey: entry.id,
       label: entry.id,
       href: entry.href,
       icon: entry.icon,
       module: entry.module,
-      soon: entry.status === "planned",
+      soon: false,
     }));
 }
+
+/** Planned modules, all in one collapsed group at the bottom, flagged "Soon" and visible to everyone. */
+const laterGroup: CrmNavItem = {
+  labelKey: "later",
+  label: "Later",
+  icon: Hourglass,
+  children: roadmap
+    .filter((entry) => entry.status === "planned")
+    .map((entry) => ({
+      labelKey: entry.id,
+      label: entry.id,
+      href: entry.href,
+      icon: entry.icon,
+      module: entry.module,
+      soon: true,
+    })),
+};
 
 const salesGroup: CrmNavItem = {
   labelKey: "sales",
@@ -87,23 +105,11 @@ const salesGroup: CrmNavItem = {
     { labelKey: "leads", label: "Leads", href: "/leads", icon: Target, module: "leads", badge: "leadsNew" },
     { labelKey: "accounts", label: "Accounts", href: "/accounts", icon: Building2, module: "accounts" },
     { labelKey: "contacts", label: "Contacts", href: "/contacts", icon: Contact, module: "contacts" },
-    {
-      labelKey: "opportunities",
-      label: "Opportunities",
-      href: "/opportunities",
-      icon: Handshake,
-      module: "opportunities",
-      children: [
-        {
-          labelKey: "pipeline",
-          label: "Pipeline",
-          href: "/opportunities/pipeline",
-          module: "opportunities",
-        },
-      ],
-    },
-    { labelKey: "activities", label: "Activities", href: "/activities", icon: CalendarCheck, module: "activities" },
+    // the board first: it is the screen sellers work in; the table of the same deals sits right below
+    { labelKey: "pipeline", label: "Pipeline", href: "/opportunities/pipeline", icon: Handshake, module: "opportunities" },
+    { labelKey: "opportunities", label: "Opportunities", href: "/opportunities", icon: LayoutList, module: "opportunities" },
     { labelKey: "tasks", label: "My tasks", href: "/tasks", icon: ListChecks, module: "activities", badge: "tasksDue" },
+    { labelKey: "activities", label: "Activities", href: "/activities", icon: CalendarCheck, module: "activities" },
     ...roadmapItems("sales"),
   ],
 };
@@ -139,6 +145,7 @@ export const crmNavigation: CrmNavItem[] = [
   { labelKey: "home", label: "Home", href: "/dashboard", icon: House, module: "home" },
   salesGroup,
   ...plannedGroups,
+  ...(laterGroup.children?.length ? [laterGroup] : []),
   setupGroup,
 ];
 

@@ -30,5 +30,5 @@ under Insights, Home (dashboard) at the top.
 
 **Country:** the country switcher stays in the top bar (done). Each country can have its own pipeline stages (done).
 
-**Do it in this order, one small PR each:** (1) rename and reorder the menu, hide "Soon" items; (2) make Pipeline the default Opportunities view;
+**Do it in this order, one small PR each:** (1) reorder the menu, move "Soon" items to a collapsed "Later" group (**done**); (2) make Pipeline the default Opportunities view;
 (3) merge Activities and My tasks; (4) record tabs. None needs a database change.

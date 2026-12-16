@@ -106,7 +106,6 @@ describe("navigation", () => {
     expect(getBreadcrumbs("/opportunities/pipeline").map((c) => c.labelKey)).toEqual([
       "home",
       "sales",
-      "opportunities",
       "pipeline",
     ]);
     expect(getBreadcrumbs("/leads/abc").map((c) => c.labelKey)).toEqual([
@@ -114,6 +113,28 @@ describe("navigation", () => {
       "sales",
       "leads",
       "detail",
+    ]);
+  });
+
+  it("keeps planned modules together in the collapsed Later group, not mixed with live ones", () => {
+    const later = crmNavigation.find((i) => i.labelKey === "later")!;
+    const planned = roadmap.filter((e) => e.status === "planned").map((e) => e.href);
+    expect(later.children?.map((c) => c.href).sort()).toEqual([...planned].sort());
+    for (const group of crmNavigation.filter((i) => i.labelKey !== "later")) {
+      for (const child of flattenNavigation(group.children ?? [])) expect(child.soon, child.href).toBeFalsy();
+    }
+  });
+
+  it("orders Sales like the work: leads, accounts, contacts, pipeline, deals, tasks, activities", () => {
+    const sales = crmNavigation.find((i) => i.labelKey === "sales")!;
+    expect(sales.children?.slice(0, 7).map((c) => c.labelKey)).toEqual([
+      "leads",
+      "accounts",
+      "contacts",
+      "pipeline",
+      "opportunities",
+      "tasks",
+      "activities",
     ]);
   });
 
