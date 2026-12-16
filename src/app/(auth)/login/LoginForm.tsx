@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { safeNext } from "@/lib/supabase/safe-next";
 import { AuthCard, FormError, hardNavigate } from "../_components/AuthCard";
+import { Turnstile, type TurnstileHandle } from "../_components/Turnstile";
 
 const ERROR_KEYS = {
   auth: "authFailed",
@@ -34,10 +35,12 @@ export function LoginForm({
   casdoorEnabled,
   casdoorSignupUrl,
   signedOut = false,
+  turnstileSiteKey = null,
 }: {
   casdoorEnabled: boolean;
   casdoorSignupUrl: string;
   signedOut?: boolean;
+  turnstileSiteKey?: string | null;
 }) {
   const t = useTranslations("auth");
   const searchParams = useSearchParams();
@@ -51,6 +54,8 @@ export function LoginForm({
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(initialError);
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const turnstile = useRef<TurnstileHandle>(null);
   const configured = isSupabaseConfigured();
 
   // A session that the CRM rejected (disabled user) is dropped.
@@ -83,9 +88,16 @@ export function LoginForm({
     const { data, error: signInError } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
+      options: { captchaToken: captchaToken ?? undefined },
     });
+    // Tokens are single use.
+    turnstile.current?.reset();
     if (signInError || !data.user) {
-      setError(t("invalidCredentials"));
+      setError(
+        signInError?.code === "captcha_failed" || /captcha/i.test(signInError?.message ?? "")
+          ? t("captchaFailed")
+          : t("invalidCredentials")
+      );
       setLoading(false);
       return;
     }
@@ -131,8 +143,22 @@ export function LoginForm({
             autoComplete="current-password"
           />
         </div>
+        <Turnstile
+          ref={turnstile}
+          siteKey={turnstileSiteKey}
+          onToken={(tok) => {
+            setCaptchaToken(tok);
+            if (tok) setError((e) => (e === t("captchaFailed") || e === t("captchaExpired") ? null : e));
+          }}
+          onError={() => setError(t("captchaFailed"))}
+          onExpire={() => setError(t("captchaExpired"))}
+        />
         <FormError message={error} />
-        <Button type="submit" className="w-full rounded-full" disabled={loading}>
+        <Button
+          type="submit"
+          className="w-full rounded-full"
+          disabled={loading || (Boolean(turnstileSiteKey) && !captchaToken)}
+        >
           {loading ? t("signingIn") : t("signIn")}
         </Button>
       </form>

@@ -127,6 +127,8 @@ Copy `.env.example` to `.env.local` and fill:
 | `CRM_CATALOG_SECRET` | server only | HMAC secret shared with the website, >= 32 chars, different from `INBOUND_LEADS_SECRET` |
 | `CRON_SECRET` | server only | required by `/api/crm/industry-news/cron`; Vercel Cron sends it as `Authorization: Bearer <secret>` |
 | `EMAIL_CREDENTIALS_KEY` | server only | 32 random bytes in base64 (`openssl rand -base64 32`); encrypts per-user SMTP/IMAP passwords. Changing it invalidates saved mailboxes. |
+| `TURNSTILE_ENABLED` | server only | optional; `true`/`1` shows Cloudflare Turnstile on password sign-in and forgot-password. Must match Supabase Attack Protection CAPTCHA (docs/SECURITY.md §1) |
+| `TURNSTILE_SITE_KEY` | server only | public Turnstile site key, required with the flag. The secret is set only in the Supabase dashboard, never here |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | `npm run create-admin` | do not commit |
 | `SEED_ALLOW`, `SEED_PROJECT_REF`, `SEED_CREATE_ADMIN`, `DEMO_PASSWORD`, `DEMO_EMAIL_DOMAIN` | `npm run seed:demo` | demo/test projects only (see 5) |
 
@@ -230,7 +232,7 @@ Every table has RLS enabled. All policies apply to the `authenticated` role. `an
 
 `service_role` keeps every function. New functions need an explicit grant in their migration.
 
-**Rate limiting:** `rpc('crm_rate_limit_hit', {p_bucket, p_max, p_window_seconds})` counts hits per `auth.uid()` and bucket in a fixed window. It returns `true` while the call is allowed. The app uses `('change_password', 5, 900)`.
+**Rate limiting:** `rpc('crm_rate_limit_hit', {p_bucket, p_max, p_window_seconds})` counts hits per `auth.uid()` and bucket in a fixed window. It returns `true` while the call is allowed. `crm_verify_current_password` applies `('change_password', 5, 900)` inside the function (SQLSTATE `P0429` over the limit).
 
 Helper functions used by the policies (all `security definer`, `search_path` pinned): `crm_is_active_user()`, `crm_current_user_role()`, `crm_current_scope()`, `crm_is_admin()`, `crm_can_write()`, `crm_can_see(owner)`, `crm_can_see_record(object, id)`, `crm_has_permission(module, action)`.
 
