@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   const source = Object.fromEntries(new URL(request.url).searchParams);
   const query = parseListQuery(opportunityConfig, pipelineParams(source), { maxPageSize: PIPELINE_LIMIT });
   try {
-    const result = await list(guard.supabase, opportunityConfig, query, { userId: guard.user.id });
+    const result = await list(guard.supabase, opportunityConfig, query, { userId: guard.user.id, country: guard.activeCountry });
     return NextResponse.json(result);
   } catch (error) {
     return errorResponse(error, "opportunity pipeline");

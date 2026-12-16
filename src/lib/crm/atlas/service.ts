@@ -204,13 +204,12 @@ export async function lookup(db: Db, country: string, payload: LookupInput, site
 
 export async function listEntities(db: Db, country: string) {
   const rows = must(
-    await db.from("crm_entities").select("id, name, country_code, default_currency").eq("active", true).order("sort_order"),
+    await db.from("crm_entities").select("id, name, country_code, default_currency").eq("active", true).eq("country_code", country).order("sort_order"),
     "entities"
   ) as { id: string; name: string; country_code: string | null; default_currency: string }[];
-  // every active company of the group can be the selling entity (a company registered in one country may sell into another);
-  // the ones of this installation's country, or with no country, come first
-  const rank = (e: { country_code: string | null }) => (e.country_code === country ? 0 : e.country_code === null ? 1 : 2);
-  return [...rows].sort((a, b) => rank(a) - rank(b));
+  // each country has its own companies: Atlas of a country offers only the ones registered in that country
+  // (a company with no country belongs to nobody yet: an admin gives it a country in Setup -> Companies)
+  return rows;
 }
 
 /** Creates a group company from Atlas (name unique, case-insensitive; a name that exists answers 409 with the existing one). */
@@ -271,6 +270,12 @@ export type SendResult =
 
 const isUnique = (e: { code?: string } | null) => e?.code === "23505";
 
+async function worksIn(db: Db, userId: string, country: string): Promise<boolean> {
+  const r = await db.rpc("crm_user_has_country", { p_user: userId, p_code: country });
+  if (r.error) throw r.error;
+  return r.data === true;
+}
+
 /** The owner: the CRM user with exactly this e-mail (active, role that can write), else the Setup assignment RULES; null when none gives one. */
 async function resolveOwner(db: Db, email: string, country: string, entityId: string): Promise<string | null> {
   const wanted = email.trim().toLowerCase();
@@ -281,10 +286,12 @@ async function resolveOwner(db: Db, email: string, country: string, entityId: st
   // compare in code as well: no pattern a client could smuggle into the filter can pick someone else
   const u = users.find((x) => x.email?.trim().toLowerCase() === wanted);
   const role = Array.isArray(u?.role) ? u.role[0] : u?.role;
-  if (u && u.status === "active" && role?.can_write) return u.id;
+  // the owner must be someone who can open this country: a record owned by a person who does not work there would be invisible to them
+  if (u && u.status === "active" && role?.can_write && (await worksIn(db, u.id, country))) return u.id;
   const picked = await db.rpc("crm_atlas_pick_owner", { p_country: country, p_entity: entityId });
   if (picked.error) throw picked.error;
-  return (picked.data as string | null) ?? null;
+  const owner = (picked.data as string | null) ?? null;
+  return owner && (await worksIn(db, owner, country)) ? owner : null;
 }
 
 function describe(country: string, c: AtlasCompany): string {
@@ -300,29 +307,62 @@ function describe(country: string, c: AtlasCompany): string {
 
 type Entity = { id: string; country_code: string | null; default_currency: string };
 
-async function loadEntity(db: Db, entityId: string): Promise<{ entity: Entity } | { error: SendResult }> {
+async function loadEntity(db: Db, entityId: string, country: string): Promise<{ entity: Entity } | { error: SendResult }> {
   const rows = must(
     await db.from("crm_entities").select("id, country_code, default_currency").eq("id", entityId).eq("active", true).limit(1),
     "entity"
   ) as Entity[];
   const entity = rows[0];
   if (!entity) return { error: { status: 400, body: { error: "unknown_entity" } } };
+  // a company of another country is not one of this country's: the same answer as an unknown one (no hint of what the other country has)
+  if (entity.country_code !== country) return { error: { status: 400, body: { error: "unknown_entity" } } };
   return { entity };
 }
 
-/** The first open stage of the default pipeline (else of the first active one). */
-async function firstOpenStage(db: Db): Promise<{ pipelineId: string; stage: { id: string; label: string; kind: StageKind } } | { error: SendResult }> {
-  const pipe = must(
-    await db.from("crm_pipelines").select("id").eq("active", true).order("is_default", { ascending: false }).order("sort_order").limit(1),
-    "pipeline"
-  ) as { id: string }[];
-  if (!pipe[0]) return { error: { status: 400, body: { error: "no_pipeline" } } };
+// --------------------------------------------------------------------------------------------------------------------
+// Pipelines of a country
+// --------------------------------------------------------------------------------------------------------------------
+
+export type PipelineOption = { id: string; name: string; default: boolean; stages: { id: string; label: string; probability: number }[] };
+
+/**
+ * The open stages a company of this country can be sent to, by pipeline (default pipeline first). A country that has pipelines of its
+ * own uses only those; one that has none uses the shared ones (no country), so a new country works before anyone sets it up.
+ */
+export async function listStages(db: Db, country: string): Promise<PipelineOption[]> {
+  type P = { id: string; name: string; is_default: boolean; sort_order: number };
+  const cols = "id, name, is_default, sort_order";
+  const own = must(await db.from("crm_pipelines").select(cols).eq("active", true).eq("country_code", country), "pipelines") as P[];
+  const shared = own.length > 0 ? [] : (must(await db.from("crm_pipelines").select(cols).eq("active", true).is("country_code", null), "shared pipelines") as P[]);
+  const pipes = [...own, ...shared].sort((a, b) => Number(b.is_default) - Number(a.is_default) || a.sort_order - b.sort_order);
+  if (pipes.length === 0) return [];
   const stages = must(
-    await db.from("crm_pipeline_stages").select("id, label, probability, kind").eq("pipeline_id", pipe[0].id).eq("active", true).eq("kind", "open").order("sort_order").limit(1),
-    "stage"
-  ) as { id: string; label: string; probability: number; kind: StageKind }[];
-  if (!stages[0]) return { error: { status: 400, body: { error: "no_stage" } } };
-  return { pipelineId: pipe[0].id, stage: stages[0] };
+    await db.from("crm_pipeline_stages").select("id, pipeline_id, label, probability, sort_order").in("pipeline_id", pipes.map((p) => p.id)).eq("active", true).eq("kind", "open").order("sort_order"),
+    "stages"
+  ) as { id: string; pipeline_id: string; label: string; probability: number }[];
+  return pipes
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      default: p.is_default,
+      stages: stages.filter((s) => s.pipeline_id === p.id).map((s) => ({ id: s.id, label: s.label, probability: s.probability })),
+    }))
+    .filter((p) => p.stages.length > 0);
+}
+
+/** The stage a send goes to: the one Atlas chose (it must be an open stage of a pipeline of this country), else the first of the default pipeline. */
+async function chooseStage(db: Db, country: string, stageId?: string): Promise<{ pipelineId: string; stage: { id: string; label: string; kind: StageKind } } | { error: SendResult }> {
+  const pipes = await listStages(db, country);
+  if (pipes.length === 0) return { error: { status: 400, body: { error: "no_pipeline" } } };
+  if (stageId) {
+    for (const p of pipes) {
+      const s = p.stages.find((x) => x.id === stageId);
+      if (s) return { pipelineId: p.id, stage: { id: s.id, label: s.label, kind: "open" } };
+    }
+    return { error: { status: 400, body: { error: "invalid_stage" } } };
+  }
+  const first = pipes[0].stages[0];
+  return { pipelineId: pipes[0].id, stage: { id: first.id, label: first.label, kind: "open" } };
 }
 
 async function insertOpportunity(
@@ -365,9 +405,9 @@ export async function sendCompany(db: Db, country: string, payload: SendPayload,
     let stage = status.stage;
     if (!opportunityId) {
       // an account without its opportunity (a send that was cut short): finish it instead of replaying an empty answer
-      const e = await loadEntity(db, payload.entityId);
+      const e = await loadEntity(db, payload.entityId, country);
       if ("error" in e) return e.error;
-      const st = await firstOpenStage(db);
+      const st = await chooseStage(db, country, payload.stageId);
       if ("error" in st) return st.error;
       if (!mine.owner_id) return { status: 422, body: { error: "no_owner" } };
       const opp = await insertOpportunity(db, { atlasRef: payload.atlasRef, name: mine.name, accountId: mine.id, ownerId: mine.owner_id, description, entity: e.entity, pipelineId: st.pipelineId, stageId: st.stage.id });
@@ -378,7 +418,7 @@ export async function sendCompany(db: Db, country: string, payload: SendPayload,
     return { status: 200, body: { accountId: mine.id, opportunityId, url: status.url, ownerName: status.ownerName, stage, replayed: true } };
   }
 
-  const e = await loadEntity(db, payload.entityId);
+  const e = await loadEntity(db, payload.entityId, country);
   if ("error" in e) return e.error;
   const entity = e.entity;
 
@@ -399,7 +439,7 @@ export async function sendCompany(db: Db, country: string, payload: SendPayload,
   const ownerId = await resolveOwner(db, payload.userEmail, country, entity.id);
   if (!ownerId) return { status: 422, body: { error: "no_owner" } };
 
-  const st = await firstOpenStage(db);
+  const st = await chooseStage(db, country, payload.stageId);
   if ("error" in st) return st.error;
 
   // an opportunity still holding this reference belongs to an account that was deleted in the CRM (deleting an account does not delete

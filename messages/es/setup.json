@@ -278,6 +278,10 @@
     "new": "Nueva etapa",
     "edit": "Editar etapa",
     "invariantTitle": "No se guardó el cambio",
+    "sharedBody": "{country} usa el embudo compartido por todos los países. Crea un embudo propio para darle etapas distintas a {country}; las oportunidades que ya están en el embudo compartido se quedan allí.",
+    "createOwn": "Crear el embudo de {country}",
+    "ownCreated": "Embudo creado para este país",
+    "ownPipeline": "Embudo de {country}",
     "rulesHint": "El pipeline siempre conserva al menos una etapa abierta activa, exactamente una etapa ganada y al menos una etapa perdida.",
     "reorderHint": "Arrastra las etapas, o usa las flechas, para cambiar el orden.",
     "kinds": {

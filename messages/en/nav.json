@@ -31,6 +31,7 @@
   "roles": "Roles",
   "access": "Access",
   "companies": "Companies",
+  "countries": "Countries",
   "pipelineStages": "Pipeline stages",
   "picklists": "Picklists",
   "dataImport": "Data import",

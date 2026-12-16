@@ -4,18 +4,25 @@ import type { CrmSupabaseClient } from "@/lib/supabase/server";
 import { STAGE_COLUMNS, toStageFields } from "./rows";
 import type { SetupStage } from "./stages";
 
-export type PipelineStages = { pipeline: { id: string; name: string }; stages: SetupStage[] };
+/** `country`: the country this pipeline belongs to; null = shared by every country (the one a country uses until it gets its own). */
+export type PipelineStages = { pipeline: { id: string; name: string; country: string | null }; stages: SetupStage[] };
 
-/** Default pipeline with its stages (sort order) and opportunity counts per stage. */
+/**
+ * The default pipeline of a country (else the shared default) with its stages (sort order) and opportunity counts per stage.
+ * `country` is the one on screen; without it, the shared default.
+ */
 export async function loadDefaultPipeline(
-  supabase: CrmSupabaseClient
+  supabase: CrmSupabaseClient,
+  country?: string | null
 ): Promise<PipelineStages | { error: { code?: string; message?: string } | null }> {
-  const { data: pipeline, error } = await supabase
+  const { data: defaults, error } = await supabase
     .from("crm_pipelines")
-    .select("id, name")
-    .eq("is_default", true)
-    .maybeSingle();
-  if (error || !pipeline) return { error: error ?? { code: "P0002", message: "No default pipeline" } };
+    .select("id, name, country_code")
+    .eq("is_default", true);
+  const own = country ? defaults?.find((p) => p.country_code === country) : undefined;
+  const found = own ?? defaults?.find((p) => !p.country_code) ?? defaults?.[0];
+  if (error || !found) return { error: error ?? { code: "P0002", message: "No default pipeline" } };
+  const pipeline = { id: found.id, name: found.name, country: (found.country_code as string | null) ?? null };
 
   const { data: rows, error: stagesError } = await supabase
     .from("crm_pipeline_stages")

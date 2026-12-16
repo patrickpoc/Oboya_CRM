@@ -22,6 +22,7 @@ import roadmap from "./roadmap.json";
 import industryNews from "./industryNews.json";
 import email from "./email.json";
 import shell from "./shell.json";
+import countries from "./countries.json";
 import profile from "./profile.json";
 
 const messages = {
@@ -47,6 +48,7 @@ const messages = {
   industryNews,
   email,
   shell,
+  countries,
   profile,
   auth,
   common,

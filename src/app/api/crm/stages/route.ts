@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const guard = await crmGuard("setup_pipeline", "view");
   if (guard instanceof NextResponse) return guard;
-  const result = await loadDefaultPipeline(guard.supabase);
+  const result = await loadDefaultPipeline(guard.supabase, guard.activeCountry);
   if ("error" in result) return dbErrorResponse(result.error, "Stages read");
-  return NextResponse.json(result);
+  return NextResponse.json({ ...result, country: guard.activeCountry });
 }
 
 export async function POST(request: Request) {
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   const body = await parseBody(request, stageCreateSchema);
   if (body instanceof NextResponse) return body;
 
-  const current = await loadDefaultPipeline(guard.supabase);
+  const current = await loadDefaultPipeline(guard.supabase, guard.activeCountry);
   if ("error" in current) return dbErrorResponse(current.error, "Stages read");
 
   const maxSort = current.stages.reduce((m, s) => Math.max(m, s.sortOrder), 0);
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   });
   if (reorderError) console.error("Placing the new stage failed:", reorderError.message);
 
-  const result = await loadDefaultPipeline(guard.supabase);
+  const result = await loadDefaultPipeline(guard.supabase, guard.activeCountry);
   if ("error" in result) return dbErrorResponse(result.error, "Stages read");
   return NextResponse.json({ ...result, createdId: data.id }, { status: 201 });
 }

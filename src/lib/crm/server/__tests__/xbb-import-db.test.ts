@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- untyped SQL result rows */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { BRAZIL_FIXTURE_SQL } from "./country-fixture";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -67,6 +68,7 @@ beforeAll(async () => {
     update crm_users set role='sales_rep', status='disabled' where id='${U.off}';
     update crm_users set role='sales_rep', status='active' where id='${U.rep}';
     update crm_users set role='sales_manager', status='active' where id='${U.mgr}'`);
+  await db.exec(BRAZIL_FIXTURE_SQL);
 }, 120_000);
 afterAll(async () => { await db.close(); });
 
@@ -122,6 +124,9 @@ describe("crm_import_accounts_batch", () => {
     const [{ id: acc }] = await s(
       `insert into crm_accounts (name, type, phone, owner_id, external_ref) values ('Keep Name','customer','x','${U.ro}','xbb:m1') returning id`
     );
+    await db.exec(`update crm_accounts set country_code = null where id = '${acc}'`); // the Brazil fixture filled it; this test needs it empty
+    // the import fills it with the row's country (EC): the owner must work there, or the CRM refuses to hand them a record they could not open
+    await db.exec(`insert into crm_countries (code, name) values ('EC', 'Ecuador') on conflict do nothing; insert into crm_user_countries (user_id, country_code) values ('${U.ro}', 'EC') on conflict do nothing`);
     const res: any = await batch([
       row("m1", { action: "merge", matchId: acc, externalRef: "xbb:other", ownerId: U.admin }, {
         name: "New Name", type: "prospect", phone: "999999999", email: "a@b.co",

@@ -12,16 +12,21 @@ import { CrmRouteDocumentTitle } from "@/components/crm/layout/CrmRouteDocumentT
 import { useNavCounts } from "@/components/crm/layout/use-nav-counts";
 import { GlobalSearch } from "@/components/crm/search/GlobalSearch";
 import type { NavCounts } from "@/lib/crm/navigation";
+import type { CrmCountry } from "@/lib/crm/countries";
 import type { CrmUser, ResolvedPermissions } from "@/lib/crm/types";
 
 function CrmShellFrame({
   children,
   counts,
   search,
+  countries,
+  activeCountry,
 }: {
   children: React.ReactNode;
   counts?: NavCounts;
   search?: React.ReactNode;
+  countries?: CrmCountry[];
+  activeCountry?: string | null;
 }) {
   const t = useTranslations("shell");
   const pathname = usePathname();
@@ -64,6 +69,8 @@ function CrmShellFrame({
             onMenuClick={() => setSidebarOpen(true)}
             menuOpen={sidebarOpen}
             search={search ?? <GlobalSearch />}
+            countries={countries}
+            activeCountry={activeCountry}
           />
           <main className="p-4 sm:p-6">
             <CrmPageTransition>{children}</CrmPageTransition>
@@ -80,10 +87,15 @@ export function CrmShell({
   permissions,
   counts,
   search,
+  countries,
+  activeCountry,
 }: {
   children: React.ReactNode;
   user: CrmUser;
   permissions: ResolvedPermissions;
+  /** Countries the person may work in, and the one on screen (switcher in the topbar). */
+  countries?: CrmCountry[];
+  activeCountry?: string | null;
   /** Overrides the `/api/crm/nav-counts` poll (e.g. counts computed on the server). */
   counts?: NavCounts;
   /** Global search control for the topbar slot. */
@@ -91,7 +103,7 @@ export function CrmShell({
 }) {
   return (
     <CrmProvider initialUser={user} initialPermissions={permissions}>
-      <CrmShellFrame counts={counts} search={search}>
+      <CrmShellFrame counts={counts} search={search} countries={countries} activeCountry={activeCountry}>
         {children}
       </CrmShellFrame>
     </CrmProvider>

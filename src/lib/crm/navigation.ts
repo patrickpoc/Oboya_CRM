@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   Briefcase,
   Building2,
+  Globe2,
   CalendarCheck,
   ChartColumn,
   Contact,
@@ -124,6 +125,7 @@ const setupGroup: CrmNavItem = {
     { labelKey: "users", label: "Users", href: "/setup/users", icon: Users, module: "setup_users" },
     { labelKey: "roles", label: "Roles", href: "/setup/roles", icon: UserCog, module: "setup_roles" },
     { labelKey: "access", label: "Access", href: "/setup/access", icon: Shield, module: "setup_access" },
+    { labelKey: "countries", label: "Countries", href: "/setup/countries", icon: Globe2, module: "setup_users" },
     { labelKey: "companies", label: "Companies", href: "/setup/companies", icon: Building2, module: "setup_companies" },
     { labelKey: "pipelineStages", label: "Pipeline stages", href: "/setup/pipeline", icon: LayoutList, module: "setup_pipeline" },
     { labelKey: "picklists", label: "Picklists", href: "/setup/picklists", icon: ListTree, module: "setup_picklists" },

@@ -17,7 +17,7 @@ export async function GET(request: Request, { params }: Ctx) {
   if (ctx instanceof NextResponse) return ctx;
   const query = parseListQuery(ctx.config, new URL(request.url).searchParams);
   try {
-    const result = await list(ctx.guard.supabase, ctx.config, query, { userId: ctx.guard.user.id });
+    const result = await list(ctx.guard.supabase, ctx.config, query, { userId: ctx.guard.user.id, country: ctx.guard.activeCountry });
     return NextResponse.json(result);
   } catch (error) {
     return errorResponse(error, "list");
@@ -31,7 +31,7 @@ export async function POST(request: Request, { params }: Ctx) {
   const parsed = buildSchema(ctx.config, "create").safeParse(await readJson(request));
   if (!parsed.success) return invalid(fieldErrors(parsed.error));
   try {
-    const record = await create(ctx.guard.supabase, ctx.config, parsed.data);
+    const record = await create(ctx.guard.supabase, ctx.config, parsed.data, ctx.guard.activeCountry);
     return NextResponse.json({ record }, { status: 201 });
   } catch (error) {
     return errorResponse(error, "create");

@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   const body = await parseBody(request, reorderSchema);
   if (body instanceof NextResponse) return body;
 
-  const current = await loadDefaultPipeline(guard.supabase);
+  const current = await loadDefaultPipeline(guard.supabase, guard.activeCountry);
   if ("error" in current) return dbErrorResponse(current.error, "Stages read");
   if (!isValidReorder(current.stages.map((s) => s.id), body.data.ids)) {
     return jsonError(409, "stage_invalid_order", "The list of stages changed; reload and try again", {
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   });
   if (error) return dbErrorResponse(error, "Stage reorder");
 
-  const result = await loadDefaultPipeline(guard.supabase);
+  const result = await loadDefaultPipeline(guard.supabase, guard.activeCountry);
   if ("error" in result) return dbErrorResponse(result.error, "Stages read");
   return NextResponse.json(result);
 }

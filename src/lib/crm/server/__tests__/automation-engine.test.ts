@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- untyped SQL result rows */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { BRAZIL_FIXTURE_SQL } from "./country-fixture";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -62,6 +63,7 @@ beforeAll(async () => {
   const roles: Record<Who, string> = { admin: "super_admin", mgr: "sales_manager", a: "sales_rep", b: "sales_rep", c: "sales_rep", ro: "read_only" };
   for (const [k, r] of Object.entries(roles)) await db.exec(`update crm_users set role='${r}', status='active' where id='${U[k as Who]}'`);
   await db.exec(`insert into crm_teams (id,name,manager_id) values ('${id(21)}','A','${U.mgr}'); update crm_users set team_id='${id(21)}' where id in ('${U.a}','${U.b}')`);
+  await db.exec(BRAZIL_FIXTURE_SQL);
   pipe = (await s("select id from crm_pipelines where is_default"))[0].id;
   [s1, s2] = (await s("select id from crm_pipeline_stages where pipeline_id=$1 and kind='open' order by sort_order", [pipe])).map((x) => x.id);
   acc = (await s(`insert into crm_accounts (name,owner_id) values ('Acme','${U.a}') returning id`))[0].id;

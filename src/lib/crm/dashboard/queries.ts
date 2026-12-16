@@ -29,7 +29,15 @@ const CHUNK = 1000;
 const RECENT_LIMIT = 8;
 
 type Can = (module: CrmModule, action?: CrmAction) => boolean;
-export type DashboardInput = { userId: string; entityId: string | null; timeZone: string; now: Date; can: Can };
+export type DashboardInput = {
+  userId: string;
+  entityId: string | null;
+  /** The workspace on screen: every number is that country's. Omitted = all the person can see. */
+  country?: string | null;
+  timeZone: string;
+  now: Date;
+  can: Can;
+};
 
 function check<T>(result: { data: T; error: { message: string } | null }, context: string): T {
   if (result.error) throw new Error(`dashboard ${context}: ${result.error.message}`);
@@ -55,6 +63,7 @@ async function opportunityAmounts(
   client: CrmSupabaseClient,
   stageIds: string[],
   entityId: string | null,
+  country: string | null | undefined,
   closedRange?: { start: Date; end: Date }
 ): Promise<StageRow[]> {
   if (stageIds.length === 0) return [];
@@ -66,6 +75,7 @@ async function opportunityAmounts(
       .in("stage_id", stageIds)
       .is("deleted_at", null);
     if (entityId) query = query.eq("entity_id", entityId);
+    if (country) query = query.eq("market", country);
     if (closedRange) {
       query = query.gte("closed_at", closedRange.start.toISOString()).lt("closed_at", closedRange.end.toISOString());
     }
@@ -86,6 +96,7 @@ async function leadKpis(client: CrmSupabaseClient, input: DashboardInput, slaOve
   const base = () => {
     let q = client.from("crm_leads").select("id", { count: "exact", head: true }).is("deleted_at", null);
     if (input.entityId) q = q.eq("entity_id", input.entityId);
+    if (input.country) q = q.eq("country_code", input.country);
     return q;
   };
   const cutoff = new Date(input.now.getTime() - slaOverdueHours * 36e5).toISOString();
@@ -101,7 +112,7 @@ async function opportunityKpis(client: CrmSupabaseClient, input: DashboardInput,
   const stages = check(
     await client
       .from("crm_pipeline_stages")
-      .select("id, label, kind, active, sort_order, crm_pipelines!inner(is_default)")
+      .select("id, label, kind, active, sort_order, crm_pipelines!inner(is_default, country_code)")
       .order("sort_order"),
     "stages"
   ) as unknown as Array<{
@@ -109,15 +120,19 @@ async function opportunityKpis(client: CrmSupabaseClient, input: DashboardInput,
     label: string;
     kind: string;
     active: boolean;
-    crm_pipelines: { is_default: boolean } | null;
+    crm_pipelines: { is_default: boolean; country_code: string | null } | null;
   }>;
   const openIds = stages.filter((s) => s.kind === "open").map((s) => s.id);
   const wonIds = stages.filter((s) => s.kind === "won").map((s) => s.id);
   const [open, won] = await Promise.all([
-    opportunityAmounts(client, openIds, input.entityId),
-    opportunityAmounts(client, wonIds, input.entityId, monthBounds(input.now, input.timeZone)),
+    opportunityAmounts(client, openIds, input.entityId, input.country),
+    opportunityAmounts(client, wonIds, input.entityId, input.country, monthBounds(input.now, input.timeZone)),
   ]);
-  const chartStages = stages.filter((s) => s.kind === "open" && s.active && s.crm_pipelines?.is_default);
+  // each country has its own default pipeline (else the shared one): the chart shows the one of the country on screen
+  const defaults = stages.filter((s) => s.crm_pipelines?.is_default);
+  const ofCountry = input.country ? defaults.filter((s) => s.crm_pipelines?.country_code === input.country) : [];
+  const chartPool = ofCountry.length > 0 ? ofCountry : defaults.filter((s) => !s.crm_pipelines?.country_code);
+  const chartStages = (chartPool.length > 0 ? chartPool : defaults).filter((s) => s.kind === "open" && s.active);
   return {
     pipeline: moneyKpi(open, fx),
     won: moneyKpi(won, fx),
@@ -135,9 +150,10 @@ async function taskKpis(client: CrmSupabaseClient, input: DashboardInput) {
       .eq("status", "open")
       .eq("owner_id", input.userId)
       .is("deleted_at", null);
+  const scoped = () => (input.country ? base().eq("market", input.country) : base());
   const [today, overdue] = await Promise.all([
-    base().gte("due_at", start.toISOString()).lt("due_at", end.toISOString()),
-    base().lt("due_at", start.toISOString()),
+    scoped().gte("due_at", start.toISOString()).lt("due_at", end.toISOString()),
+    scoped().lt("due_at", start.toISOString()),
   ]);
   return { today: countOf(today, "tasks today"), overdue: countOf(overdue, "tasks overdue") };
 }
@@ -155,7 +171,7 @@ async function myTasks(client: CrmSupabaseClient, input: DashboardInput) {
       page: 0,
       pageSize: 5,
     },
-    { userId: input.userId }
+    { userId: input.userId, country: input.country }
   );
   return result.rows;
 }

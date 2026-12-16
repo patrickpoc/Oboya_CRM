@@ -30,7 +30,8 @@ import {
 import { cn } from "@/lib/utils";
 import { ApiError, Field, SortableList, apiFetch, selectClass, useErrorMessage, useSetupData } from "./shared";
 
-type StagesPayload = { pipeline: { id: string; name: string }; stages: SetupStage[] };
+/** `country`: the workspace on screen; `pipeline.country`: whose pipeline this is (null = the one shared by all countries). */
+type StagesPayload = { pipeline: { id: string; name: string; country: string | null }; stages: SetupStage[]; country?: string | null };
 
 type Draft = {
   id?: string;
@@ -56,7 +57,7 @@ export function PipelineSetup() {
   const t = useTranslations("setup.pipeline");
   const tc = useTranslations("setup.common");
   const errorMessage = useErrorMessage();
-  const { can } = useCrm();
+  const { can, user: me } = useCrm();
   const { data, setData, error, loading, reload } = useSetupData<StagesPayload>("/api/crm/stages");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [saving, setSaving] = useState(false);
@@ -150,6 +151,19 @@ export function PipelineSetup() {
     }
   };
 
+  const createOwnPipeline = async () => {
+    setSaving(true);
+    try {
+      await apiFetch("/api/crm/stages/country-pipeline", { method: "POST" });
+      toast.success(t("ownCreated"));
+      await reload();
+    } catch (e) {
+      report(e);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const draftRule = draft?.id ? checkStageUpdate(stages, draft.id, { active: draft.active }) : null;
   const probabilityValid = draft ? /^\d{1,3}$/.test(draft.probability) && Number(draft.probability) <= 100 : false;
 
@@ -185,6 +199,23 @@ export function PipelineSetup() {
             <X className="size-3.5" />
           </button>
         </div>
+      ) : null}
+
+      {data && data.country && data.pipeline.country !== data.country ? (
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-oboya-blue/30 bg-oboya-blue/5 px-4 py-3 text-sm text-oboya-blue-dark">
+          <p className="min-w-60 flex-1">{t("sharedBody", { country: data.country })}</p>
+          {me.role === "super_admin" ? (
+            <Button
+              className="rounded-full bg-oboya-green text-white hover:bg-oboya-green/90"
+              disabled={saving}
+              onClick={() => void createOwnPipeline()}
+            >
+              {t("createOwn", { country: data.country })}
+            </Button>
+          ) : null}
+        </div>
+      ) : data?.country ? (
+        <p className="mb-3 text-xs font-medium text-oboya-green">{t("ownPipeline", { country: data.country })}</p>
       ) : null}
 
       <p className="mb-3 text-xs text-muted-foreground">{t("rulesHint")}</p>

@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, KeyRound, LogOut, Menu, UserRound } from "lucide-react";
 import { hardNavigate } from "@/app/(auth)/_components/AuthCard";
 import { CrmLanguageSwitcher, useChangeCrmLocale } from "@/components/crm/layout/CrmLanguageSwitcher";
+import { CountrySwitcher } from "@/components/crm/layout/CountrySwitcher";
+import type { CrmCountry } from "@/lib/crm/countries";
 import { NotificationBell } from "@/components/crm/notifications/NotificationBell";
 import { EntityAvatar } from "@/components/crm/common/EntityAvatar";
 import { CRM_LOCALE_OPTIONS } from "@/contexts/CrmLocaleContext";
@@ -20,9 +22,12 @@ interface CrmTopbarProps {
   menuOpen?: boolean;
   /** Global search control; rendered in `#crm-search-slot`. */
   search?: React.ReactNode;
+  /** Countries the person works in and the one on screen. */
+  countries?: CrmCountry[];
+  activeCountry?: string | null;
 }
 
-export function CrmTopbar({ onMenuClick, menuOpen, search }: CrmTopbarProps) {
+export function CrmTopbar({ onMenuClick, menuOpen, search, countries, activeCountry }: CrmTopbarProps) {
   const pathname = usePathname();
   const t = useTranslations("shell");
   const tNav = useTranslations("nav");
@@ -73,6 +78,8 @@ export function CrmTopbar({ onMenuClick, menuOpen, search }: CrmTopbarProps) {
           </span>
         ))}
       </nav>
+
+      {countries && activeCountry ? <CountrySwitcher countries={countries} active={activeCountry} /> : null}
 
       <div id="crm-search-slot" className="flex shrink-0 items-center empty:hidden">
         {search}

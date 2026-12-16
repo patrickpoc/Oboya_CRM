@@ -100,6 +100,16 @@ export async function POST(request: Request) {
     return error ? dbErrorResponse(error, "User create") : jsonError(403, "forbidden", "Forbidden");
   }
 
+  // A new person starts in the country the admin is working in (they would see nothing otherwise); the admin adjusts it in Setup -> Countries.
+  if (guard.activeCountry && input.role !== "super_admin") {
+    const granted = await guard.supabase.rpc("crm_set_user_countries", {
+      p_user: created.id,
+      p_codes: [guard.activeCountry],
+      p_default: guard.activeCountry,
+    });
+    if (granted.error) console.error("Country for new user failed:", granted.error.code);
+  }
+
   return NextResponse.json(
     { user: toSetupUser(data), temporaryPassword: created.temporaryPassword },
     { status: 201, headers: { "Cache-Control": "no-store" } }

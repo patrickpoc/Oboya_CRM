@@ -18,7 +18,7 @@ export default async function ActivitiesPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase, user, can } = await requireCrmAuth();
+  const { supabase, user, can, activeCountry } = await requireCrmAuth();
   if (!can(activityConfig.module, "view")) return <AccessDenied />;
 
   const raw = await searchParams;
@@ -30,7 +30,7 @@ export default async function ActivitiesPage({
 
   const [lookups, initial] = await Promise.all([
     loadLookups(supabase),
-    list(supabase, activityConfig, query, { userId: user.id }).catch((error) => {
+    list(supabase, activityConfig, query, { userId: user.id, country: activeCountry }).catch((error) => {
       console.error("activities list failed:", error);
       return null;
     }),
