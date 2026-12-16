@@ -6,9 +6,9 @@ import "server-only";
  * The defaults match the production Casdoor application ("oboyacrm"); every
  * value can be overridden through the environment.
  */
-const DEFAULT_ISSUER = "https://oboss.psorai.eu.org";
+const DEFAULT_ISSUER = "https://sso.oboya-horticulture.com";
 const DEFAULT_CLIENT_ID = "51a7f410327c44d55e4e";
-const DEFAULT_SIGNUP_URL = "https://oboss.psorai.eu.org/signup/oboyacrm";
+const DEFAULT_SIGNUP_URL = "https://sso.oboya-horticulture.com/signup/oboyacrm";
 
 function clean(value: string | undefined, fallback = ""): string {
   return value?.trim() || fallback;

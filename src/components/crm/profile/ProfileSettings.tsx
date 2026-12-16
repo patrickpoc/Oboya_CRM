@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { CRM_LOCALE_OPTIONS } from "@/contexts/CrmLocaleContext";
 import type { Locale } from "@/i18n/routing";
+import { joinUnique } from "@/lib/crm/dedupe-join";
 
 export type CasdoorLinkState = {
   approval: {
@@ -288,7 +289,7 @@ export function ProfileSettings({
               <div>
                 <dt className="text-muted-foreground">{t("importedCountry")}</dt>
                 <dd className="font-medium">
-                  {[link.country, link.countryCode, link.location, link.region].filter(Boolean).join(" / ") || "—"}
+                  {joinUnique([link.country, link.countryCode, link.location, link.region]) || "—"}
                 </dd>
               </div>
               <div>

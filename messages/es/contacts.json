@@ -14,9 +14,18 @@
     "owner": "Propietario",
     "description": "Descripción",
     "createdAt": "Creado",
-    "updatedAt": "Última modificación"
+    "updatedAt": "Última modificación",
+    "locale": "Idioma",
+    "emailOptOut": "Baja de correos",
+    "emailOptOutAt": "Baja el"
   },
   "related": {
     "opportunities": "Oportunidades"
+  },
+  "locales": {
+    "en": "Inglés",
+    "pt-BR": "Portugués (Brasil)",
+    "es": "Español",
+    "zh-CN": "Chino (simplificado)"
   }
 }

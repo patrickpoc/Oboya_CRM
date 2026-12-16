@@ -1,7 +1,7 @@
 /**
  * Countries the CRM runs in. One workspace per country: a person sees only the countries they were
  * given (crm_user_countries), super_admin sees all. The database enforces it (restrictive RLS,
- * migration 20261216000000); the "active country" below only decides which one a screen shows.
+ * migration 20261216000100); the "active country" below only decides which one a screen shows.
  * Pure helpers, no server imports.
  */
 

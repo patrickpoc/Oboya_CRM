@@ -71,6 +71,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated OCR assets copied from node_modules by scripts/copy-tesseract-assets.mjs.
+    "public/tesseract/**",
   ]),
 ]);
 

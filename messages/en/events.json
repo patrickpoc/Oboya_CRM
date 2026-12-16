@@ -1,0 +1,57 @@
+{
+  "title": "Events",
+  "singular": "Event",
+  "description": "Fairs, networking and other events, with the contacts captured at each one.",
+  "list": {
+    "searchPlaceholder": "Search events",
+    "empty": "No events yet.",
+    "emptyFiltered": "No events match these filters.",
+    "count": "{count, plural, one {# event} other {# events}}",
+    "new": "New event",
+    "filterType": "Type",
+    "filterPeriod": "Period",
+    "period": { "upcoming": "Upcoming", "past": "Past", "all": "All" }
+  },
+  "fields": {
+    "name": "Name",
+    "type": "Type",
+    "startsOn": "Starts on",
+    "endsOn": "Ends on",
+    "location": "Location",
+    "country": "Country",
+    "entity": "Group company",
+    "description": "Description",
+    "owner": "Owner",
+    "members": "Captured records",
+    "createdAt": "Created"
+  },
+  "type": { "exhibition": "Exhibition", "networking": "Networking", "other": "Other" },
+  "form": {
+    "createTitle": "New event",
+    "editTitle": "Edit event",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Event saved.",
+    "deleted": "Event deleted.",
+    "confirmDelete": "Delete this event? Captured records are kept."
+  },
+  "detail": {
+    "overview": "Overview",
+    "members": "Captured records",
+    "captureMore": "Capture contacts for this event",
+    "noMembers": "Nothing captured at this event yet.",
+    "capturedBy": "Captured by",
+    "capturedAt": "Captured at",
+    "lastActivity": "Last activity",
+    "noActivitySince": "No activity since the event",
+    "object": { "lead": "Lead", "account": "Account", "contact": "Contact" },
+    "unlink": "Remove from event",
+    "confirmUnlink": "Remove this record from the event? The record itself is kept."
+  },
+  "recordCard": { "title": "Events", "empty": "Not captured at any event." },
+  "errors": {
+    "notFound": "Event not found.",
+    "forbidden": "You do not have access to this event.",
+    "datesOrder": "The end date must not be before the start date."
+  }
+}

@@ -6,7 +6,8 @@
     "assignment": "Atribuição de leads",
     "stage-tasks": "Tarefas por etapa",
     "alerts": "Alertas e SLA",
-    "runs": "Execuções"
+    "runs": "Execuções",
+    "account-pool": "Pool de contas"
   },
   "common": {
     "save": "Salvar",
@@ -238,7 +239,10 @@
       "stalled": "Paradas",
       "overdue": "Atrasadas",
       "sla": "SLA",
-      "retention": "Limpos"
+      "retention": "Limpos",
+      "poolWarned": "Avisos do pool",
+      "poolReleased": "Devolvidas ao pool",
+      "poolRequestsExpired": "Solicitações expiradas"
     },
     "noCounts": "Nada a fazer",
     "errorCount": "{count, plural, =0 {Nenhum} one {# erro} other {# erros}}",
@@ -252,5 +256,21 @@
   "sla": {
     "taskSubject": "Lead {name} estourou o SLA de primeira resposta",
     "taskBody": "O responsável não respondeu dentro do SLA. Fale com ele ou entre em contato com o lead."
+  },
+  "accountPool": {
+    "title": "Pool de contas",
+    "description": "Contas sem atividade comercial são devolvidas a um pool compartilhado. O proprietário é avisado antes, e o ex-proprietário não pode retomar a conta sem aprovação da gestão.",
+    "enabled": "Devolver contas inativas ao pool",
+    "warnAfterMonths": "Avisar o proprietário após (meses)",
+    "releaseAfterMonths": "Devolver ao pool após (meses)",
+    "lockMonths": "Bloqueio do ex-proprietário por (meses)",
+    "activeSince": "Contar a inatividade a partir de",
+    "activeSinceHint": "Por padrão, é o dia em que a política é ativada, para que contas dormentes não sejam liberadas de imediato. Escolha uma data anterior para aplicar a política imediatamente.",
+    "notifyManager": "Notificar também o gestor do proprietário quando uma conta for devolvida",
+    "activityDefinition": "O que conta como atividade: ligações, reuniões, notas e e-mails enviados registrados na conta, nos contatos ou nas oportunidades; qualquer tarefa concluída; uma oportunidade nova ou alterada (etapa, valor, data de fechamento, próximo passo); um novo contato. Editar a própria conta, e-mails recebidos, tarefas em aberto e itens automáticos não contam.",
+    "validation": {
+      "warnBeforeRelease": "O aviso deve ocorrer antes de a conta ser devolvida ao pool."
+    },
+    "saved": "Configurações do pool de contas salvas"
   }
 }

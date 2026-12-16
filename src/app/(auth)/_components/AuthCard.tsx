@@ -17,7 +17,7 @@ export function AuthCard({
   return (
     <div
       className={cn(
-        "w-full max-w-sm rounded-2xl border border-border/60 bg-white p-6 shadow-[var(--shadow-card)]",
+        "w-full max-w-sm rounded-2xl border border-border/60 bg-white p-5 shadow-[var(--shadow-card)] sm:p-6",
         className
       )}
     >

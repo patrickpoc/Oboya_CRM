@@ -67,6 +67,8 @@ The `url` of an account is built from the host Atlas called (`x-forwarded-host`/
 `NEXT_PUBLIC_SITE_URL` is only a fallback. Atlas also rewrites the host of every link to its own `CRM_BASE_URL`, keeping the path.
 (A wrong `NEXT_PUBLIC_SITE_URL` such as `crm.horticulture.com` used to produce dead links: the real address is `https://crm.oboya-horticulture.com`.)
 
+An account sitting in the account pool has no owner: an Atlas replay (same `atlasRef`) on a pooled account answers `422 no_owner` until someone claims it in the CRM.
+
 ## Privacy
 
 `accounts` and `lookup` return the owner's name, the stage and the last activity of accounts the Atlas user may not be allowed to open in the CRM
@@ -80,3 +82,13 @@ owner, no contacts, no amounts.
 - The prefix `atlas:` of `external_ref` is reserved (trigger): only the service role writes it. One live Atlas account per registration number and country (unique index).
 - Concurrency: two Atlas sends race safely (unique indexes). A company created in the CRM by hand at the same instant is not covered; the next lookup will show it.
 - Deleting an account in the CRM does not delete its opportunities; a new send of that company releases the stale reference.
+## CRM to Atlas (contact capture)
+
+The CRM also calls Atlas, server-side only (`src/lib/crm/atlas/client.server.ts`), for the contact capture flow (`docs/CONTACT-CAPTURE.md`).
+
+- Endpoints on Atlas: `GET /api/v1/integrations/crm/companies/search`, `GET /api/v1/integrations/crm/options`, `POST /api/v1/integrations/crm/companies`. They are on only with `[crm] enabled = true` and `[crm] inbound = true`.
+- Same signature as above (`X-Atlas-Country`, `X-Oboya-Signature`), same per-country secret. The exact path and query string is signed and fetched. `country` is never sent as a query parameter.
+- Env: `ATLAS_API_URL_<CC>` (BR, ZA, US), an origin only (https; `http://localhost` outside production). A country is enabled only when the URL and a secret both resolve.
+- Hardening: `redirect: "error"`, no cache, 10 s timeout, 1 MB response cap, zod-validated responses, allowlisted error codes only.
+- Atlas has no rate limit on these endpoints, so the CRM limits each user to 60 calls per 60 s (`capture.atlas`).
+- The signature vector asserted on both sides: secret `"s"` x 32, `t=1800000000`, `GET`, `/api/v1/integrations/crm/companies/search?name=Flores+Ltd&limit=10`, `ZA`, empty body gives `v1=982b3e9a302578fa456ba98279a6f204556829271fa7234c797504a8c63b0c57`.

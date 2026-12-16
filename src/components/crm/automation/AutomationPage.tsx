@@ -4,13 +4,14 @@ import { useTranslations } from "next-intl";
 import { CrmPageHeader } from "@/components/crm/layout/CrmPageHeader";
 import { useUrlFilters } from "@/components/crm/common/use-url-filters";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AccountPoolTab } from "./AccountPoolTab";
 import { AlertsTab } from "./AlertsTab";
 import { AssignmentRulesTab } from "./AssignmentRulesTab";
 import { RunsTab } from "./RunsTab";
 import { StageTasksTab } from "./StageTasksTab";
 import type { AutomationLookups } from "./shared";
 
-export const AUTOMATION_TABS = ["assignment", "stage-tasks", "alerts", "runs"] as const;
+export const AUTOMATION_TABS = ["assignment", "stage-tasks", "alerts", "account-pool", "runs"] as const;
 type AutomationTab = (typeof AUTOMATION_TABS)[number];
 
 /** /automation: tabs selected by `?tab=`. */
@@ -42,6 +43,9 @@ export function AutomationPage({ lookups }: { lookups: AutomationLookups }) {
         </TabsContent>
         <TabsContent value="alerts">
           <AlertsTab lookups={lookups} />
+        </TabsContent>
+        <TabsContent value="account-pool">
+          <AccountPoolTab />
         </TabsContent>
         <TabsContent value="runs">
           <RunsTab />

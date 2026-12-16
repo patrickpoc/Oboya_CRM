@@ -11,7 +11,8 @@
     "opportunityLineItems": "Opportunity line items",
     "erpIntegration": "ERP integration",
     "campaignIdColumns": "Campaign link on leads and opportunities",
-    "fxRates": "Exchange rates"
+    "fxRates": "Exchange rates",
+    "metaBusinessVerification": "Meta Business verification"
   },
   "modules": {
     "products": {
@@ -65,17 +66,22 @@
     },
     "campaigns": {
       "title": "Campaigns",
-      "summary": "Trade shows, digital and email campaigns, with attribution and ROI.",
-      "description": "Campaigns group the marketing actions that bring in business: trade shows, digital ads, webinars and email sends. Leads and contacts are added as members with a status (sent, responded, attended). Leads and opportunities record the campaign that sourced them, so the pipeline and won revenue of each campaign can be compared with its cost.",
+      "summary": "Email campaigns to segments of contacts, with localised templates, product cards and throttled sending.",
+      "description": "Campaigns send email to a segment of contacts from the sender's own mailbox. Each campaign has one template per language, optional product cards from the catalog, a schedule and a throttled send. Recipients can unsubscribe with one click, and every send is logged. WhatsApp broadcasts are planned and depend on Meta Business verification.",
       "capabilities": {
-        "types": "Campaign types: trade show, digital, email, webinar and partner event",
-        "members": "Member lists of leads and contacts with a response status",
-        "attribution": "Primary campaign source on leads and opportunities",
-        "costRoi": "Budget, actual cost, pipeline generated and won revenue per campaign",
-        "hierarchy": "Parent campaigns that roll up several actions, such as one trade show season"
+        "segments": "Audience segments built from contact and account filters",
+        "localeTemplates": "One template per language, with English as the fallback",
+        "productCards": "Product cards from the catalog inside the email",
+        "scheduling": "Schedule a send for a later date and time",
+        "throttledSending": "Messages go out at a steady pace with retries on failure",
+        "unsubscribe": "One-click unsubscribe that keeps recipients out of later sends",
+        "sendLog": "Per-recipient send status and errors",
+        "whatsappBroadcast": "WhatsApp broadcasts to opted-in contacts, planned"
       },
       "dependencies": {
-        "campaignIdColumns": "A nullable campaign_id column on leads and opportunities, added without a breaking change."
+        "email": "Campaigns send through the sender's connected mailbox.",
+        "products": "Product cards come from the synced catalog.",
+        "metaBusinessVerification": "WhatsApp broadcasts need a verified Meta Business account."
       }
     },
     "email": {
@@ -124,18 +130,37 @@
     },
     "forecasting": {
       "title": "Forecasting",
-      "summary": "Forecasts by rep, team, company and period, measured against quotas.",
-      "description": "Forecasting rolls open opportunities up by close date into monthly and quarterly periods. It shows the forecast per rep, team and group company against each person's quota. The weighted pipeline (amount × probability) sits next to the forecast categories: pipeline, best case, commit and closed. All currencies are converted into one reporting currency.",
+      "summary": "Open pipeline by expected close month for the next 12 months, with the weighted amount and a drill-down.",
+      "description": "Forecasting rolls open opportunities up by close month for the current month and the next eleven. Each month shows the total and the weighted amount (amount × probability) in one reporting currency, and a click lists the opportunities behind it. Filters cover owner, team, group company, pipeline and product category. Quotas and forecast categories such as commit and best case are still to come.",
       "capabilities": {
-        "hierarchy": "Forecast by rep, team, group company and period",
+        "monthly": "Open pipeline per close month for the next 12 months",
+        "weighted": "Weighted amount from amount × opportunity or stage probability",
+        "drillDown": "Click a month to list the opportunities behind it",
+        "productCategories": "Stack each month by the product category of the opportunity",
+        "currencyRollup": "Multi-currency rollup into one reporting currency",
         "quotas": "Quotas per user and period, with attainment",
-        "weighted": "Weighted pipeline from amount × stage probability",
-        "categories": "Commit, best case and pipeline categories that reps can adjust",
-        "currencyRollup": "Multi-currency rollup into one reporting currency"
+        "categories": "Commit, best case and pipeline categories that reps can adjust"
       },
       "dependencies": {
         "reports": "Forecast views reuse the reporting engine and its filters.",
         "fxRates": "Conversion rates per period, synced instead of the static table in Settings."
+      }
+    },
+    "sales-management": {
+      "title": "Sales management",
+      "summary": "Sales per sales person, country and product from the ERP, measured against budgets.",
+      "description": "Sales management brings invoiced sales from the ERP into the CRM. It reports sales per sales person, per country and per product, and compares them with the budget set for each person and country. Attainment is shown per person, per country and in total, so managers can see who is on track without leaving the CRM.",
+      "capabilities": {
+        "salesByRep": "Sales per sales person and period",
+        "salesByCountry": "Sales per country and group company",
+        "salesByProduct": "Sales per product and product category",
+        "budgets": "Budgets per sales person, country and period",
+        "attainment": "Budget attainment per person, per country and in total"
+      },
+      "dependencies": {
+        "erpIntegration": "A feed of invoiced sales lines from the ERP.",
+        "products": "The product catalog to group sales by product and category.",
+        "forecasting": "The forecast shows expected sales next to the actual sales."
       }
     },
     "cases": {
@@ -205,6 +230,7 @@
       "capabilities": {
         "websiteForms": "Website contact and RFQ forms create leads through the signed inbound endpoint",
         "erp": "ERP sync for accounts, orders and invoices",
+        "erpConversion": "See which captured accounts and contacts became business, once the ERP link exists",
         "whatsapp": "WhatsApp Business conversations logged on the timeline",
         "calendar": "Two-way meeting sync with Google and Microsoft calendars",
         "health": "Connection status, last sync time and error log per integration"

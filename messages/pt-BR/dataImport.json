@@ -121,7 +121,8 @@
     "network": "Erro de rede. O lote não pôde ser enviado.",
     "cancelled": "A importação foi cancelada.",
     "authFailed": "Sua sessão expirou ou você perdeu a permissão de importação; os lotes restantes não foram enviados. Entre novamente e execute de novo — as linhas já importadas não serão duplicadas.",
-    "rowTooLarge": "Este cliente tem dados demais para importar em uma única solicitação."
+    "rowTooLarge": "Este cliente tem dados demais para importar em uma única solicitação.",
+    "pooled": "A conta correspondente está no Pool de contas e não pode ser atualizada pela importação."
   },
   "run": {
     "start": "Iniciar importação",

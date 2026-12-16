@@ -5,6 +5,7 @@ import {
   ChartColumn,
   Copy,
   FileText,
+  Gauge,
   LifeBuoy,
   Mail,
   Megaphone,
@@ -28,6 +29,8 @@ export type RoadmapModule = {
   icon: LucideIcon;
   href: string;
   status: RoadmapStatus;
+  /** Rendered as a child of the Home item instead of its group (sidebar only). */
+  navParent?: "home";
   /** Permission module for live entries; planned entries omit it. */
   module?: CrmModule;
   /** Keys under `roadmap.modules.<id>.capabilities` */
@@ -81,9 +84,20 @@ export const roadmap: RoadmapModule[] = [
     group: "marketing",
     icon: Megaphone,
     href: "/campaigns",
-    status: "planned",
-    capabilityKeys: ["types", "members", "attribution", "costRoi", "hierarchy"],
-    dependencyKeys: ["campaignIdColumns"],
+    status: "live",
+    module: "campaigns",
+    capabilityKeys: [
+      "segments",
+      "localeTemplates",
+      "productCards",
+      "scheduling",
+      "throttledSending",
+      "unsubscribe",
+      "sendLog",
+      "whatsappBroadcast",
+    ],
+    plannedCapabilityKeys: ["whatsappBroadcast"],
+    dependencyKeys: ["email", "products", "metaBusinessVerification"],
   },
   {
     id: "email",
@@ -128,9 +142,21 @@ export const roadmap: RoadmapModule[] = [
     group: "insights",
     icon: TrendingUp,
     href: "/forecasting",
-    status: "planned",
-    capabilityKeys: ["hierarchy", "quotas", "weighted", "categories", "currencyRollup"],
+    status: "live",
+    module: "opportunities",
+    navParent: "home",
+    capabilityKeys: ["monthly", "weighted", "drillDown", "productCategories", "currencyRollup", "quotas", "categories"],
+    plannedCapabilityKeys: ["quotas", "categories"],
     dependencyKeys: ["reports", "fxRates"],
+  },
+  {
+    id: "sales-management",
+    group: "insights",
+    icon: Gauge,
+    href: "/sales-management",
+    status: "planned",
+    capabilityKeys: ["salesByRep", "salesByCountry", "salesByProduct", "budgets", "attainment"],
+    dependencyKeys: ["erpIntegration", "products", "forecasting"],
   },
   {
     id: "cases",
@@ -176,7 +202,7 @@ export const roadmap: RoadmapModule[] = [
     icon: Plug,
     href: "/integrations",
     status: "planned",
-    capabilityKeys: ["websiteForms", "erp", "whatsapp", "calendar", "health"],
+    capabilityKeys: ["websiteForms", "erp", "erpConversion", "whatsapp", "calendar", "health"],
     dependencyKeys: [],
   },
   {

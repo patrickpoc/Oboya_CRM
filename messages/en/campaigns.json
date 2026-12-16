@@ -1,0 +1,205 @@
+{
+  "title": "Campaigns",
+  "description": "Send newsletters, product news and promotions to a saved audience, in each contact's language.",
+  "new": "New campaign",
+  "singular": "Campaign",
+  "back": "Back to campaigns",
+  "save": "Save draft",
+  "saved": "Saved.",
+  "delete": "Delete draft",
+  "deleteConfirm": "Delete this draft campaign?",
+  "count": "{count, plural, one {# campaign} other {# campaigns}}",
+  "empty": {
+    "title": "No campaigns yet",
+    "description": "Create a draft, pick an audience, write one template per language and schedule it."
+  },
+  "readOnly": "This campaign can no longer be edited because it is not a draft.",
+  "howSending": {
+    "title": "How sending works",
+    "body": "Messages go out through your own mailbox in small throttled batches. A daily scheduled job sends the queue automatically. While a campaign is sending and this page is open, it also processes the queue every 30 seconds, or you can press \"Process now\"."
+  },
+  "kinds": {
+    "newsletter": "Newsletter",
+    "product_info": "Product information",
+    "campaign": "Campaign",
+    "promotion": "Promotion"
+  },
+  "status": {
+    "draft": "Draft",
+    "scheduled": "Scheduled",
+    "sending": "Sending",
+    "sent": "Sent",
+    "cancelled": "Cancelled",
+    "failed": "Failed"
+  },
+  "fields": {
+    "name": "Name",
+    "kind": "Type",
+    "sender": "Sender mailbox",
+    "scheduledAt": "Scheduled for",
+    "batchSize": "Batch size",
+    "sendInterval": "Pause between messages (ms)",
+    "audience": "Audience",
+    "sent": "Sent",
+    "failed": "Failed",
+    "skipped": "Skipped",
+    "createdBy": "Created",
+    "details": "Details",
+    "advanced": "Throttling",
+    "notScheduled": "Not scheduled",
+    "choose": "Choose a mailbox"
+  },
+  "segment": {
+    "title": "Audience",
+    "countries": "Countries (ISO codes, comma separated)",
+    "clientCategories": "Client category",
+    "industries": "Industry",
+    "accountTypes": "Account type",
+    "productInterests": "Product interests",
+    "languages": "Contact language",
+    "any": "Any",
+    "clear": "Clear filters",
+    "visibilityHint": "Only contacts you can see are included. To reach everyone, ask an administrator for the \"all\" visibility scope."
+  },
+  "audience": {
+    "title": "Audience preview",
+    "count": "{count, plural, =0 {No recipients} one {# recipient} other {# recipients}}",
+    "byLanguage": "By language",
+    "excluded": "Excluded",
+    "noEmail": "No email: {count}",
+    "optOut": "Opted out: {count}",
+    "suppressed": "Suppressed: {count}",
+    "sample": "Sample",
+    "empty": "No contact matches these filters.",
+    "tooLarge": "The audience is above the 20,000 recipient limit. Narrow the filters.",
+    "loading": "Counting...",
+    "failed": "The audience could not be counted."
+  },
+  "templates": {
+    "title": "Templates",
+    "subject": "Subject",
+    "preheader": "Preheader",
+    "body": "Message",
+    "bodyHint": "Plain text with simple formatting. Product cards are added below the message.",
+    "mergeFields": "Merge fields: {fields}",
+    "missingUsesEnglish": "No template for this language. Contacts in this language receive the English one.",
+    "englishRequired": "An English template is required before scheduling.",
+    "unknownFields": "Unknown merge fields: {fields}",
+    "locales": {
+      "en": "English",
+      "pt-BR": "Portuguese (Brazil)",
+      "es": "Spanish",
+      "zh-CN": "Chinese (Simplified)"
+    }
+  },
+  "products": {
+    "title": "Product cards",
+    "add": "Add product",
+    "remove": "Remove",
+    "search": "Search products",
+    "inactive": "Inactive product (skipped when sending)",
+    "empty": "No product cards.",
+    "none": "No products found."
+  },
+  "preview": {
+    "title": "Preview",
+    "asLanguage": "Preview as",
+    "sampleName": "Alex",
+    "sampleAccount": "Sample Farm",
+    "entity": "Oboya group"
+  },
+  "test": {
+    "title": "Send a test",
+    "description": "Sends the selected template to up to 5 addresses through your own mailbox. No recipient is recorded.",
+    "recipients": "Addresses (comma separated)",
+    "send": "Send test",
+    "sent": "Test sent.",
+    "rateLimited": "Too many tests. Wait a few minutes and try again.",
+    "saveFirst": "Save the campaign before sending a test."
+  },
+  "schedule": {
+    "title": "Send",
+    "now": "Send now",
+    "at": "Schedule for a date",
+    "confirm": "Schedule campaign",
+    "confirmBody": "This will send to {count, plural, one {# recipient} other {# recipients}}. The recipient list is fixed when you confirm.",
+    "cancel": "Cancel sending",
+    "cancelled": "Campaign cancelled.",
+    "scheduled": "Campaign scheduled.",
+    "processNow": "Process now",
+    "processed": "Queue processed.",
+    "progress": "{sent} of {total} processed",
+    "date": "Date and time",
+    "needSender": "Choose a sender mailbox first.",
+    "needEnglish": "Add the English template first."
+  },
+  "log": {
+    "title": "Recipient log",
+    "open": "Recipient log",
+    "status": "Status",
+    "email": "Email",
+    "language": "Language",
+    "sentAt": "Sent at",
+    "error": "Error",
+    "attempts": "Attempts",
+    "export": "Export CSV",
+    "filterAll": "All statuses",
+    "empty": "No recipients yet."
+  },
+  "recipientStatus": {
+    "queued": "Queued",
+    "sending": "Sending",
+    "sent": "Sent",
+    "failed": "Failed",
+    "skipped_suppressed": "Skipped (suppressed)",
+    "skipped_opt_out": "Skipped (opted out)"
+  },
+  "suppressions": {
+    "title": "Suppression list",
+    "open": "Suppression list",
+    "description": "Addresses that never receive a campaign, for example people who unsubscribed.",
+    "add": "Add address",
+    "email": "Email",
+    "reason": "Reason",
+    "date": "Added",
+    "remove": "Remove",
+    "removeConfirm": "Remove {email} from the suppression list? They can receive campaigns again.",
+    "empty": "The suppression list is empty.",
+    "reasons": {
+      "unsubscribe": "Unsubscribed",
+      "bounce": "Bounced",
+      "complaint": "Complaint",
+      "manual": "Added manually"
+    }
+  },
+  "footer": {
+    "unsubscribe": "Unsubscribe",
+    "reason": "You receive this email because you are a contact of our group."
+  },
+  "unsubscribe": {
+    "title": "Unsubscribe",
+    "confirm": "Do you want to stop receiving marketing emails from us?",
+    "button": "Unsubscribe",
+    "done": "You have been unsubscribed. You will not receive further marketing emails.",
+    "invalid": "This unsubscribe link is not valid."
+  },
+  "errors": {
+    "noSender": "Choose a sender mailbox.",
+    "notDraft": "Only drafts can be edited.",
+    "saveFailed": "The campaign could not be saved.",
+    "sendFailed": "The campaign could not be sent.",
+    "name": "Enter a campaign name.",
+    "campaign_not_draft": "Only drafts can be edited.",
+    "en_template_required": "An English template is required.",
+    "sender_required": "Choose a sender mailbox.",
+    "audience_empty": "The audience is empty.",
+    "audience_too_large": "The audience is above the 20,000 recipient limit.",
+    "sender_not_allowed": "Use one of your own mailboxes.",
+    "invalid_schedule": "Choose a date in the future.",
+    "campaign_not_cancellable": "This campaign can no longer be cancelled.",
+    "invalid_segment": "The audience filters are not valid.",
+    "record_not_found": "This record no longer exists.",
+    "campaign_not_active": "This campaign is not sending.",
+    "suppression_protected": "Addresses that unsubscribed or complained cannot be removed from the list."
+  }
+}

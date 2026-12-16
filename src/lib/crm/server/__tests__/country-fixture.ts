@@ -1,5 +1,5 @@
 /**
- * For the DB tests written before the country wall (migration 20261216000000): they seed records with
+ * For the DB tests written before the country wall (migration 20261216000100): they seed records with
  * the service role / superuser and no country. This puts every non-admin user in Brazil (as the
  * migration's backfill does for existing users) and files every new record that has no country under
  * Brazil, so those tests keep testing what they test. Run it once the users have their roles.

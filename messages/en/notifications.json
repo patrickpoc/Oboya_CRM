@@ -35,6 +35,26 @@
     "lead_assigned": {
       "title": "New lead assigned to you",
       "body": "{name} was assigned to you."
+    },
+    "account_inactivity_warning": {
+      "title": "Account will return to the pool",
+      "body": "{name} has had no activity. It returns to the account pool on {date} unless you log activity."
+    },
+    "account_released": {
+      "title": "Account returned to the pool",
+      "body": "{name} had no activity for {months} months and went back to the account pool."
+    },
+    "account_reclaim_requested": {
+      "title": "Reclaim request needs a decision",
+      "body": "{requester} asked to reclaim {name}."
+    },
+    "account_reclaim_decided": {
+      "title": "Reclaim request decided",
+      "body": "{decision, select, approve {Your request to reclaim {name} was approved.} reject {Your request to reclaim {name} was rejected.} other {Your request for {name} was updated.}}"
+    },
+    "lead_nominated": {
+      "title": "Lead nominated",
+      "body": "{by} nominated {name} as a lead{hasEvent, select, yes { at {event}} other {}}."
     }
   }
 }

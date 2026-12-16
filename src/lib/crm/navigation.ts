@@ -4,6 +4,7 @@ import {
   Building2,
   Globe2,
   CalendarCheck,
+  CalendarDays,
   ChartColumn,
   Contact,
   FileSpreadsheet,
@@ -11,11 +12,13 @@ import {
   History,
   House,
   Hourglass,
+  Inbox,
   LayoutList,
   LifeBuoy,
   ListChecks,
   ListTree,
   Megaphone,
+  ScanLine,
   Settings,
   Shield,
   Shuffle,
@@ -27,7 +30,7 @@ import {
 import type { CrmAction, CrmModule } from "@/lib/crm/types";
 import { ROADMAP_GROUPS, roadmap, type RoadmapGroup } from "@/lib/crm/roadmap";
 
-export type NavBadgeKey = "leadsNew" | "tasksDue" | "notificationsUnread";
+export type NavBadgeKey = "leadsNew" | "tasksDue" | "notificationsUnread" | "poolRequestsPending";
 export type NavCounts = Partial<Record<NavBadgeKey, number>>;
 
 export interface CrmNavItem {
@@ -71,7 +74,7 @@ const GROUP_LABELS: Record<RoadmapGroup, string> = {
  */
 function roadmapItems(group: RoadmapGroup): CrmNavItem[] {
   return roadmap
-    .filter((entry) => entry.group === group && entry.status === "live")
+    .filter((entry) => entry.group === group && entry.status === "live" && !entry.navParent)
     .map((entry) => ({
       labelKey: entry.id,
       label: entry.id,
@@ -106,7 +109,17 @@ const salesGroup: CrmNavItem = {
   children: [
     { labelKey: "leads", label: "Leads", href: "/leads", icon: Target, module: "leads", badge: "leadsNew" },
     { labelKey: "accounts", label: "Accounts", href: "/accounts", icon: Building2, module: "accounts" },
+    {
+      labelKey: "accountPool",
+      label: "Account pool",
+      href: "/accounts/pool",
+      icon: Inbox,
+      module: "account_pool",
+      badge: "poolRequestsPending",
+    },
     { labelKey: "contacts", label: "Contacts", href: "/contacts", icon: Contact, module: "contacts" },
+    { labelKey: "capture", label: "Capture", href: "/capture", icon: ScanLine, module: "events" },
+    { labelKey: "events", label: "Events", href: "/events", icon: CalendarDays, module: "events" },
     // the board first: it is the screen sellers work in; the table of the same deals sits right below
     { labelKey: "pipeline", label: "Pipeline", href: "/opportunities/pipeline", icon: Handshake, module: "opportunities" },
     {
@@ -151,7 +164,22 @@ const setupGroup: CrmNavItem = {
 };
 
 export const crmNavigation: CrmNavItem[] = [
-  { labelKey: "home", label: "Home", href: "/dashboard", icon: House, module: "home" },
+  {
+    labelKey: "home",
+    label: "Home",
+    href: "/dashboard",
+    icon: House,
+    module: "home",
+    children: roadmap
+      .filter((entry) => entry.navParent === "home")
+      .map((entry) => ({
+        labelKey: entry.id,
+        label: entry.id,
+        href: entry.href,
+        icon: entry.icon,
+        module: entry.module,
+      })),
+  },
   salesGroup,
   ...plannedGroups,
   ...(laterGroup.children?.length ? [laterGroup] : []),
@@ -244,6 +272,7 @@ export function getBreadcrumbs(pathname: string): Breadcrumb[] {
 
   const path = trail(crmNavigation, []) ?? [];
   path.forEach((item, index) => {
+    if (index === 0 && item.labelKey === "home") return; // already the first crumb
     const last = index === path.length - 1;
     crumbs.push({
       labelKey: item.labelKey,

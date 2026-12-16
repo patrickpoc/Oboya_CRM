@@ -168,6 +168,18 @@ describe("crm_import_accounts_batch", () => {
     expect(res.results.map((r: any) => r.errorCode)).toEqual(["match_not_found", "match_not_found"]);
   });
 
+  it("a merge or retry-fallback into a pooled account is refused and writes nothing (RLS hides it from FOR UPDATE; the pooled guard is defence in depth)", async () => {
+    const [{ id: acc }] = await s(`insert into crm_accounts (name, owner_id, external_ref) values ('Pooled','${U.admin}','xbb:pool1') returning id`);
+    await db.exec(`update crm_accounts set owner_id = null, pooled_at = now() where id='${acc}'`);
+    const res: any = await batch([
+      row("p1", { action: "merge", matchId: acc, externalRef: "xbb:other2", contacts: [{ lastName: "Intruder" }] }, { email: "p@x.co" }),
+      row("pool1", { externalRef: "xbb:pool1" }, { email: "p@x.co" }),
+    ]);
+    expect(res.results.map((r: any) => [r.status, r.errorCode])).toEqual([["error", "match_not_found"], ["error", "duplicate"]]);
+    expect((await s("select email from crm_accounts where id=$1", [acc]))[0].email).toBeNull();
+    expect((await s("select count(*)::int n from crm_contacts where account_id=$1", [acc]))[0].n).toBe(0);
+  });
+
   it("rejects 26 rows with 22023 and a session without setup_import with 42501", async () => {
     const many = Array.from({ length: 26 }, (_, i) => row(`z${i}`));
     expect(((await batch(many)) as Res).code).toBe("22023");

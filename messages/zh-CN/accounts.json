@@ -22,7 +22,11 @@
     "billingCountry": "账单国家/地区",
     "description": "描述",
     "createdAt": "创建时间",
-    "updatedAt": "最后修改时间"
+    "updatedAt": "最后修改时间",
+    "productInterests": "产品意向",
+    "pooledAt": "退回公海时间",
+    "lastActivity": "最近活动",
+    "releaseOn": "退回公海日期"
   },
   "types": {
     "customer": "客户",

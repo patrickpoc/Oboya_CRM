@@ -24,7 +24,8 @@
     "description": "Descripción",
     "closedAt": "Cerrada",
     "createdAt": "Creado",
-    "updatedAt": "Última modificación"
+    "updatedAt": "Última modificación",
+    "productCategory": "Categoría de producto"
   },
   "status": {
     "open": "Abierta",

@@ -14,7 +14,12 @@ Apply this checklist at deploy time. The CRM holds customer and lead personal da
   - `https://crm.oboya-horticulture.com/auth/callback`
 
   `/auth/callback` exchanges the recovery code and opens `/reset-password`. That page accepts only sessions opened from a recovery link.
-- **CAPTCHA:** enable hCaptcha or Cloudflare Turnstile under Authentication → Attack Protection.
+- **CAPTCHA (Cloudflare Turnstile):** enforced by Supabase Auth, not by the app, so calling Supabase with the public anon key cannot bypass it. Set the Turnstile **secret** only in Supabase (Authentication → Attack Protection); it never goes in the repo or app env. The app renders the widget on `/login` (password form) and `/forgot-password` when `TURNSTILE_ENABLED=true` and `TURNSTILE_SITE_KEY` is set (server-read, applied at request time: redeploy/restart, no rebuild). Supabase CAPTCHA and the env flag **must match**: flag off with Supabase on breaks every password sign-in and reset (Casdoor still works and is the recovery path); flag on with Supabase off shows the widget but enforces nothing.
+  - **Rollout:** set the env and redeploy first, confirm the widget loads, then enable CAPTCHA in Supabase. **Rollback** in reverse: disable in Supabase first, then the env flag.
+  - If the Turnstile script is blocked (ad blocker, network), password sign-in and reset stay disabled until the page is reloaded; Casdoor sign-in still works.
+  - `/change-password` has no widget: the current password is checked in the database (`crm_verify_current_password`, rate limited) rather than through a GoTrue password grant, so Supabase CAPTCHA does not affect it.
+  - **Casdoor SSO is out of scope:** it has its own Turnstile, gets no widget here, and uses GoTrue endpoints that are not captcha-gated (`/admin/*`, `/verify`); confirm on staging before enabling in production.
+  - The `tests/rls` and e2e Supabase projects keep CAPTCHA off, or use Cloudflare test keys (site key `1x00000000000000000000AA` with its test secret set in Supabase only).
 - **MFA:** enable TOTP under Authentication → Multi-Factor. Have every `super_admin` enroll on `/mfa` (QR code). Then set `CRM_REQUIRE_MFA=true` on Vercel. With that flag, super admins and anyone with a TOTP factor must reach AAL2: users without a factor are sent to `/mfa` to enroll, and enrolled users get a challenge there.
 
 ## 2. Bootstrap admin and passwords
@@ -22,7 +27,7 @@ Apply this checklist at deploy time. The CRM holds customer and lead personal da
 - Create the first admin with `ADMIN_EMAIL=… ADMIN_PASSWORD='…' npm run create-admin`, run from a trusted machine. The script never prints the password. Set `ADMIN_MUST_CHANGE_PASSWORD=1` when someone else will use the account.
 - The alternative is the one-shot `bootstrap_admin_email` setting (`docs/SUPABASE.md` §4). It applies only while no active super admin exists and is deleted after use.
 - Users created from Setup → Users get a one-time random password with `app_metadata.must_change_password = true`. `src/proxy.ts` sends them to `/change-password` until they set their own password.
-- `/api/crm/me/change-password` is rate-limited in the database (`crm_rate_limit_hit('change_password', 5, 900)`: 5 attempts per 15 minutes per user). Above the limit it returns `429`.
+- `/api/crm/me/change-password` is rate-limited in the database: `crm_verify_current_password` applies `crm_rate_limit_hit('change_password', 5, 900)` (5 attempts per 15 minutes per user) and raises SQLSTATE `P0429`. Above the limit the route returns `429`.
 - Never document or reuse a default password. Rotate any password that was shared in chat or email.
 
 ## 3. Data access model

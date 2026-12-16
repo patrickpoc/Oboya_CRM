@@ -123,7 +123,8 @@
       "avg": "{field} 的平均值",
       "min": "{field} 的最小值",
       "max": "{field} 的最大值"
-    }
+    },
+    "accountPool": "客户公海"
   },
   "table": {
     "empty": "没有符合此报表的记录。",

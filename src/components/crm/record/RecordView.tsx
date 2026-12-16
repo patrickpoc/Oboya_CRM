@@ -39,13 +39,16 @@ export type RecordViewProps = {
   actionSlot?: React.ReactNode;
   /** Replaces the default path (e.g. opportunities with a Closed Lost dialog). */
   pathSlot?: React.ReactNode;
+  /** Extra cards above the timeline (e.g. the events a record was captured at). */
+  asideSlot?: React.ReactNode;
 };
 
 /** Client part of RecordPage: highlights, path, Details/Related tabs, timeline column. */
-export function RecordView({ object, record: initialRecord, related, lookups, actionSlot, pathSlot }: RecordViewProps) {
+export function RecordView({ object, record: initialRecord, related, lookups, actionSlot, pathSlot, asideSlot }: RecordViewProps) {
   const config = getRecordConfig(object)!;
   const t = useTranslations();
   const tr = useTranslations("record");
+  const tp = useTranslations("accountPool");
   const router = useRouter();
   const { can } = useCrm();
   const errorMessage = useApiErrorMessage();
@@ -181,7 +184,7 @@ export function RecordView({ object, record: initialRecord, related, lookups, ac
           })}
           <div className="min-w-0">
             <dt className="text-[11px] font-medium text-muted-foreground">{tr("owner")}</dt>
-            <dd className="mt-0.5 truncate text-sm text-oboya-blue-dark">{record._display?.owner_id ?? "—"}</dd>
+            <dd className="mt-0.5 truncate text-sm text-oboya-blue-dark">{record._display?.owner_id ?? (record.pooled_at ? tp("record.poolOwner") : "—")}</dd>
           </div>
         </dl>
       </section>
@@ -214,9 +217,12 @@ export function RecordView({ object, record: initialRecord, related, lookups, ac
             </TabsContent>
           </Tabs>
         </section>
-        {config.timeline ? (
-          <aside className="min-w-0">
-            <ActivityTimelineSlot object={object} recordId={record.id} refreshKey={String(record.updated_at ?? "")} />
+        {config.timeline || asideSlot ? (
+          <aside className="min-w-0 space-y-4">
+            {asideSlot}
+            {config.timeline ? (
+              <ActivityTimelineSlot object={object} recordId={record.id} refreshKey={String(record.updated_at ?? "")} />
+            ) : null}
           </aside>
         ) : null}
       </div>

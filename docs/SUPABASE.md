@@ -74,13 +74,13 @@ Cases use the standard object framework (`/cases`, `/cases/[id]`) with `cases` p
 
 ## 2b. Casdoor SSO (optional, OIDC authorization code + PKCE)
 
-The app is an OIDC relying party of Casdoor at `https://oboss.psorai.eu.org`; its discovery document publishes `authorization_endpoint=/login/oauth/authorize`, `token_endpoint=/api/login/oauth/access_token`, `userinfo_endpoint=/api/userinfo`, `end_session_endpoint=/api/logout` and `jwks_uri=/.well-known/jwks`. No Casdoor SDK is used: the browser only sees `/api/auth/casdoor/login`, the token exchange and profile lookup happen server-side, and the result is exchanged into a normal Supabase session. `auth.uid()`, RLS and `crm_users` activation therefore stay unchanged.
+The app is an OIDC relying party of Casdoor at `https://sso.oboya-horticulture.com`; its discovery document publishes `authorization_endpoint=/login/oauth/authorize`, `token_endpoint=/api/login/oauth/access_token`, `userinfo_endpoint=/api/userinfo`, `end_session_endpoint=/api/logout` and `jwks_uri=/.well-known/jwks`. No Casdoor SDK is used: the browser only sees `/api/auth/casdoor/login`, the token exchange and profile lookup happen server-side, and the result is exchanged into a normal Supabase session. `auth.uid()`, RLS and `crm_users` activation therefore stay unchanged.
 
 Configure the Casdoor application `oboyacrm` (client ID `51a7f410327c44d55e4e`):
 
 - **Redirect URLs** must contain both `https://oboyacrm.vercel.app/callback` and `https://oboyacrm.vercel.app/login` (add `http://localhost:3000/callback` and `http://localhost:3000/login` for local development). Casdoor matches a full-URL entry by scheme, host, port and **path** (query strings are not part of the match), so an unregistered `/login` was the reason `/login?signed_out=1` was rejected. The app uses the query-free `/login` and carries the signed-out notice in a short-lived first-party cookie.
 - **Backchannel logout URL**: `https://oboyacrm.vercel.app/api/auth/casdoor/backchannel-logout`. Casdoor POSTs a signed `logout_token` there; the receiver verifies it against the JWKS and records a logout timestamp that invalidates older CRM sessions. A public HTTPS URL is required — Casdoor will not call loopback addresses.
-- Sign-up page: `https://oboss.psorai.eu.org/signup/oboyacrm` (shown as a link on the login page).
+- Sign-up page: `https://sso.oboya-horticulture.com/signup/oboyacrm` (shown as a link on the login page).
 - Request scopes are `openid profile email`. The discovery document does **not** list a `read` scope; a hand-built URL with `scope=read` cannot return usable OIDC profile claims, so do not use it.
 
 Environment variables (server-only secret, set the same values in Vercel):
@@ -88,12 +88,12 @@ Environment variables (server-only secret, set the same values in Vercel):
 | Variable | Value |
 |---|---|
 | `CASDOOR_CLIENT_SECRET` | the `oboyacrm` application secret (no default — login button is hidden without it) |
-| `CASDOOR_ISSUER` | optional, defaults to `https://oboss.psorai.eu.org` (browser authorize/logout URL) |
+| `CASDOOR_ISSUER` | optional, defaults to `https://sso.oboya-horticulture.com` (browser authorize/logout URL) |
 | `CASDOOR_API_ORIGIN` | optional server-to-server origin for token/userinfo/JWKS; defaults to `CASDOOR_ISSUER`. Set this to an unchallenged hostname if Cloudflare blocks Vercel on the issuer |
 | `CASDOOR_CLIENT_ID` | optional, defaults to `51a7f410327c44d55e4e` |
 | `CASDOOR_REDIRECT_URI` | optional, defaults to `${NEXT_PUBLIC_SITE_URL}/callback` |
 | `CASDOOR_POST_LOGOUT_URI` | optional, defaults to `${NEXT_PUBLIC_SITE_URL}/login` (must be query-free and registered in Casdoor) |
-| `CASDOOR_SIGNUP_URL` | optional, defaults to `https://oboss.psorai.eu.org/signup/oboyacrm` |
+| `CASDOOR_SIGNUP_URL` | optional, defaults to `https://sso.oboya-horticulture.com/signup/oboyacrm` |
 | `CASDOOR_ALLOWED_EMAIL_DOMAINS` | optional comma-separated work domains, e.g. `oboya.cc,oboya-horticulture.com`; empty means no domain filter |
 | `CASDOOR_ALLOWED_USER_TYPES` | optional comma-separated Casdoor `type` values; defaults to `normal-user` (self-service signup normally gets this value); empty disables the check |
 | `CASDOOR_FORBIDDEN_USER_TAGS` | optional comma-separated Casdoor user `tag` values; empty by default, so guest/customer tags are only shown to the reviewer in Setup → Users; set to `guest-user` to reject guest accounts automatically (Casdoor marks them via `tag`, while their `type` is still `normal-user`) |
@@ -127,6 +127,8 @@ Copy `.env.example` to `.env.local` and fill:
 | `CRM_CATALOG_SECRET` | server only | HMAC secret shared with the website, >= 32 chars, different from `INBOUND_LEADS_SECRET` |
 | `CRON_SECRET` | server only | required by `/api/crm/industry-news/cron`; Vercel Cron sends it as `Authorization: Bearer <secret>` |
 | `EMAIL_CREDENTIALS_KEY` | server only | 32 random bytes in base64 (`openssl rand -base64 32`); encrypts per-user SMTP/IMAP passwords. Changing it invalidates saved mailboxes. |
+| `TURNSTILE_ENABLED` | server only | optional; `true`/`1` shows Cloudflare Turnstile on password sign-in and forgot-password. Must match Supabase Attack Protection CAPTCHA (docs/SECURITY.md §1) |
+| `TURNSTILE_SITE_KEY` | server only | public Turnstile site key, required with the flag. The secret is set only in the Supabase dashboard, never here |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | `npm run create-admin` | do not commit |
 | `SEED_ALLOW`, `SEED_PROJECT_REF`, `SEED_CREATE_ADMIN`, `DEMO_PASSWORD`, `DEMO_EMAIL_DOMAIN` | `npm run seed:demo` | demo/test projects only (see 5) |
 
@@ -191,6 +193,16 @@ The engine is Postgres (migrations `20261128000000_crm_automation.sql` and `2026
 - **Assignment:** `crm_assign_lead_owner` is internal. `rpc('crm_assignment_preview', {p_country, p_entity, p_source})` previews without moving the round-robin cursor, and `rpc('crm_apply_assignment_rules', {p_lead_id})` assigns an existing lead (`leads.edit`, rate limited, `lead_converted` / `rate_limited` / `42501` / `P0002` errors).
 - **Stage tasks and first response:** triggers on `crm_opportunities` (stage entry, including convert) and `crm_activities` (a done call or meeting, or an email whose `meta.direction` is not `inbound`, stamps `first_responded_at` on a `new` lead).
 
+## 6c. Account inactivity pool
+
+- **Migrations:** `20261214000300_crm_account_pool.sql` (schema, RLS, RPCs, runner) and `20261214000400_crm_account_pool_cron.sql` (pg_cron job `crm-account-pool-run`, daily at 02:15). The cron migration only emits a notice when pg_cron is missing; the daily Vercel cron `/api/crm/automation/cron` and the "Run now" route also call `crm_run_account_pool`.
+- **Policy:** `crm_account_pool_settings` (one row, disabled by default). Enabling it stamps `active_since = now()`, the floor of every inactivity clock, so historical dormant accounts get their first warning 5 months after go-live instead of being released on day one. Backdate `active_since` in the Account pool tab to apply the policy immediately.
+- **Clock:** `greatest(last_activity_at, owner_since, active_since)` per account. Warn at clock + `warn_after_months`, release at clock + `release_after_months` (calendar months).
+- **Pool:** a released account has `owner_id = null` and `pooled_at` set. Its former owner is locked out of reclaiming it for `lock_months` (`crm_account_reclaim_locks`) unless a manager approves a request or assigns it.
+- **Audit actor:** the release is written as `owner_change` by "Automation" (null actor, context kind `account_pool_release`). Claims, assignments and decisions are attributed to the calling user. Audit rows of pooled accounts (null owner) are visible to admins only.
+- **Pooled accounts are not editable** through the normal update policy, not even by admins. Claim or assign first.
+- **Imports:** a XBB merge into a pooled account fails (the pooled account has no owner for the new contacts); claim or assign it first.
+
 ## 7. Tables and RLS policies
 
 Every table has RLS enabled. All policies apply to the `authenticated` role. `anon` has every table privilege revoked, and `authenticated` has no `truncate`, `references` or `trigger` (default privileges are adjusted too). The service role bypasses RLS and is used only by scripts, the inbound endpoint and users admin. "Active user" means a `crm_users` row with `status = 'active'`, and "admin" means an active `super_admin`.
@@ -220,7 +232,7 @@ Every table has RLS enabled. All policies apply to the `authenticated` role. `an
 
 `service_role` keeps every function. New functions need an explicit grant in their migration.
 
-**Rate limiting:** `rpc('crm_rate_limit_hit', {p_bucket, p_max, p_window_seconds})` counts hits per `auth.uid()` and bucket in a fixed window. It returns `true` while the call is allowed. The app uses `('change_password', 5, 900)`.
+**Rate limiting:** `rpc('crm_rate_limit_hit', {p_bucket, p_max, p_window_seconds})` counts hits per `auth.uid()` and bucket in a fixed window. It returns `true` while the call is allowed. `crm_verify_current_password` applies `('change_password', 5, 900)` inside the function (SQLSTATE `P0429` over the limit).
 
 Helper functions used by the policies (all `security definer`, `search_path` pinned): `crm_is_active_user()`, `crm_current_user_role()`, `crm_current_scope()`, `crm_is_admin()`, `crm_can_write()`, `crm_can_see(owner)`, `crm_can_see_record(object, id)`, `crm_has_permission(module, action)`.
 
@@ -279,3 +291,5 @@ Requires the seeded users `demo.lucas.pereira`, `demo.camila.rocha`, `demo.piete
   7. checks the planned `/quotes` page ("To be done" pill and description card).
 - A second test loads `/dashboard` at 375px and opens the sidebar drawer.
 - `e2e/global-teardown.ts` hard-deletes, with the service role, the `e2e-*@example.com` leads and the account, contact and opportunity they were converted into, along with their activities, audit rows and recent views.
+
+**Campaign send throughput.** Campaigns default to `batch_size` 150 and `send_interval_ms` 250, so one 45 s run (manual "process now" or the daily cron) can send about 150 mails. Mail goes through the campaign owner's own mailbox, so the mailbox provider's daily sending limit applies. Gmail and Workspace accounts allow roughly 500 and 2000 mails a day. A large audience can hit that limit and the remaining recipients retry (up to 3 attempts) or fail. Raise `send_interval_ms` or split the audience across days for big sends.

@@ -5,7 +5,7 @@ import { createSharedPoller } from "@/components/crm/common/shared-poll";
 import { browserTimeZone } from "@/lib/crm/activities/due";
 import type { NavBadgeKey, NavCounts } from "@/lib/crm/navigation";
 
-const KEYS: NavBadgeKey[] = ["leadsNew", "tasksDue", "notificationsUnread"];
+const KEYS: NavBadgeKey[] = ["leadsNew", "tasksDue", "notificationsUnread", "poolRequestsPending"];
 
 /** Set once the endpoint answers 404 so a missing route is not polled again. */
 let unavailable = false;

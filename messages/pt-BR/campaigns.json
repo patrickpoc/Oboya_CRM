@@ -1,0 +1,205 @@
+{
+  "title": "Campanhas",
+  "description": "Envie newsletters, novidades de produtos e promoções para um público salvo, no idioma de cada contato.",
+  "new": "Nova campanha",
+  "singular": "Campanha",
+  "back": "Voltar às campanhas",
+  "save": "Salvar rascunho",
+  "saved": "Salvo.",
+  "delete": "Excluir rascunho",
+  "deleteConfirm": "Excluir este rascunho de campanha?",
+  "count": "{count, plural, one {# campanha} other {# campanhas}}",
+  "empty": {
+    "title": "Nenhuma campanha ainda",
+    "description": "Crie um rascunho, escolha um público, escreva um modelo por idioma e agende o envio."
+  },
+  "readOnly": "Esta campanha não pode mais ser editada porque não é um rascunho.",
+  "howSending": {
+    "title": "Como funciona o envio",
+    "body": "As mensagens saem pela sua própria caixa de correio, em pequenos lotes controlados. Uma tarefa diária agendada envia a fila automaticamente. Enquanto uma campanha está sendo enviada e esta página está aberta, a fila também é processada a cada 30 segundos, ou você pode clicar em “Processar agora”."
+  },
+  "kinds": {
+    "newsletter": "Newsletter",
+    "product_info": "Informações de produto",
+    "campaign": "Campanha",
+    "promotion": "Promoção"
+  },
+  "status": {
+    "draft": "Rascunho",
+    "scheduled": "Agendada",
+    "sending": "Enviando",
+    "sent": "Enviada",
+    "cancelled": "Cancelada",
+    "failed": "Falhou"
+  },
+  "fields": {
+    "name": "Nome",
+    "kind": "Tipo",
+    "sender": "Caixa de correio do remetente",
+    "scheduledAt": "Agendada para",
+    "batchSize": "Tamanho do lote",
+    "sendInterval": "Pausa entre mensagens (ms)",
+    "audience": "Público",
+    "sent": "Enviadas",
+    "failed": "Falhas",
+    "skipped": "Ignoradas",
+    "createdBy": "Criada por",
+    "details": "Detalhes",
+    "advanced": "Controle de ritmo",
+    "notScheduled": "Não agendada",
+    "choose": "Escolha uma caixa de correio"
+  },
+  "segment": {
+    "title": "Público",
+    "countries": "Países (códigos ISO, separados por vírgula)",
+    "clientCategories": "Categoria de cliente",
+    "industries": "Setor",
+    "accountTypes": "Tipo de conta",
+    "productInterests": "Interesses em produtos",
+    "languages": "Idioma do contato",
+    "any": "Qualquer",
+    "clear": "Limpar filtros",
+    "visibilityHint": "Somente os contatos que você pode ver são incluídos. Para alcançar todos, peça a um administrador o escopo de visibilidade “todos”."
+  },
+  "audience": {
+    "title": "Prévia do público",
+    "count": "{count, plural, =0 {Nenhum destinatário} one {# destinatário} other {# destinatários}}",
+    "byLanguage": "Por idioma",
+    "excluded": "Excluídos",
+    "noEmail": "Sem e-mail: {count}",
+    "optOut": "Cancelaram o recebimento: {count}",
+    "suppressed": "Suprimidos: {count}",
+    "sample": "Amostra",
+    "empty": "Nenhum contato corresponde a estes filtros.",
+    "tooLarge": "O público ultrapassa o limite de 20.000 destinatários. Restrinja os filtros.",
+    "loading": "Contando...",
+    "failed": "Não foi possível contar o público."
+  },
+  "templates": {
+    "title": "Modelos",
+    "subject": "Assunto",
+    "preheader": "Texto de pré-visualização",
+    "body": "Mensagem",
+    "bodyHint": "Texto simples com formatação básica. Os cartões de produto são adicionados abaixo da mensagem.",
+    "mergeFields": "Campos de mesclagem: {fields}",
+    "missingUsesEnglish": "Não há modelo para este idioma. Os contatos neste idioma recebem o modelo em inglês.",
+    "englishRequired": "É necessário um modelo em inglês antes de agendar.",
+    "unknownFields": "Campos de mesclagem desconhecidos: {fields}",
+    "locales": {
+      "en": "Inglês",
+      "pt-BR": "Português (Brasil)",
+      "es": "Espanhol",
+      "zh-CN": "Chinês (simplificado)"
+    }
+  },
+  "products": {
+    "title": "Cartões de produto",
+    "add": "Adicionar produto",
+    "remove": "Remover",
+    "search": "Buscar produtos",
+    "inactive": "Produto inativo (ignorado no envio)",
+    "empty": "Nenhum cartão de produto.",
+    "none": "Nenhum produto encontrado."
+  },
+  "preview": {
+    "title": "Prévia",
+    "asLanguage": "Visualizar como",
+    "sampleName": "Alex",
+    "sampleAccount": "Fazenda Exemplo",
+    "entity": "Grupo Oboya"
+  },
+  "test": {
+    "title": "Enviar um teste",
+    "description": "Envia o modelo selecionado para até 5 endereços pela sua própria caixa de correio. Nenhum destinatário é registrado.",
+    "recipients": "Endereços (separados por vírgula)",
+    "send": "Enviar teste",
+    "sent": "Teste enviado.",
+    "rateLimited": "Muitos testes. Aguarde alguns minutos e tente novamente.",
+    "saveFirst": "Salve a campanha antes de enviar um teste."
+  },
+  "schedule": {
+    "title": "Enviar",
+    "now": "Enviar agora",
+    "at": "Agendar para uma data",
+    "confirm": "Agendar campanha",
+    "confirmBody": "O envio será feito para {count, plural, one {# destinatário} other {# destinatários}}. A lista de destinatários é fixada quando você confirma.",
+    "cancel": "Cancelar envio",
+    "cancelled": "Campanha cancelada.",
+    "scheduled": "Campanha agendada.",
+    "processNow": "Processar agora",
+    "processed": "Fila processada.",
+    "progress": "{sent} de {total} processadas",
+    "date": "Data e hora",
+    "needSender": "Escolha primeiro uma caixa de correio de remetente.",
+    "needEnglish": "Adicione primeiro o modelo em inglês."
+  },
+  "log": {
+    "title": "Registro de destinatários",
+    "open": "Registro de destinatários",
+    "status": "Status",
+    "email": "E-mail",
+    "language": "Idioma",
+    "sentAt": "Enviado em",
+    "error": "Erro",
+    "attempts": "Tentativas",
+    "export": "Exportar CSV",
+    "filterAll": "Todos os status",
+    "empty": "Nenhum destinatário ainda."
+  },
+  "recipientStatus": {
+    "queued": "Na fila",
+    "sending": "Enviando",
+    "sent": "Enviado",
+    "failed": "Falhou",
+    "skipped_suppressed": "Ignorado (suprimido)",
+    "skipped_opt_out": "Ignorado (cancelou o recebimento)"
+  },
+  "suppressions": {
+    "title": "Lista de supressão",
+    "open": "Lista de supressão",
+    "description": "Endereços que nunca recebem uma campanha, por exemplo, pessoas que cancelaram a inscrição.",
+    "add": "Adicionar endereço",
+    "email": "E-mail",
+    "reason": "Motivo",
+    "date": "Adicionado em",
+    "remove": "Remover",
+    "removeConfirm": "Remover {email} da lista de supressão? Esse contato poderá voltar a receber campanhas.",
+    "empty": "A lista de supressão está vazia.",
+    "reasons": {
+      "unsubscribe": "Cancelou a inscrição",
+      "bounce": "E-mail devolvido",
+      "complaint": "Reclamação",
+      "manual": "Adicionado manualmente"
+    }
+  },
+  "footer": {
+    "unsubscribe": "Cancelar inscrição",
+    "reason": "Você recebe este e-mail porque é um contato do nosso grupo."
+  },
+  "unsubscribe": {
+    "title": "Cancelar inscrição",
+    "confirm": "Deseja deixar de receber e-mails de marketing da nossa parte?",
+    "button": "Cancelar inscrição",
+    "done": "Sua inscrição foi cancelada. Você não receberá mais e-mails de marketing.",
+    "invalid": "Este link de cancelamento não é válido."
+  },
+  "errors": {
+    "noSender": "Escolha uma caixa de correio de remetente.",
+    "notDraft": "Somente rascunhos podem ser editados.",
+    "saveFailed": "Não foi possível salvar a campanha.",
+    "sendFailed": "Não foi possível enviar a campanha.",
+    "name": "Informe o nome da campanha.",
+    "campaign_not_draft": "Somente rascunhos podem ser editados.",
+    "en_template_required": "É necessário um modelo em inglês.",
+    "sender_required": "Escolha uma caixa de correio de remetente.",
+    "audience_empty": "O público está vazio.",
+    "audience_too_large": "O público ultrapassa o limite de 20.000 destinatários.",
+    "sender_not_allowed": "Use uma das suas próprias caixas de correio.",
+    "invalid_schedule": "Escolha uma data futura.",
+    "campaign_not_cancellable": "Esta campanha não pode mais ser cancelada.",
+    "invalid_segment": "Os filtros do público não são válidos.",
+    "record_not_found": "Este registro não existe mais.",
+    "campaign_not_active": "Esta campanha não está em envio.",
+    "suppression_protected": "Endereços que cancelaram a inscrição ou denunciaram não podem ser removidos da lista."
+  }
+}

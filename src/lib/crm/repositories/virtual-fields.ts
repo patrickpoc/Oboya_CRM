@@ -7,6 +7,7 @@ import { leadSlaHandler } from "@/lib/crm/leads/sla-virtual";
 import { caseSlaHandler } from "@/lib/crm/cases/sla-virtual";
 import { dueRangeBounds } from "@/lib/crm/activities/due";
 import { stageKindsFromRows } from "@/lib/crm/opportunities/stages";
+import { getInactivity, getPoolSettings, releaseDate } from "@/lib/crm/account-pool/inactivity";
 import { fetchInChunks } from "./chunk";
 import { getStages } from "./lookups";
 
@@ -182,7 +183,32 @@ const opportunityStageKind: VirtualFieldHandler = {
   },
 };
 
+/** account.last_activity_at / release_on: read-only, from crm_account_inactivity (+ policy when readable). */
+const accountLastActivity: VirtualFieldHandler = {
+  async load(client, ids) {
+    const rows = await getInactivity(client, ids);
+    return new Map([...rows].map(([id, r]) => [id, r.last_activity_at]));
+  },
+  async save() {},
+};
+const accountReleaseOn: VirtualFieldHandler = {
+  columns: ["owner_id"],
+  async load(client, ids, rows) {
+    const [inactivity, settings] = await Promise.all([getInactivity(client, ids), getPoolSettings(client)]);
+    const out = new Map<string, unknown>();
+    for (const row of rows) {
+      if (!row.owner_id) continue; // pooled: nothing to release
+      const date = releaseDate(inactivity.get(row.id), settings);
+      if (date) out.set(row.id, date);
+    }
+    return out;
+  },
+  async save() {},
+};
+
 const handlers: Record<string, VirtualFieldHandler> = {
+  "account.last_activity_at": accountLastActivity,
+  "account.release_on": accountReleaseOn,
   "lead.sla": leadSlaHandler,
   "case.sla": caseSlaHandler,
   "opportunity.stage_kind": opportunityStageKind,

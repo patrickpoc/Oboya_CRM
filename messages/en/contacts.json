@@ -12,9 +12,18 @@
     "mobile": "Mobile",
     "country": "Country",
     "owner": "Owner",
+    "locale": "Language",
+    "emailOptOut": "Email opt-out",
+    "emailOptOutAt": "Opted out on",
     "description": "Description",
     "createdAt": "Created",
     "updatedAt": "Last modified"
+  },
+  "locales": {
+    "en": "English",
+    "pt-BR": "Portuguese (Brazil)",
+    "es": "Spanish",
+    "zh-CN": "Chinese (Simplified)"
   },
   "related": {
     "opportunities": "Opportunities"

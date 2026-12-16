@@ -1,4 +1,4 @@
-export const PICKLISTS = ["lead_source", "segment", "industry", "loss_reason", "tag"] as const;
+export const PICKLISTS = ["lead_source", "segment", "industry", "loss_reason", "tag", "product_category", "product_interest"] as const;
 export type PicklistName = (typeof PICKLISTS)[number];
 
 export function isPicklistName(value: unknown): value is PicklistName {

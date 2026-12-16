@@ -1,0 +1,72 @@
+{
+  "title": "Eventos",
+  "singular": "Evento",
+  "description": "Feiras, networking e outros eventos, com os contatos captados em cada um.",
+  "list": {
+    "searchPlaceholder": "Buscar eventos",
+    "empty": "Nenhum evento ainda.",
+    "emptyFiltered": "Nenhum evento corresponde a estes filtros.",
+    "count": "{count, plural, one {# evento} other {# eventos}}",
+    "new": "Novo evento",
+    "filterType": "Tipo",
+    "filterPeriod": "Período",
+    "period": {
+      "upcoming": "Próximos",
+      "past": "Passados",
+      "all": "Todos"
+    }
+  },
+  "fields": {
+    "name": "Nome",
+    "type": "Tipo",
+    "startsOn": "Início",
+    "endsOn": "Término",
+    "location": "Local",
+    "country": "País",
+    "entity": "Empresa do grupo",
+    "description": "Descrição",
+    "owner": "Proprietário",
+    "members": "Registros captados",
+    "createdAt": "Criado em"
+  },
+  "type": {
+    "exhibition": "Feira",
+    "networking": "Networking",
+    "other": "Outro"
+  },
+  "form": {
+    "createTitle": "Novo evento",
+    "editTitle": "Editar evento",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "saved": "Evento salvo.",
+    "deleted": "Evento excluído.",
+    "confirmDelete": "Excluir este evento? Os registros captados são mantidos."
+  },
+  "detail": {
+    "overview": "Visão geral",
+    "members": "Registros captados",
+    "captureMore": "Captar contatos para este evento",
+    "noMembers": "Nada foi captado neste evento ainda.",
+    "capturedBy": "Captado por",
+    "capturedAt": "Captado em",
+    "lastActivity": "Última atividade",
+    "noActivitySince": "Sem atividade desde o evento",
+    "object": {
+      "lead": "Lead",
+      "account": "Conta",
+      "contact": "Contato"
+    },
+    "unlink": "Remover do evento",
+    "confirmUnlink": "Remover este registro do evento? O registro em si é mantido."
+  },
+  "recordCard": {
+    "title": "Eventos",
+    "empty": "Não captado em nenhum evento."
+  },
+  "errors": {
+    "notFound": "Evento não encontrado.",
+    "forbidden": "Você não tem acesso a este evento.",
+    "datesOrder": "A data de término não pode ser anterior à data de início."
+  }
+}

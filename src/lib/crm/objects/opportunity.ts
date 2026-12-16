@@ -91,6 +91,13 @@ export const opportunityConfig: RecordConfig = {
     },
     { key: "close_date", labelKey: "fields.closeDate", type: "date", listable: true, sortable: true, filterable: true },
     {
+      key: "product_category",
+      labelKey: "fields.productCategory",
+      type: "picklist",
+      picklist: { kind: "picklist", picklist: "product_category" },
+      filterable: true,
+    },
+    {
       key: "lead_source",
       labelKey: "fields.leadSource",
       type: "picklist",

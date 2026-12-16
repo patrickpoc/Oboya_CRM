@@ -37,5 +37,9 @@
   "picklists": "选项列表",
   "leadAssignment": "线索分配",
   "auditLog": "审计日志",
-  "dataImport": "数据导入"
+  "dataImport": "数据导入",
+  "accountPool": "客户公海",
+  "capture": "名片采集",
+  "events": "展会活动",
+  "sales-management": "销售管理"
 }

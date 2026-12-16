@@ -3,7 +3,7 @@
 The CRM serves several countries from one installation. Each country has its own accounts, leads, contacts, opportunities, activities, cases,
 companies (entities) and, if wanted, its own pipeline. A person only sees the countries an admin gave them.
 
-- **Migration:** `supabase/migrations/20261216000000_crm_country_access.sql` (apply it once; it is safe to read first).
+- **Migration:** `supabase/migrations/20261216000100_crm_country_access.sql` (apply it once; it is safe to read first).
 - **Tests:** `src/lib/crm/server/__tests__/country-access-db.test.ts` (runs every migration in PGlite).
 
 ## The model
@@ -48,6 +48,8 @@ module x action matrix still apply **inside** the country: country is an extra w
 
 ## Known limits
 
+- The newer modules (account pool, campaigns, events/capture) were written before the country wall: records they create without a signed-in user
+  (service role, cron) have no country and are visible to `super_admin` only until a country is set. Narrowing their screens by country is a next step.
 - The audit log, global search, reports and e-mail are not narrowed by the active country (the database wall still hides countries a person lacks).
 - Inbound lead auto-assignment (`crm_assign_lead_owner`) can pick an owner without the country; the guard blocks it for signed-in users only.
 - Opportunity and pipeline forms still list every pipeline.

@@ -1,0 +1,85 @@
+{
+  "title": "Pool de contas",
+  "description": "Contas devolvidas após um período sem atividade. Retome uma para se tornar o proprietário.",
+  "tabs": {
+    "available": "Disponíveis",
+    "requests": "Solicitações de retomada"
+  },
+  "columns": {
+    "name": "Conta",
+    "country": "País",
+    "entities": "Empresas do grupo",
+    "segment": "Segmento",
+    "formerOwner": "Ex-proprietário",
+    "pooledAt": "No pool desde",
+    "lastActivity": "Última atividade",
+    "requester": "Solicitado por",
+    "reason": "Motivo",
+    "status": "Status",
+    "requestedAt": "Solicitado em"
+  },
+  "empty": {
+    "available": "Nenhuma conta no pool.",
+    "requests": "Nenhuma solicitação de retomada."
+  },
+  "actions": {
+    "claim": "Assumir",
+    "requestReclaim": "Solicitar retomada",
+    "assign": "Atribuir",
+    "approve": "Aprovar",
+    "reject": "Rejeitar",
+    "cancelRequest": "Cancelar solicitação"
+  },
+  "claim": {
+    "confirmTitle": "Assumir esta conta?",
+    "confirmBody": "Você se tornará o proprietário de {name}.",
+    "transferNote": "Os contatos e as oportunidades em aberto do ex-proprietário nesta conta passam para você.",
+    "success": "Agora você é o proprietário de {name}."
+  },
+  "request": {
+    "title": "Solicitar retomada",
+    "reasonLabel": "Por que você deveria recuperar esta conta?",
+    "reasonPlaceholder": "Explique o contexto para o seu gestor",
+    "submitted": "Solicitação enviada ao seu gestor.",
+    "status": {
+      "pending": "Pendente",
+      "approved": "Aprovada",
+      "rejected": "Rejeitada",
+      "cancelled": "Cancelada",
+      "expired": "Expirada"
+    }
+  },
+  "decide": {
+    "title": "Analisar solicitação",
+    "noteLabel": "Observação (opcional)",
+    "approved": "{name} foi atribuída ao solicitante.",
+    "rejected": "Solicitação para {name} rejeitada."
+  },
+  "assign": {
+    "title": "Atribuir conta",
+    "userLabel": "Novo proprietário",
+    "success": "{name} atribuída a {user}."
+  },
+  "banner": {
+    "warning": "Sem atividade recente. Esta conta volta ao pool de contas em {date}, a menos que você registre atividade.",
+    "pooled": "Esta conta está no pool de contas desde {date}.",
+    "locked": "Você não pode retomar esta conta até {date} sem a aprovação da gestão."
+  },
+  "record": {
+    "lastActivity": "Última atividade",
+    "releaseOn": "Volta ao pool em",
+    "poolOwner": "Pool de contas"
+  },
+  "errors": {
+    "notInPool": "Esta conta não está mais no pool.",
+    "reclaimLocked": "Você não pode retomar esta conta até {date} sem a aprovação da gestão.",
+    "requestPending": "Você já tem uma solicitação pendente para esta conta.",
+    "notAllowed": "Você não tem permissão para fazer isso.",
+    "rateLimited": "Muitas tentativas. Tente novamente em instantes.",
+    "notLocked": "Esta conta não tem bloqueio de recuperação ativo.",
+    "requestNotPending": "Esta solicitação já foi decidida ou cancelada.",
+    "invalidOwner": "Escolha um usuário ativo para atribuir esta conta.",
+    "invalidReason": "Informe o motivo da solicitação.",
+    "invalidDecision": "Escolha aprovar ou rejeitar."
+  }
+}
