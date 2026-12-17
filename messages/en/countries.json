@@ -6,6 +6,10 @@
   "none": "You do not have access to any country yet",
   "noneHelp": "Ask a CRM administrator to give you access to a country, then sign in again.",
   "failed": "Could not open this country. Try again.",
+  "allMine": "All my countries",
+  "allMineHelp": "Every country you work in, together ({count})",
+  "search": "Search country",
+  "noMatch": "No country found",
   "switcherLabel": "Country",
   "switch": "Switch country",
   "setup": {
@@ -32,6 +36,8 @@
     "allCountries": "All countries (super admin)",
     "accessFor": "{person} works in {country}",
     "defaultFor": "Default country of {person}",
+    "selectAll": "All countries",
+    "selectNone": "None",
     "saved": "Access saved"
   }
 }

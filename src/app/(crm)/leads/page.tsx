@@ -19,7 +19,7 @@ export default async function LeadsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase, user, can, activeCountry } = await requireCrmAuth();
+  const { supabase, user, can, scope } = await requireCrmAuth();
   if (!can(leadConfig.module, "view")) return <AccessDenied />;
 
   const raw = await searchParams;
@@ -32,7 +32,7 @@ export default async function LeadsPage({
   const [lookups, slaHours, initial] = await Promise.all([
     loadLookups(supabase),
     getLeadSlaHours(supabase),
-    list(supabase, leadConfig, query, { userId: user.id, country: activeCountry }).catch((error) => {
+    list(supabase, leadConfig, query, { userId: user.id, country: scope }).catch((error) => {
       console.error("leads list failed:", error);
       return null;
     }),

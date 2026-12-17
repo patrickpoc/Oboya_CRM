@@ -6,6 +6,10 @@
   "none": "您还没有任何国家的访问权限",
   "noneHelp": "请联系 CRM 管理员为您开通国家权限，然后重新登录。",
   "failed": "无法打开该国家，请重试。",
+  "allMine": "我的所有国家",
+  "allMineHelp": "您工作的所有国家合并显示（{count}）",
+  "search": "搜索国家",
+  "noMatch": "未找到国家",
   "switcherLabel": "国家",
   "switch": "切换国家",
   "setup": {
@@ -32,6 +36,8 @@
     "allCountries": "所有国家（超级管理员）",
     "accessFor": "{person} 在 {country} 工作",
     "defaultFor": "{person} 的默认国家",
+    "selectAll": "全部国家",
+    "selectNone": "无",
     "saved": "权限已保存"
   }
 }

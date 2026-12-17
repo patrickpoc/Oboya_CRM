@@ -17,7 +17,7 @@ import { canAccessUser, resolvePermissions } from "@/lib/crm/permissions/access-
 import { getBuiltinRoleLabel } from "@/lib/crm/permissions/defaults";
 import { loadAccessMatrix } from "@/lib/crm/server/access-control.server";
 import { loadCountryAccess } from "@/lib/crm/server/country-access";
-import { COUNTRY_COOKIE, pickActiveCountry, type CrmCountry } from "@/lib/crm/countries";
+import { COUNTRY_COOKIE, pickScope, type CrmCountry } from "@/lib/crm/countries";
 import { isLocale, defaultLocale } from "@/i18n/routing";
 import { isCasdoorSessionRevoked } from "@/lib/auth/casdoor/revocation";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -33,6 +33,10 @@ export type CrmAuthOk = {
   countries: CrmCountry[];
   /** Country they opened the CRM on (cookie, else their only one). Null = they still have to choose. */
   activeCountry: string | null;
+  /** The country lists are narrowed to: the active one, or null when they look at all their countries. */
+  scope: string | null;
+  /** Looking at all their countries at once. */
+  viewAll: boolean;
   /** The one marked as their default, to highlight on the country page. */
   defaultCountry: string | null;
 };
@@ -166,9 +170,13 @@ const resolveCrmSession = cache(async (): Promise<CrmAuthResult> => {
     console.error("Country access unavailable:", countryError);
     return FAIL.unavailable;
   }
-  const activeCountry = pickActiveCountry(countries, (await cookies()).get(COUNTRY_COOKIE)?.value);
+  const { active: activeCountry, scope, viewAll } = pickScope(
+    countries,
+    (await cookies()).get(COUNTRY_COOKIE)?.value,
+    defaultCountry
+  );
 
-  return { ok: true, user: crmUser, supabase, matrix, countries, activeCountry, defaultCountry };
+  return { ok: true, user: crmUser, supabase, matrix, countries, activeCountry, scope, viewAll, defaultCountry };
 });
 
 /** Non-throwing check, optionally for one module/action. */
@@ -219,6 +227,8 @@ export type CrmGuardOk = {
   countries: CrmCountry[];
   /** Null for an API call of someone who has not picked a country yet: lists are then not narrowed (RLS still applies). */
   activeCountry: string | null;
+  /** What lists are narrowed to: the active country, or null for "all my countries" (RLS still applies). */
+  scope: string | null;
 };
 export type CrmGuardResult = CrmGuardOk | NextResponse;
 export type CrmGuardOptions = {
@@ -257,5 +267,6 @@ export async function crmGuard(
     matrix: session.matrix,
     countries: session.countries,
     activeCountry: session.activeCountry,
+    scope: session.scope,
   };
 }

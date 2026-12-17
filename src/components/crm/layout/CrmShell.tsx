@@ -21,12 +21,14 @@ function CrmShellFrame({
   search,
   countries,
   activeCountry,
+  viewAll,
 }: {
   children: React.ReactNode;
   counts?: NavCounts;
   search?: React.ReactNode;
   countries?: CrmCountry[];
   activeCountry?: string | null;
+  viewAll?: boolean;
 }) {
   const t = useTranslations("shell");
   const pathname = usePathname();
@@ -71,6 +73,7 @@ function CrmShellFrame({
             search={search ?? <GlobalSearch />}
             countries={countries}
             activeCountry={activeCountry}
+            viewAll={viewAll}
           />
           <main className="p-4 sm:p-6">
             <CrmPageTransition>{children}</CrmPageTransition>
@@ -89,6 +92,7 @@ export function CrmShell({
   search,
   countries,
   activeCountry,
+  viewAll,
 }: {
   children: React.ReactNode;
   user: CrmUser;
@@ -96,6 +100,8 @@ export function CrmShell({
   /** Countries the person may work in, and the one on screen (switcher in the topbar). */
   countries?: CrmCountry[];
   activeCountry?: string | null;
+  /** The person looks at all their countries at once. */
+  viewAll?: boolean;
   /** Overrides the `/api/crm/nav-counts` poll (e.g. counts computed on the server). */
   counts?: NavCounts;
   /** Global search control for the topbar slot. */
@@ -103,7 +109,7 @@ export function CrmShell({
 }) {
   return (
     <CrmProvider initialUser={user} initialPermissions={permissions}>
-      <CrmShellFrame counts={counts} search={search} countries={countries} activeCountry={activeCountry}>
+      <CrmShellFrame counts={counts} search={search} countries={countries} activeCountry={activeCountry} viewAll={viewAll}>
         {children}
       </CrmShellFrame>
     </CrmProvider>

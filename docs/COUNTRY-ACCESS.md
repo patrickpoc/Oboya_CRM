@@ -40,7 +40,12 @@ module x action matrix still apply **inside** the country: country is an extra w
    a copy the country can then edit alone. Opportunities already in the shared pipeline stay there.
 5. **Atlas:** each Atlas installation signs as one country (`ATLAS_INTEGRATION_SECRET_<CC>`), so a lead from the US lands only in the US CRM.
 
-## What the backfill assumed
+## What the backfill assumed (corrected on 2026-12-17, see COUNTRY-INCIDENT-2026-12-17.md)
+
+The first version assumed a Brazil-only CRM with three countries. That hid the records of every other country. The repair migration
+`20261217000000_crm_country_repair.sql` adds the 47 countries of the Atlas menu (open, even without data), every other code found in the data,
+and gives back all countries to the people who only had the automatic Brazil access. "All my countries" (switcher) shows them together.
+The text below is the original assumption, kept for the record.
 
 - Every existing record without a country became **BR**; every existing non-admin user got **BR** as their default country.
 - The seeded company "Oboya Horticulture" became **US**.

@@ -24,6 +24,32 @@ export function pickActiveCountry(accessible: readonly CrmCountry[], cookieValue
   return null;
 }
 
+/** Cookie value for "all the countries I may work in" (people with more than one country). */
+export const ALL_COUNTRIES = "ALL";
+
+export type CountryScope = {
+  /** The country new records go to and the one the pipeline/companies follow (always a real code, or null while they must choose). */
+  active: string | null;
+  /** The country lists are narrowed to; null = every country the person has (the database still enforces which ones). */
+  scope: string | null;
+  /** The person looks at all their countries at once. */
+  viewAll: boolean;
+};
+
+/** Like pickActiveCountry, plus the "all my countries" view for people who have more than one. */
+export function pickScope(
+  accessible: readonly CrmCountry[],
+  cookieValue: string | null | undefined,
+  defaultCode?: string | null
+): CountryScope {
+  if (cookieValue?.toUpperCase() === ALL_COUNTRIES && accessible.length > 1) {
+    const active = accessible.some((c) => c.code === defaultCode) ? (defaultCode as string) : accessible[0].code;
+    return { active, scope: null, viewAll: true };
+  }
+  const active = pickActiveCountry(accessible, cookieValue);
+  return { active, scope: active, viewAll: false };
+}
+
 /** The column that holds the country on each object table (the others have no country of their own). */
 export const COUNTRY_COLUMN: Readonly<Record<string, string>> = {
   crm_leads: "country_code",

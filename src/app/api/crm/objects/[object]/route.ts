@@ -17,7 +17,7 @@ export async function GET(request: Request, { params }: Ctx) {
   if (ctx instanceof NextResponse) return ctx;
   const query = parseListQuery(ctx.config, new URL(request.url).searchParams);
   try {
-    const result = await list(ctx.guard.supabase, ctx.config, query, { userId: ctx.guard.user.id, country: ctx.guard.activeCountry });
+    const result = await list(ctx.guard.supabase, ctx.config, query, { userId: ctx.guard.user.id, country: ctx.guard.scope });
     return NextResponse.json(result);
   } catch (error) {
     return errorResponse(error, "list");
