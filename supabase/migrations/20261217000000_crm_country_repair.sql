@@ -95,6 +95,9 @@ union select owner_id, country_code::text from public.crm_contacts where deleted
 union select owner_id, market::text from public.crm_opportunities where deleted_at is null and owner_id is not null and market is not null
 union select owner_id, market::text from public.crm_activities where deleted_at is null and owner_id is not null and market is not null
 union select owner_id, market::text from public.crm_cases where deleted_at is null and owner_id is not null and market is not null;
+-- A temporary table (only this session sees it, dropped at commit), never reachable through the API; RLS on anyway, so there is
+-- nothing to flag. The owner running this migration is not affected by it.
+alter table crm_repair_pairs enable row level security;
 
 do $$
 declare
