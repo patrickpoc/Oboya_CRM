@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { buildSchema, fieldErrors } from "@/lib/crm/objects/schema";
 import {
+  countryNotAllowed,
   errorResponse,
   guardObject,
   invalid,
@@ -33,6 +34,8 @@ export async function PATCH(request: Request, { params }: Ctx) {
   if (!isRecordId(id)) return notFound();
   const parsed = buildSchema(ctx.config, "update").safeParse(await readJson(request));
   if (!parsed.success) return invalid(fieldErrors(parsed.error));
+  const blocked = countryNotAllowed(ctx, parsed.data);
+  if (blocked) return blocked;
   try {
     const record = await update(ctx.guard.supabase, ctx.config, id, parsed.data);
     return record ? NextResponse.json({ record }) : notFound();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALL_COUNTRIES, pickActiveCountry, pickScope } from "@/lib/crm/countries";
+import { ALL_COUNTRIES, canUseCountry, pickActiveCountry, pickScope } from "@/lib/crm/countries";
 
 const BR = { code: "BR", name: "Brasil" };
 const US = { code: "US", name: "United States" };
@@ -30,5 +30,20 @@ describe("pickScope (all my countries)", () => {
   it("narrows to the picked country otherwise", () => {
     expect(pickScope([BR, US], "BR")).toEqual({ active: "BR", scope: "BR", viewAll: false });
     expect(pickScope([BR, US], undefined)).toEqual({ active: null, scope: null, viewAll: false });
+  });
+});
+describe("canUseCountry (clear message before the database refuses)", () => {
+  it("accepts nothing chosen, the countries the person has, and anything for a super admin", () => {
+    expect(canUseCountry([BR], false, undefined)).toBe(true);
+    expect(canUseCountry([BR], false, null)).toBe(true);
+    expect(canUseCountry([BR], false, "")).toBe(true);
+    expect(canUseCountry([BR, US], false, "us")).toBe(true);
+    expect(canUseCountry([], true, "AR")).toBe(true);
+  });
+
+  it("refuses a country the person does not work in", () => {
+    expect(canUseCountry([BR], false, "AR")).toBe(false);
+    expect(canUseCountry([], false, "BR")).toBe(false);
+    expect(canUseCountry([BR], false, 5)).toBe(false);
   });
 });

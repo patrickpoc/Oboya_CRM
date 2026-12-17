@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { buildSchema, fieldErrors } from "@/lib/crm/objects/schema";
 import { parseListQuery } from "@/lib/crm/objects/query";
 import {
+  countryNotAllowed,
   errorResponse,
   guardObject,
   invalid,
@@ -30,6 +31,8 @@ export async function POST(request: Request, { params }: Ctx) {
   if (ctx instanceof NextResponse) return ctx;
   const parsed = buildSchema(ctx.config, "create").safeParse(await readJson(request));
   if (!parsed.success) return invalid(fieldErrors(parsed.error));
+  const blocked = countryNotAllowed(ctx, parsed.data);
+  if (blocked) return blocked;
   try {
     const record = await create(ctx.guard.supabase, ctx.config, parsed.data, ctx.guard.activeCountry);
     return NextResponse.json({ record }, { status: 201 });

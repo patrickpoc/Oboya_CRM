@@ -50,6 +50,16 @@ export function pickScope(
   return { active, scope: active, viewAll: false };
 }
 
+/**
+ * May this person register a record in `value`? Empty/unset is fine (the database fills it in); a super admin may use any country;
+ * everybody else only the countries they work in. Used to answer with a clear message before the database refuses.
+ */
+export function canUseCountry(accessible: readonly CrmCountry[], isSuperAdmin: boolean, value: unknown): boolean {
+  if (value === undefined || value === null || value === "") return true;
+  if (typeof value !== "string") return false;
+  return isSuperAdmin || accessible.some((c) => c.code === value.toUpperCase());
+}
+
 /** The column that holds the country on each object table (the others have no country of their own). */
 export const COUNTRY_COLUMN: Readonly<Record<string, string>> = {
   crm_leads: "country_code",

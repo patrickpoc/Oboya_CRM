@@ -3,6 +3,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import type { CrmAction } from "@/lib/crm/types";
+import { canUseCountry } from "@/lib/crm/countries";
 import { crmGuard, type CrmGuardOk } from "@/lib/crm/server/require-crm-auth";
 import { RepositoryError, mapDbError } from "./errors";
 import { getRecordConfig } from "./registry";
@@ -23,6 +24,16 @@ export async function guardObject(
   const guard = await crmGuard(config.module, action);
   if (guard instanceof NextResponse) return guard;
   return { config, guard };
+}
+
+/**
+ * A clear 422 when the person picks, for a lead/account/contact, a country they do not work in (instead of the database's
+ * generic refusal). Null when it is fine. Only the objects whose country is a field of their own (`country_code`) are checked.
+ */
+export function countryNotAllowed(ctx: ObjectRouteContext, data: Record<string, unknown>): NextResponse | null {
+  if (!("country_code" in data) || !ctx.config.fields.some((f) => f.key === "country_code")) return null;
+  if (canUseCountry(ctx.guard.countries, ctx.guard.user.role === "super_admin", data.country_code)) return null;
+  return NextResponse.json({ error: "country_forbidden", code: "country_forbidden" }, { status: 422 });
 }
 
 export function isRecordId(id: string): boolean {
