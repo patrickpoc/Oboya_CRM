@@ -25,9 +25,10 @@ interface CrmTopbarProps {
   /** Countries the person works in and the one on screen. */
   countries?: CrmCountry[];
   activeCountry?: string | null;
+  viewAll?: boolean;
 }
 
-export function CrmTopbar({ onMenuClick, menuOpen, search, countries, activeCountry }: CrmTopbarProps) {
+export function CrmTopbar({ onMenuClick, menuOpen, search, countries, activeCountry, viewAll }: CrmTopbarProps) {
   const pathname = usePathname();
   const t = useTranslations("shell");
   const tNav = useTranslations("nav");
@@ -79,7 +80,7 @@ export function CrmTopbar({ onMenuClick, menuOpen, search, countries, activeCoun
         ))}
       </nav>
 
-      {countries && activeCountry ? <CountrySwitcher countries={countries} active={activeCountry} /> : null}
+      {countries && activeCountry ? <CountrySwitcher countries={countries} active={activeCountry} viewAll={viewAll} /> : null}
 
       <div id="crm-search-slot" className="flex shrink-0 items-center empty:hidden">
         {search}

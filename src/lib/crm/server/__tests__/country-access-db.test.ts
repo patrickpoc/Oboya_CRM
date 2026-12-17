@@ -90,12 +90,45 @@ const seed = async () => {
 };
 
 describe("migration", () => {
-  it("seeds BR, US and ZA and gives the existing non-admin users Brazil (and not the admin)", async () => {
-    expect((await s("select code from crm_countries order by sort_order")).map((r) => r.code)).toEqual(["BR", "US", "ZA"]);
+  it("seeds every country of the Atlas menu (BR, US, ZA first) and gives the existing non-admin users Brazil (and not the admin)", async () => {
+    const codes = (await s("select code from crm_countries order by sort_order, code")).map((r) => r.code as string);
+    expect(codes.slice(0, 3)).toEqual(["BR", "US", "ZA"]);
+    expect(codes).toHaveLength(47);
+    // countries without any data yet are there too
+    for (const cc of ["AR", "MX", "EC", "NL", "KE", "NZ", "CN"]) expect(codes).toContain(cc);
     const rows = await s("select user_id, country_code, is_default from crm_user_countries");
     expect(rows.length).toBe(7);
     expect(rows.every((r) => r.country_code === "BR" && r.is_default)).toBe(true);
     expect(rows.some((r) => r.user_id === U.admin)).toBe(false);
+  });
+
+  it("repair: a record of a country the first migration did not know was hidden; the repair shows it again and keeps admin-set access", async () => {
+    // legacy-looking state: Norway has data but is not a known country; repBr holds only the automatic Brazil access;
+    // mgrUs was set by an admin to the US only
+    await db.exec(`insert into crm_accounts (name, country_code, owner_id) values ('Norsk Blomster', 'NO', '${U.repBr}')`);
+    await db.exec(`insert into crm_accounts (name, country_code, owner_id) values ('Argentina Semillas', 'AR', '${U.repUs}')`);
+    await db.exec(`delete from crm_user_countries where user_id = '${U.mgrUs}';
+      insert into crm_user_countries (user_id, country_code, is_default, created_by) values ('${U.mgrUs}', 'US', true, '${U.admin}')`);
+    expect(await names("repBr", "crm_accounts")).not.toContain("Norsk Blomster");
+
+    await db.exec(readFileSync(path.resolve("supabase/migrations/20261217000000_crm_country_repair.sql"), "utf8"));
+
+    expect(await names("repBr", "crm_accounts")).toContain("Norsk Blomster");
+    expect((await s("select name from crm_countries where code = 'NO'"))[0].name).toBe("NO"); // found in the data, renamed later by an admin
+    const rep = await s("select country_code, is_default from crm_user_countries where user_id = $1", [U.repBr]);
+    // only the countries of what that person could already open (their own records): Brazil (default) and Norway
+    expect(rep.map((r) => r.country_code).sort()).toEqual(["BR", "NO"]);
+    expect(rep.find((r) => r.is_default)?.country_code).toBe("BR");
+    // a manager gets the countries of the team; a person who owns nothing keeps just Brazil
+    expect((await s("select country_code from crm_user_countries where user_id = $1 order by 1", [U.mgrBr])).map((r) => r.country_code)).toEqual(["BR", "NO"]);
+    expect((await s("select country_code from crm_user_countries where user_id = $1", [U.nobody])).map((r) => r.country_code)).toEqual(["BR"]);
+    expect((await s("select country_code from crm_user_countries where user_id = $1 order by 1", [U.repUs])).map((r) => r.country_code)).toEqual(["AR", "BR"]);
+    expect((await s("select country_code from crm_user_countries where user_id = $1", [U.mgrUs])).map((r) => r.country_code)).toEqual(["US"]);
+    expect((await s("select count(*)::int n from crm_user_countries where user_id = $1", [U.admin]))[0].n).toBe(0);
+    // idempotent
+    await db.exec(readFileSync(path.resolve("supabase/migrations/20261217000000_crm_country_repair.sql"), "utf8"));
+    expect((await s("select count(*)::int n from crm_user_countries where user_id = $1", [U.repBr]))[0].n).toBe(rep.length);
+    await db.exec("delete from crm_accounts where name in ('Norsk Blomster', 'Argentina Semillas')");
   });
 
   it("makes the seeded Oboya Horticulture company a US one", async () => {
@@ -317,8 +350,8 @@ describe("who may change access", () => {
 
   it("does not let a non-admin open or close a country", async () => {
     expect((await asUser("mgrUs", "update crm_countries set active = false where code = 'US' returning code")).rows ?? []).toEqual([]);
-    expect((await asUser("mgrUs", "insert into crm_countries (code, name) values ('AR', 'Argentina')")).err).toMatch(/row-level security/i);
-    expect((await asUser("admin", "insert into crm_countries (code, name) values ('AR', 'Argentina')")).err).toBeUndefined();
+    expect((await asUser("mgrUs", "insert into crm_countries (code, name) values ('IS', 'Iceland')")).err).toMatch(/row-level security/i);
+    expect((await asUser("admin", "insert into crm_countries (code, name) values ('IS', 'Iceland')")).err).toBeUndefined();
   });
 
   it("replaces the countries of a person atomically, and only for super_admin", async () => {

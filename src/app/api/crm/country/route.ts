@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { COUNTRY_COOKIE, COUNTRY_COOKIE_MAX_AGE } from "@/lib/crm/countries";
+import { ALL_COUNTRIES, COUNTRY_COOKIE, COUNTRY_COOKIE_MAX_AGE } from "@/lib/crm/countries";
 import { crmGuard } from "@/lib/crm/server/require-crm-auth";
 
-const bodySchema = z.object({ code: z.string().trim().regex(/^[A-Za-z]{2}$/) }).strict();
+const bodySchema = z.object({ code: z.string().trim().regex(/^([A-Za-z]{2}|ALL|all)$/) }).strict();
 
 /**
  * POST /api/crm/country { code } - opens the CRM on one of the countries the person may work in.
@@ -17,7 +17,8 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid input" }, { status: 400 });
   const code = parsed.data.code.toUpperCase();
-  if (!guard.countries.some((c) => c.code === code)) {
+  const isAll = code === ALL_COUNTRIES && guard.countries.length > 1;
+  if (!isAll && !guard.countries.some((c) => c.code === code)) {
     return NextResponse.json({ error: "Forbidden", code: "forbidden" }, { status: 403 });
   }
 

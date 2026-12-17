@@ -17,7 +17,7 @@ export async function GET(request: Request, { params }: Ctx) {
       ctx.guard.supabase,
       ctx.config,
       query,
-      { userId: ctx.guard.user.id, country: ctx.guard.activeCountry },
+      { userId: ctx.guard.user.id, country: ctx.guard.scope },
       (key) => t(key)
     );
     const date = new Date().toISOString().slice(0, 10);

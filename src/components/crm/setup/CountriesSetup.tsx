@@ -137,7 +137,7 @@ export function CountriesSetup() {
               <table className="w-full text-sm">
                 <thead className="bg-oboya-soft-white text-left text-xs text-muted-foreground">
                   <tr>
-                    <th className="px-4 py-2 font-medium">{t("person")}</th>
+                    <th className="sticky left-0 z-10 bg-oboya-soft-white px-4 py-2 font-medium">{t("person")}</th>
                     <th className="px-4 py-2 font-medium">{t("role")}</th>
                     {open.map((c) => (
                       <th key={c.code} className="px-3 py-2 text-center font-medium">{c.code}</th>
@@ -148,9 +148,29 @@ export function CountriesSetup() {
                 <tbody>
                   {data.users.map((u) => (
                     <tr key={u.id} className={`border-t border-border/60 ${u.status === "active" ? "" : "opacity-60"}`}>
-                      <td className="px-4 py-2">
+                      <td className="sticky left-0 z-10 bg-white px-4 py-2">
                         <span className="block font-medium">{u.fullName || u.email}</span>
                         <span className="block text-xs text-muted-foreground">{u.email}</span>
+                        {canWrite && !u.allCountries ? (
+                          <span className="mt-1 flex gap-2 text-[11px]">
+                            <button
+                              type="button"
+                              className="text-oboya-blue-light hover:underline disabled:opacity-50"
+                              disabled={busy === `user-${u.id}`}
+                              onClick={() => void saveAccess(u, open.map((c) => c.code), u.defaultCode)}
+                            >
+                              {t("selectAll")}
+                            </button>
+                            <button
+                              type="button"
+                              className="text-oboya-blue-light hover:underline disabled:opacity-50"
+                              disabled={busy === `user-${u.id}` || u.countries.length === 0}
+                              onClick={() => void saveAccess(u, [], null)}
+                            >
+                              {t("selectNone")}
+                            </button>
+                          </span>
+                        ) : null}
                       </td>
                       <td className="px-4 py-2 text-muted-foreground">{u.roleLabel}</td>
                       {u.allCountries ? (

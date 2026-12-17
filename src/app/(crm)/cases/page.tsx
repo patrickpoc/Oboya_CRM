@@ -19,7 +19,7 @@ export default async function CasesPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { supabase, user, can, activeCountry } = await requireCrmAuth();
+  const { supabase, user, can, scope } = await requireCrmAuth();
   if (!can(caseConfig.module, "view")) return <AccessDenied />;
 
   const raw = await searchParams;
@@ -41,7 +41,7 @@ export default async function CasesPage({
 
   const [lookups, initial] = await Promise.all([
     loadLookups(supabase),
-    list(supabase, caseConfig, query, { userId: user.id, country: activeCountry }).catch((error) => {
+    list(supabase, caseConfig, query, { userId: user.id, country: scope }).catch((error) => {
       console.error("cases list failed:", error);
       return null;
     }),

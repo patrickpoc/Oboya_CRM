@@ -6,8 +6,21 @@
   "none": "You do not have access to any country yet",
   "noneHelp": "Ask a CRM administrator to give you access to a country, then sign in again.",
   "failed": "Could not open this country. Try again.",
+  "allMine": "All my countries",
+  "allMineHelp": "Every country you work in, together ({count})",
+  "search": "Search country",
+  "noMatch": "No country found",
   "switcherLabel": "Country",
   "switch": "Switch country",
+  "picker": {
+    "title": "Where this person works",
+    "hint": "The countries ticked decide which accounts, leads and pipelines this person can open. They open the default one first.",
+    "search": "Search country",
+    "all": "All",
+    "none": "None",
+    "default": "Default country",
+    "atLeastOne": "Choose at least one country for this person."
+  },
   "setup": {
     "title": "Countries and access",
     "description": "Each country is its own workspace. A person sees only the countries ticked below; super admins see all of them.",
@@ -32,6 +45,8 @@
     "allCountries": "All countries (super admin)",
     "accessFor": "{person} works in {country}",
     "defaultFor": "Default country of {person}",
+    "selectAll": "All countries",
+    "selectNone": "None",
     "saved": "Access saved"
   }
 }

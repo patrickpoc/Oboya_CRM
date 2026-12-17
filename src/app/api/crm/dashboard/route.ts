@@ -25,7 +25,7 @@ export async function GET(request: Request) {
   try {
     const data = await loadDashboard(guard.supabase, {
       userId: guard.user.id,
-      country: guard.activeCountry,
+      country: guard.scope,
       entityId: parsed.data.entity_id ?? null,
       timeZone: safeTimeZone(parsed.data.tz),
       now: new Date(),

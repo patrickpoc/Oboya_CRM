@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Globe2, LogOut } from "lucide-react";
 import { hardNavigate } from "@/app/(auth)/_components/AuthCard";
-import type { CrmCountry } from "@/lib/crm/countries";
+import { ALL_COUNTRIES, type CrmCountry } from "@/lib/crm/countries";
 import { cn } from "@/lib/utils";
 
 export function CountryPicker({
@@ -22,6 +22,9 @@ export function CountryPicker({
   const shell = useTranslations("shell");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState(false);
+  const [filter, setFilter] = useState("");
+  const needle = filter.trim().toLowerCase();
+  const shown = needle ? countries.filter((c) => c.name.toLowerCase().includes(needle) || c.code.toLowerCase().includes(needle)) : countries;
 
   async function choose(code: string) {
     setBusy(code);
@@ -43,7 +46,33 @@ export function CountryPicker({
   return (
     <div className="mt-5 space-y-3">
       <p className="text-xs text-muted-foreground">{name}</p>
-      {countries.map((c) => (
+      {countries.length > 8 ? (
+        <input
+          type="search"
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+          placeholder={t("search")}
+          aria-label={t("search")}
+          className="h-10 w-full rounded-lg border border-border/70 px-3 text-sm outline-none focus:border-oboya-green"
+        />
+      ) : null}
+      <div className="max-h-[50vh] space-y-3 overflow-y-auto pr-1">
+      {countries.length > 1 && !needle ? (
+        <button
+          type="button"
+          onClick={() => choose(ALL_COUNTRIES)}
+          disabled={busy !== null}
+          className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-oboya-green/50 bg-oboya-soft-white px-4 py-3 text-left transition-colors hover:border-oboya-green disabled:opacity-60"
+        >
+          <Globe2 className="size-5 shrink-0 text-oboya-green" aria-hidden />
+          <span className="flex-1">
+            <span className="block text-sm font-semibold text-oboya-blue-dark">{t("allMine")}</span>
+            <span className="block text-[11px] text-muted-foreground">{t("allMineHelp", { count: countries.length })}</span>
+          </span>
+          {busy === ALL_COUNTRIES ? <span className="text-xs text-muted-foreground">{shell("loading")}</span> : null}
+        </button>
+      ) : null}
+      {shown.map((c) => (
         <button
           key={c.code}
           type="button"
@@ -66,6 +95,8 @@ export function CountryPicker({
           {busy === c.code ? <span className="text-xs text-muted-foreground">{shell("loading")}</span> : null}
         </button>
       ))}
+      {needle && shown.length === 0 ? <p className="text-sm text-muted-foreground">{t("noMatch")}</p> : null}
+      </div>
       {error ? (
         <p className="text-sm text-destructive" role="alert">
           {t("failed")}

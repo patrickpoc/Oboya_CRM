@@ -6,8 +6,21 @@
   "none": "Você ainda não tem acesso a nenhum país",
   "noneHelp": "Peça a um administrador do CRM para liberar um país para você e entre novamente.",
   "failed": "Não foi possível abrir este país. Tente novamente.",
+  "allMine": "Todos os meus países",
+  "allMineHelp": "Todos os países em que você trabalha, juntos ({count})",
+  "search": "Buscar país",
+  "noMatch": "Nenhum país encontrado",
   "switcherLabel": "País",
   "switch": "Trocar de país",
+  "picker": {
+    "title": "Onde esta pessoa trabalha",
+    "hint": "Os países marcados definem quais contas, leads e funis esta pessoa pode abrir. Ela abre primeiro o país padrão.",
+    "search": "Buscar país",
+    "all": "Todos",
+    "none": "Nenhum",
+    "default": "País padrão",
+    "atLeastOne": "Escolha pelo menos um país para esta pessoa."
+  },
   "setup": {
     "title": "Países e acessos",
     "description": "Cada país é um espaço de trabalho próprio. Cada pessoa vê apenas os países marcados abaixo; super admins veem todos.",
@@ -32,6 +45,8 @@
     "allCountries": "Todos os países (super admin)",
     "accessFor": "{person} trabalha em {country}",
     "defaultFor": "País padrão de {person}",
+    "selectAll": "Todos os países",
+    "selectNone": "Nenhum",
     "saved": "Acesso salvo"
   }
 }

@@ -20,9 +20,9 @@ const base: ListQuery = { view: "mine", q: "", filters: {}, sort: "due_at", dir:
  * viewer's timezone (lib/crm/activities/due.ts).
  */
 export default async function TasksPage() {
-  const { supabase, user, can, activeCountry } = await requireCrmAuth();
+  const { supabase, user, can, scope } = await requireCrmAuth();
   if (!can(activityConfig.module, "view")) return <AccessDenied />;
-  const ctx = { userId: user.id, country: activeCountry };
+  const ctx = { userId: user.id, country: scope };
 
   const [open, done] = await Promise.all([
     list(supabase, activityConfig, { ...base, filters: { type: ["task"], status: ["open"] } }, ctx),

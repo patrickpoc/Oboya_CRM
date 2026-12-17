@@ -2,12 +2,14 @@
 
 Tudo abaixo já está no GitHub (CRM e Atlas). Faça **na ordem**. Cada bloco diz onde fazer e como conferir.
 
+> **Atualização 17/12/2026:** a primeira migration de países escondeu clientes de outros países. Leia `docs/COUNTRY-INCIDENT-2026-12-17.md` e aplique também `20261217000000_crm_country_repair.sql` (passo 1.2) **antes** de configurar países.
+
 ## 1. Supabase (banco do CRM) - uma vez
 
 1. Abra o projeto do CRM no Supabase > **SQL Editor**.
 2. As migrations novas devem ser aplicadas **na ordem do nome do arquivo** (as que já estão aplicadas são ignoradas por quem usa `supabase db push`):
    `supabase/migrations/20261214*` (pool de contas, campanhas, eventos) e `20261216000000_crm_verify_current_password.sql`, e por último
-   **`20261216000100_crm_country_access.sql`** (países).
+   **`20261216000100_crm_country_access.sql`** (países) e **`20261217000000_crm_country_repair.sql`** (47 países e acesso de volta; veja o relatório de 17/12).
    Com a CLI: `supabase db push`. Sem a CLI: cole cada arquivo no SQL Editor e execute, um por vez, na ordem.
 3. Conferir: `select code, name from crm_countries;` deve listar BR, US, ZA, e `select count(*) from crm_user_countries;` deve ser maior que zero.
 4. O que a migration de países **assume** (confira se é verdade antes de rodar):
@@ -26,7 +28,8 @@ Tudo abaixo já está no GitHub (CRM e Atlas). Faça **na ordem**. Cada bloco di
 
 ## 3. CRM - configurar países (pelo navegador, como super_admin)
 
-1. **Setup > Países**: marque em quais países cada pessoa trabalha e qual é o padrão. Quem logar pela primeira vez (Casdoor) e não tiver país vê "sem acesso" até isso ser feito.
+0. A migration de reparo já devolve a cada pessoa os países dos clientes que ela podia abrir antes. Ao **cadastrar** uma pessoa nova (Setup > Usuários) ou aprovar um acesso do Casdoor, escolha os países dela no próprio formulário.
+1. **Setup > Países**: ajuste ou marque em quais países cada pessoa trabalha e qual é o padrão. Quem logar pela primeira vez (Casdoor) e não tiver país vê "sem acesso" até isso ser feito.
 2. **Setup > Empresas**: cada empresa deve ter o seu país (as empresas sem país não aparecem para nenhum Atlas).
 3. (Opcional) **Setup > Etapas do pipeline**, com o país ativo no topo: botão "Criar o funil de XX" para um funil próprio do país. Sem isso o país usa o funil compartilhado.
 

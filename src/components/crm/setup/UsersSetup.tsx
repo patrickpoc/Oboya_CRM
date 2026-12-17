@@ -35,6 +35,7 @@ import type {
 } from "@/lib/crm/setup/rows";
 import { canAssignRole, checkUserUpdate } from "@/lib/crm/setup/users";
 import { UserOverridesEditor } from "./UserOverridesEditor";
+import { CountryChecklist } from "./CountryChecklist";
 import { Field, apiFetch, selectClass, useErrorMessage, useSetupData } from "./shared";
 
 type UsersPayload = {
@@ -43,6 +44,9 @@ type UsersPayload = {
   teams: SetupTeam[];
   matrix: AccessMatrix;
   casdoorRequests: CasdoorAccessRequestView[];
+  /** Open countries, and the one the admin works in (first suggestion for a new person). */
+  countries?: { code: string; name: string }[];
+  activeCountry?: string | null;
 };
 
 type Draft = {
@@ -57,9 +61,12 @@ type Draft = {
   locale: string;
   receivesInbound: boolean;
   permissionOverrides: PermissionOverrides;
+  /** Only when registering somebody: the countries they work in (decides which accounts they can open). */
+  countries: string[];
+  defaultCountry: string;
 };
 
-const emptyDraft = (role: string): Draft => ({
+const emptyDraft = (role: string, country = ""): Draft => ({
   email: "",
   fullName: "",
   title: "",
@@ -70,11 +77,14 @@ const emptyDraft = (role: string): Draft => ({
   locale: "en",
   receivesInbound: false,
   permissionOverrides: {},
+  countries: country ? [country] : [],
+  defaultCountry: country,
 });
 
 export function UsersSetup() {
   const t = useTranslations("setup.users");
   const tc = useTranslations("setup.common");
+  const tCountries = useTranslations("countries.picker");
   const errorMessage = useErrorMessage();
   const { user: actor, can } = useCrm();
   const { data, error, loading, reload } = useSetupData<UsersPayload>("/api/crm/users");
@@ -88,11 +98,15 @@ export function UsersSetup() {
   const [reviewRole, setReviewRole] = useState("sales_rep");
   const [reviewTeamId, setReviewTeamId] = useState("");
   const [reviewNote, setReviewNote] = useState("");
+  const [reviewCountries, setReviewCountries] = useState<string[]>([]);
+  const [reviewDefault, setReviewDefault] = useState("");
   const [reviewing, setReviewing] = useState(false);
 
   const roles = useMemo(() => data?.roles ?? [], [data]);
   const teams = useMemo(() => data?.teams ?? [], [data]);
   const users = useMemo(() => data?.users ?? [], [data]);
+  const countryOptions = useMemo(() => data?.countries ?? [], [data]);
+  const activeCountry = data?.activeCountry ?? "";
   const roleLabel = (id: string) => roles.find((r) => r.id === id)?.label ?? id;
   const teamName = (id: string | null) => teams.find((x) => x.id === id)?.name ?? "—";
   const assignable = roles.filter((r) => r.active && canAssignRole(actor.role, r.id));
@@ -131,6 +145,11 @@ export function UsersSetup() {
     setReviewRole(assignable.find((r) => r.id === "sales_rep")?.id ?? assignable[0]?.id ?? "sales_rep");
     setReviewTeamId("");
     setReviewNote("");
+    // the country the person signed in from, if the CRM works there; else the one the admin is working in
+    const own = request.countryCode?.toUpperCase();
+    const first = own && countryOptions.some((c) => c.code === own) ? own : activeCountry;
+    setReviewCountries(first ? [first] : []);
+    setReviewDefault(first);
   };
 
   const review = async (
@@ -138,13 +157,23 @@ export function UsersSetup() {
     target: CasdoorAccessRequestView | null = reviewTarget
   ) => {
     if (!target) return;
+    if (action === "approve" && target.intent === "login" && reviewRole !== "super_admin" && reviewCountries.length === 0) {
+      toast.error(tCountries("atLeastOne"));
+      return;
+    }
     setReviewing(true);
     try {
       await apiFetch(`/api/crm/casdoor-access/${target.id}`, {
         method: "PATCH",
         body: JSON.stringify({
           action,
-          ...(action === "approve" ? { role: reviewRole, teamId: reviewTeamId || null } : {}),
+          ...(action === "approve"
+            ? {
+                role: reviewRole,
+                teamId: reviewTeamId || null,
+                ...(target.intent === "login" ? { countries: reviewCountries, defaultCountry: reviewDefault || null } : {}),
+              }
+            : {}),
           note: reviewNote.trim() || null,
         }),
       });
@@ -170,6 +199,8 @@ export function UsersSetup() {
       status: u.status,
       locale: u.locale,
       receivesInbound: u.receivesInbound,
+      countries: [],
+      defaultCountry: "",
       permissionOverrides: normalizeOverrides(u.permissionOverrides),
     });
 
@@ -177,6 +208,10 @@ export function UsersSetup() {
     if (!draft) return;
     if (!draft.fullName.trim() || (isNew && !draft.email.trim())) {
       toast.error(t("nameEmailRequired"));
+      return;
+    }
+    if (isNew && draft.role !== "super_admin" && draft.countries.length === 0) {
+      toast.error(tCountries("atLeastOne"));
       return;
     }
     setSaving(true);
@@ -192,6 +227,8 @@ export function UsersSetup() {
             teamId: draft.teamId || null,
             locale: draft.locale,
             receivesInbound: draft.receivesInbound,
+            countries: draft.countries,
+            defaultCountry: draft.defaultCountry || null,
           }),
         });
         setPassword({ email: res.user.email, value: res.temporaryPassword });
@@ -283,7 +320,7 @@ export function UsersSetup() {
           can("setup_users", "create") ? (
             <Button
               className="gap-1.5 rounded-full bg-oboya-green text-white hover:bg-oboya-green/90"
-              onClick={() => setDraft(emptyDraft(assignable.find((r) => r.id === "sales_rep")?.id ?? assignable[0]?.id ?? "sales_rep"))}
+              onClick={() => setDraft(emptyDraft(assignable.find((r) => r.id === "sales_rep")?.id ?? assignable[0]?.id ?? "sales_rep", activeCountry))}
             >
               <Plus className="size-4" />
               {t("addUser")}
@@ -508,6 +545,15 @@ export function UsersSetup() {
                 </Field>
               ) : null}
             </div>
+            {isNew && draft.role !== "super_admin" ? (
+              <CountryChecklist
+                idPrefix="new-user-country"
+                countries={countryOptions}
+                value={draft.countries}
+                defaultCode={draft.defaultCountry}
+                onChange={(countries, defaultCountry) => setDraft({ ...draft, countries, defaultCountry })}
+              />
+            ) : null}
             <label className="flex items-center justify-between gap-3 rounded-lg border border-border/60 px-3 py-2.5">
               <span>
                 <span className="block text-sm font-medium text-oboya-blue-dark">{t("receivesInbound")}</span>
@@ -609,6 +655,18 @@ export function UsersSetup() {
                     ))}
                   </select>
                 </Field>
+                {reviewRole !== "super_admin" ? (
+                  <CountryChecklist
+                    idPrefix="review-country"
+                    countries={countryOptions}
+                    value={reviewCountries}
+                    defaultCode={reviewDefault}
+                    onChange={(countries, defaultCountry) => {
+                      setReviewCountries(countries);
+                      setReviewDefault(defaultCountry);
+                    }}
+                  />
+                ) : null}
               </>
             ) : null}
             <Field label={t("casdoorReviewNote")} htmlFor="casdoor-review-note">
