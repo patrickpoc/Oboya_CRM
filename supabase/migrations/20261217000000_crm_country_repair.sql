@@ -8,14 +8,15 @@
 -- This migration (idempotent, safe to run more than once):
 --   1. creates every country of the Atlas menu (47), open for work, even those without data yet;
 --   2. creates any other country code already present in the data (name = the code until an admin renames it);
---   3. gives the people who only received the automatic "Brazil" access back what they could see before:
---      every country. An admin can then narrow it in Setup > Countries. People whose access was set by an admin,
---      and super admins, are not touched.
+--   3. gives back to the people who only received the automatic "Brazil" access what they could see before, country by
+--      country: the countries of the records each person could already open before the country wall (the ones they own,
+--      those of their team when they manage one, everything when their role sees all). Brazil stays their default.
+--      An admin adjusts it afterwards in Setup > Countries. People whose access was set by an admin, and super admins,
+--      are not touched.
 -- Nothing is deleted and no record is changed.
 
 begin;
 set local lock_timeout = '5s';
-
 insert into public.crm_countries (code, name, sort_order)
 values
   ('BR', 'Brasil', 10),
@@ -85,19 +86,44 @@ select t.code, t.code, 900
  where t.code ~ '^[A-Z]{2}$'
 on conflict (code) do nothing;
 
--- Whoever only has the automatic Brazil access (marked by no author) and nothing set by an admin gets every open country.
-insert into public.crm_user_countries (user_id, country_code, is_default)
-select u.id, c.code, false
-  from public.crm_users u
- cross join public.crm_countries c
- where u.role <> 'super_admin'
-   and c.active
-   and exists (
-     select 1 from public.crm_user_countries a
-      where a.user_id = u.id and a.country_code = 'BR' and a.is_default and a.created_by is null)
-   and not exists (
-     select 1 from public.crm_user_countries b
-      where b.user_id = u.id and b.created_by is not null)
-on conflict (user_id, country_code) do nothing;
+-- Whoever only has the automatic Brazil access (marked by no author) and nothing set by an admin gets the countries of the
+-- records they could already open. "Could open" is asked of the same function the policies use (crm_can_see), as that person.
+create temporary table crm_repair_pairs on commit drop as
+select owner_id, country_code::text as cc from public.crm_accounts where deleted_at is null and owner_id is not null and country_code is not null
+union select owner_id, country_code::text from public.crm_leads where deleted_at is null and owner_id is not null and country_code is not null
+union select owner_id, country_code::text from public.crm_contacts where deleted_at is null and owner_id is not null and country_code is not null
+union select owner_id, market::text from public.crm_opportunities where deleted_at is null and owner_id is not null and market is not null
+union select owner_id, market::text from public.crm_activities where deleted_at is null and owner_id is not null and market is not null
+union select owner_id, market::text from public.crm_cases where deleted_at is null and owner_id is not null and market is not null;
+
+do $$
+declare
+  v_user record;
+begin
+  for v_user in
+    select u.id
+      from public.crm_users u
+     where u.role <> 'super_admin'
+       and exists (
+         select 1 from public.crm_user_countries a
+          where a.user_id = u.id and a.country_code = 'BR' and a.is_default and a.created_by is null)
+       and not exists (
+         select 1 from public.crm_user_countries b
+          where b.user_id = u.id and b.created_by is not null)
+  loop
+    -- act as that person for crm_can_see (it reads auth.uid())
+    perform set_config('request.jwt.claims', json_build_object('sub', v_user.id, 'role', 'authenticated')::text, true);
+    perform set_config('request.jwt.claim.sub', v_user.id::text, true);
+
+    insert into public.crm_user_countries (user_id, country_code, is_default)
+    select v_user.id, c.code, false
+      from (select distinct p.cc from crm_repair_pairs p where public.crm_can_see(p.owner_id)) seen
+      join public.crm_countries c on c.code = seen.cc and c.active
+    on conflict (user_id, country_code) do nothing;
+  end loop;
+  perform set_config('request.jwt.claims', '', true);
+  perform set_config('request.jwt.claim.sub', '', true);
+end
+$$;
 
 commit;

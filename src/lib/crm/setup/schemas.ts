@@ -41,6 +41,9 @@ export const userCreateSchema = z
     locale: z.enum(locales).optional(),
     receivesInbound: z.boolean().optional(),
     title: optionalText(120),
+    /** Countries the person works in (who registers them chooses; super admins need none). */
+    countries: z.array(z.string().regex(/^[A-Za-z]{2}$/)).max(80).optional(),
+    defaultCountry: z.string().regex(/^[A-Za-z]{2}$/).nullable().optional(),
   })
   .strict();
 

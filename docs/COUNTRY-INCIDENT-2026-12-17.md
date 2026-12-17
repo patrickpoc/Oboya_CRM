@@ -26,7 +26,8 @@ Efeito: parecia que "sumiu tudo". Na verdade só ficou visível o Brasil, para q
 | Problema | Correção |
 |---|---|
 | Só 3 países | Nova migration `20261217000000_crm_country_repair.sql`: cria os **47 países do menu do Atlas** (BR, US, ZA primeiro), todos abertos, mesmo sem dados. Também cria qualquer outro código de país que já exista nos dados (nome = o código, um admin renomeia). |
-| Pessoas só com Brasil | A mesma migration devolve **todos os países** às pessoas que só tinham o acesso automático "Brasil" (as que um admin nunca mexeu). Quem um admin configurou à mão e os super_admins **não são alterados**. Depois um admin pode restringir em Setup > Países. |
+| Pessoas só com Brasil | A mesma migration devolve a cada pessoa **os países dos clientes que ela já podia abrir antes**: os que ela é dona, os do time (se for gerente) ou todos os que têm dados (se o perfil enxerga tudo). O Brasil continua como país padrão. Quem um admin configurou à mão e os super_admins **não são alterados**. Depois um admin ajusta em Setup > Países. |
+| Cadastro de gente nova | Ao cadastrar uma pessoa (Setup > Usuários) ou aprovar um acesso do Casdoor, **quem cadastra escolhe os países** em que ela trabalha (e o país padrão); é isso que define quais contas ela abre. Ao cadastrar uma conta, lead ou contato, o campo País já vem com o país em que você está trabalhando e você pode trocar. |
 | Uma tela por país | Nova opção **"Todos os meus países"** no seletor do topo e na tela de escolha: lista, quadro, painel e contadores juntam os países que a pessoa tem. O país "de trabalho" (onde nascem os novos registros) continua sendo o padrão da pessoa. |
 | 47 países na tela | O seletor ganhou **busca** e rolagem; em Setup > Países cada pessoa tem botões **"Todos os países" / "Nenhum"** e a coluna do nome fica fixa. |
 | Teste que faltava | Teste novo reproduz o problema (registro da Noruega invisível, depois visível após o reparo; acesso configurado por admin preservado; reparo pode rodar duas vezes). |
@@ -55,7 +56,9 @@ Faça **nesta ordem** e confira em cada passo.
 2. **Aplique `supabase/migrations/20261217000000_crm_country_repair.sql`** (`supabase db push`, ou cole no SQL Editor). É seguro rodar mais de uma vez e não apaga nem altera nenhum registro.
 3. **Faça deploy do CRM** (Vercel) com o código novo (seletor "Todos os meus países").
 4. Entre no CRM, escolha **"Todos os meus países"** e confira se os clientes voltaram.
-5. Em **Setup > Países**, restrinja quem não deve ver todos os países (botão "Nenhum" e marque os que valem), e renomeie países que ficaram só com o código.
+5. Em **Setup > Países**, ajuste quem precisa de mais (ou menos) países e renomeie países que ficaram só com o código.
+
+Quem não é dono de nada (por exemplo, quem só olha) fica só com o Brasil até um admin marcar outros países em Setup > Países.
 
 Se mesmo assim algo continuar sumido, rode o diagnóstico 1 de novo e me mande o resultado: o que sobrar é registro sem país (`country_code` nulo, só super_admin vê) ou usuário sem nenhum país.
 

@@ -12,6 +12,15 @@
   "noMatch": "No country found",
   "switcherLabel": "Country",
   "switch": "Switch country",
+  "picker": {
+    "title": "Where this person works",
+    "hint": "The countries ticked decide which accounts, leads and pipelines this person can open. They open the default one first.",
+    "search": "Search country",
+    "all": "All",
+    "none": "None",
+    "default": "Default country",
+    "atLeastOne": "Choose at least one country for this person."
+  },
   "setup": {
     "title": "Countries and access",
     "description": "Each country is its own workspace. A person sees only the countries ticked below; super admins see all of them.",

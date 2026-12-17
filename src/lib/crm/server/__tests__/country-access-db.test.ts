@@ -106,6 +106,7 @@ describe("migration", () => {
     // legacy-looking state: Norway has data but is not a known country; repBr holds only the automatic Brazil access;
     // mgrUs was set by an admin to the US only
     await db.exec(`insert into crm_accounts (name, country_code, owner_id) values ('Norsk Blomster', 'NO', '${U.repBr}')`);
+    await db.exec(`insert into crm_accounts (name, country_code, owner_id) values ('Argentina Semillas', 'AR', '${U.repUs}')`);
     await db.exec(`delete from crm_user_countries where user_id = '${U.mgrUs}';
       insert into crm_user_countries (user_id, country_code, is_default, created_by) values ('${U.mgrUs}', 'US', true, '${U.admin}')`);
     expect(await names("repBr", "crm_accounts")).not.toContain("Norsk Blomster");
@@ -115,14 +116,19 @@ describe("migration", () => {
     expect(await names("repBr", "crm_accounts")).toContain("Norsk Blomster");
     expect((await s("select name from crm_countries where code = 'NO'"))[0].name).toBe("NO"); // found in the data, renamed later by an admin
     const rep = await s("select country_code, is_default from crm_user_countries where user_id = $1", [U.repBr]);
-    expect(rep.length).toBeGreaterThanOrEqual(48);
+    // only the countries of what that person could already open (their own records): Brazil (default) and Norway
+    expect(rep.map((r) => r.country_code).sort()).toEqual(["BR", "NO"]);
     expect(rep.find((r) => r.is_default)?.country_code).toBe("BR");
+    // a manager gets the countries of the team; a person who owns nothing keeps just Brazil
+    expect((await s("select country_code from crm_user_countries where user_id = $1 order by 1", [U.mgrBr])).map((r) => r.country_code)).toEqual(["BR", "NO"]);
+    expect((await s("select country_code from crm_user_countries where user_id = $1", [U.nobody])).map((r) => r.country_code)).toEqual(["BR"]);
+    expect((await s("select country_code from crm_user_countries where user_id = $1 order by 1", [U.repUs])).map((r) => r.country_code)).toEqual(["AR", "BR"]);
     expect((await s("select country_code from crm_user_countries where user_id = $1", [U.mgrUs])).map((r) => r.country_code)).toEqual(["US"]);
     expect((await s("select count(*)::int n from crm_user_countries where user_id = $1", [U.admin]))[0].n).toBe(0);
     // idempotent
     await db.exec(readFileSync(path.resolve("supabase/migrations/20261217000000_crm_country_repair.sql"), "utf8"));
     expect((await s("select count(*)::int n from crm_user_countries where user_id = $1", [U.repBr]))[0].n).toBe(rep.length);
-    await db.exec("delete from crm_accounts where name = 'Norsk Blomster'");
+    await db.exec("delete from crm_accounts where name in ('Norsk Blomster', 'Argentina Semillas')");
   });
 
   it("makes the seeded Oboya Horticulture company a US one", async () => {

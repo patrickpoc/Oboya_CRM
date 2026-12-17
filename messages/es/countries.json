@@ -12,6 +12,15 @@
   "noMatch": "Ningún país encontrado",
   "switcherLabel": "País",
   "switch": "Cambiar de país",
+  "picker": {
+    "title": "Dónde trabaja esta persona",
+    "hint": "Los países marcados definen qué cuentas, leads y embudos puede abrir esta persona. Abre primero el país predeterminado.",
+    "search": "Buscar país",
+    "all": "Todos",
+    "none": "Ninguno",
+    "default": "País predeterminado",
+    "atLeastOne": "Elige al menos un país para esta persona."
+  },
   "setup": {
     "title": "Países y accesos",
     "description": "Cada país es un espacio de trabajo propio. Cada persona ve solo los países marcados abajo; los super admins ven todos.",

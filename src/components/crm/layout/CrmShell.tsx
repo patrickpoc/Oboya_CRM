@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { CrmProvider } from "@/contexts/CrmContext";
+import { CrmCountryProvider } from "@/contexts/CrmCountryContext";
 import { CrmSidebar } from "@/components/crm/layout/CrmSidebar";
 import { CrmTopbar } from "@/components/crm/layout/CrmTopbar";
 import { CrmPageTransition } from "@/components/crm/layout/CrmPageTransition";
@@ -109,9 +110,11 @@ export function CrmShell({
 }) {
   return (
     <CrmProvider initialUser={user} initialPermissions={permissions}>
+      <CrmCountryProvider value={activeCountry ?? null}>
       <CrmShellFrame counts={counts} search={search} countries={countries} activeCountry={activeCountry} viewAll={viewAll}>
         {children}
       </CrmShellFrame>
+      </CrmCountryProvider>
     </CrmProvider>
   );
 }

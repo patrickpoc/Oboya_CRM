@@ -44,7 +44,8 @@ module x action matrix still apply **inside** the country: country is an extra w
 
 The first version assumed a Brazil-only CRM with three countries. That hid the records of every other country. The repair migration
 `20261217000000_crm_country_repair.sql` adds the 47 countries of the Atlas menu (open, even without data), every other code found in the data,
-and gives back all countries to the people who only had the automatic Brazil access. "All my countries" (switcher) shows them together.
+and gives back to the people who only had the automatic Brazil access the countries of the records they could already open (own, team, or all, as their role allowed).
+Whoever registers a person (Setup > Users, or approving a Casdoor request) chooses the countries they work in; that decides which accounts they can open. "All my countries" (switcher) shows them together.
 The text below is the original assumption, kept for the record.
 
 - Every existing record without a country became **BR**; every existing non-admin user got **BR** as their default country.

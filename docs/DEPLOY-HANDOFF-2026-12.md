@@ -28,7 +28,8 @@ Tudo abaixo já está no GitHub (CRM e Atlas). Faça **na ordem**. Cada bloco di
 
 ## 3. CRM - configurar países (pelo navegador, como super_admin)
 
-1. **Setup > Países**: marque em quais países cada pessoa trabalha e qual é o padrão. Quem logar pela primeira vez (Casdoor) e não tiver país vê "sem acesso" até isso ser feito.
+0. A migration de reparo já devolve a cada pessoa os países dos clientes que ela podia abrir antes. Ao **cadastrar** uma pessoa nova (Setup > Usuários) ou aprovar um acesso do Casdoor, escolha os países dela no próprio formulário.
+1. **Setup > Países**: ajuste ou marque em quais países cada pessoa trabalha e qual é o padrão. Quem logar pela primeira vez (Casdoor) e não tiver país vê "sem acesso" até isso ser feito.
 2. **Setup > Empresas**: cada empresa deve ter o seu país (as empresas sem país não aparecem para nenhum Atlas).
 3. (Opcional) **Setup > Etapas do pipeline**, com o país ativo no topo: botão "Criar o funil de XX" para um funil próprio do país. Sem isso o país usa o funil compartilhado.
 

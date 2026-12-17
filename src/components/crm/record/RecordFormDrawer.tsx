@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { FormDrawer } from "@/components/crm/forms/FormDrawer";
 import { useUnsavedChangesGuard } from "@/components/crm/common/unsaved-changes";
 import { useCrm } from "@/contexts/CrmContext";
+import { useWorkingCountry } from "@/contexts/CrmCountryContext";
 import { getRecordConfig } from "@/lib/crm/objects/registry";
 import { buildSchema, fieldErrors, writableFields } from "@/lib/crm/objects/schema";
 import type { CrmObject, RecordLookups, RecordRow } from "@/lib/crm/objects/types";
@@ -76,6 +77,7 @@ function RecordFormDrawerBody({
   const tAssign = useTranslations("leads.assignment");
   const router = useRouter();
   const { user, can } = useCrm();
+  const workingCountry = useWorkingCountry();
   const errorMessage = useApiErrorMessage();
   const fields = useMemo(() => writableFields(config, "create"), [config]);
 
@@ -84,9 +86,11 @@ function RecordFormDrawerBody({
     for (const f of fields) {
       if (f.defaultValue !== undefined) values[f.key] = f.defaultValue;
       else if (f.type === "owner" && f.key === "owner_id") values[f.key] = user.id;
+      // the person chooses the country of what they register; it starts as the one they are working in
+      else if (f.type === "country" && f.key === "country_code" && workingCountry) values[f.key] = workingCountry;
     }
     return { ...values, ...(defaults ?? {}) };
-  }, [fields, defaults, user.id]);
+  }, [fields, defaults, user.id, workingCountry]);
 
   const [values, setValues] = useState<Record<string, unknown>>(initial);
   const [labels, setLabels] = useState<Record<string, string>>(defaultLabels ?? {});

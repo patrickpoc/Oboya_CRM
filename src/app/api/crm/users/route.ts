@@ -24,14 +24,15 @@ export async function GET() {
   const guard = await crmGuard("setup_users", "view");
   if (guard instanceof NextResponse) return guard;
 
-  const [users, roles, teams, requests] = await Promise.all([
+  const [users, roles, teams, requests, countries] = await Promise.all([
     guard.supabase.from("crm_users").select(USER_COLUMNS).order("full_name"),
     guard.supabase.from("crm_roles").select(ROLE_COLUMNS).order("sort_order"),
     guard.supabase.from("crm_teams").select(TEAM_COLUMNS).order("name"),
     // Review queue is optional until the Casdoor migration has been applied.
     listCasdoorAccessRequests().catch(() => []),
+    guard.supabase.from("crm_countries").select("code, name").eq("active", true).order("sort_order").order("name"),
   ]);
-  const error = users.error ?? roles.error ?? teams.error;
+  const error = users.error ?? roles.error ?? teams.error ?? countries.error;
   if (error) return dbErrorResponse(error, "Users read");
 
   return NextResponse.json({
@@ -40,6 +41,9 @@ export async function GET() {
     teams: (teams.data ?? []).map(toSetupTeam),
     matrix: guard.matrix,
     casdoorRequests: requests,
+    countries: countries.data ?? [],
+    /** The country the admin is working in: the first suggestion for a new person. */
+    activeCountry: guard.activeCountry,
   });
 }
 
@@ -100,14 +104,20 @@ export async function POST(request: Request) {
     return error ? dbErrorResponse(error, "User create") : jsonError(403, "forbidden", "Forbidden");
   }
 
-  // A new person starts in the country the admin is working in (they would see nothing otherwise); the admin adjusts it in Setup -> Countries.
-  if (guard.activeCountry && input.role !== "super_admin") {
-    const granted = await guard.supabase.rpc("crm_set_user_countries", {
-      p_user: created.id,
-      p_codes: [guard.activeCountry],
-      p_default: guard.activeCountry,
-    });
-    if (granted.error) console.error("Country for new user failed:", granted.error.code);
+  // Whoever registers the person chooses the countries they work in; that decides which accounts they can open.
+  // Without a choice (old clients) they start in the country the admin is working in, adjustable in Setup -> Countries.
+  if (input.role !== "super_admin") {
+    const chosen = [...new Set((input.countries ?? []).map((c) => c.toUpperCase()))];
+    const codes = chosen.length > 0 ? chosen : guard.activeCountry ? [guard.activeCountry] : [];
+    const def = input.defaultCountry?.toUpperCase();
+    if (codes.length > 0) {
+      const granted = await guard.supabase.rpc("crm_set_user_countries", {
+        p_user: created.id,
+        p_codes: codes,
+        p_default: def && codes.includes(def) ? def : codes[0],
+      });
+      if (granted.error) console.error("Country for new user failed:", granted.error.code);
+    }
   }
 
   return NextResponse.json(

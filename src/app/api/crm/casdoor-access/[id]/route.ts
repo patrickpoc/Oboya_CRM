@@ -17,6 +17,9 @@ const reviewSchema = z.discriminatedUnion("action", [
       action: z.literal("approve"),
       role: z.string().regex(/^[a-z][a-z0-9_]{1,39}$/),
       teamId: z.uuid().nullable().optional(),
+      /** Countries the approved person works in; the reviewer chooses. */
+      countries: z.array(z.string().regex(/^[A-Za-z]{2}$/)).max(80).optional(),
+      defaultCountry: z.string().regex(/^[A-Za-z]{2}$/).nullable().optional(),
       note,
     })
     .strict(),
@@ -53,6 +56,16 @@ export async function PATCH(request: Request, { params }: IdParams) {
             actorId: guard.user.id,
             note: input.note ?? null,
           });
+    if (input.action === "approve" && input.role !== "super_admin" && input.countries && input.countries.length > 0) {
+      const codes = [...new Set(input.countries.map((c) => c.toUpperCase()))];
+      const def = input.defaultCountry?.toUpperCase();
+      const granted = await guard.supabase.rpc("crm_set_user_countries", {
+        p_user: updated.userId,
+        p_codes: codes,
+        p_default: def && codes.includes(def) ? def : codes[0],
+      });
+      if (granted.error) console.error("Countries for approved user failed:", granted.error.code);
+    }
     return NextResponse.json({ ok: true, request: updated });
   } catch (error) {
     if (error instanceof CasdoorLinkError) {
