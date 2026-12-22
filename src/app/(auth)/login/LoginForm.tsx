@@ -93,10 +93,17 @@ export function LoginForm({
     // Tokens are single use.
     turnstile.current?.reset();
     if (signInError || !data.user) {
+      // The auth service being down is not a wrong password: say so, so the person does not keep retyping it.
+      const serviceDown =
+        signInError?.name === "AuthRetryableFetchError" ||
+        signInError?.status === 0 ||
+        (signInError?.status ?? 0) >= 500;
       setError(
         signInError?.code === "captcha_failed" || /captcha/i.test(signInError?.message ?? "")
           ? t("captchaFailed")
-          : t("invalidCredentials")
+          : serviceDown
+            ? t("serviceUnavailable")
+            : t("invalidCredentials")
       );
       setLoading(false);
       return;

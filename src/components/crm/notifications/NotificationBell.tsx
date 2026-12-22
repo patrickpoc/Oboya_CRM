@@ -206,14 +206,15 @@ export function NotificationBell() {
           <div className="flex items-center justify-between gap-2 border-b border-border/60 px-4 py-2.5">
             <h2 className="text-sm font-semibold text-oboya-blue-dark">{t("title")}</h2>
             <div className="flex items-center gap-1">
-              <button
-                type="button"
-                disabled={!anyUnread}
-                onClick={() => void markRead({ all: true })}
-                className="min-h-11 rounded px-2 text-xs font-medium text-oboya-blue hover:underline disabled:opacity-40 md:min-h-8"
-              >
-                {t("markAllRead")}
-              </button>
+              {anyUnread ? (
+                <button
+                  type="button"
+                  onClick={() => void markRead({ all: true })}
+                  className="min-h-11 rounded px-2 text-xs font-medium text-oboya-blue hover:underline md:min-h-8"
+                >
+                  {t("markAllRead")}
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={close}

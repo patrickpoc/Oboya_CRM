@@ -54,6 +54,13 @@ function CrmShellFrame({
     <CrmLoadingProvider>
       <CrmRouteDocumentTitle />
       <div className="min-h-screen bg-oboya-soft-white">
+        {/* first stop for keyboard users: jump over the sidebar and the top bar */}
+        <a
+          href="#main-content"
+          className="sr-only z-[60] rounded-md bg-white px-3 py-2 text-sm font-medium text-oboya-blue-dark shadow focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+        >
+          {t("skipToContent")}
+        </a>
         {sidebarOpen && (
           <button
             type="button"
@@ -76,7 +83,7 @@ function CrmShellFrame({
             activeCountry={activeCountry}
             viewAll={viewAll}
           />
-          <main className="p-4 sm:p-6">
+          <main id="main-content" tabIndex={-1} className="p-4 outline-none sm:p-6">
             <CrmPageTransition>{children}</CrmPageTransition>
           </main>
         </div>

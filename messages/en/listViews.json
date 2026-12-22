@@ -10,6 +10,9 @@
   "new": "New",
   "empty": "No records match these filters.",
   "emptyRecent": "You have not viewed any records yet.",
+  "emptyMine": "You have no records in this list yet.",
+  "emptyMineHint": "Everyone's records are in the \"All\" tab.",
+  "showAll": "Show all records",
   "rangeFrom": "{field} from",
   "rangeTo": "{field} to"
 }

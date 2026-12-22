@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 import { useCrm } from "@/contexts/CrmContext";
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import type { SetupCountry, SetupCountryUser } from "@/lib/crm/setup/countries";
+import { countryName } from "@/components/crm/automation/shared";
 import { apiFetch, selectClass, useErrorMessage, useSetupData } from "./shared";
 
 /**
@@ -19,6 +20,9 @@ import { apiFetch, selectClass, useErrorMessage, useSetupData } from "./shared";
  */
 export function CountriesSetup() {
   const t = useTranslations("countries.setup");
+  const locale = useLocale();
+  // the name in the language of the screen; the stored name is only the fallback (some rows hold the bare code as their name)
+  const label = (c: { code: string; name: string }) => countryName(c.code, locale, c.name);
   const errorMessage = useErrorMessage();
   const { user: me } = useCrm();
   const canWrite = me.role === "super_admin";
@@ -87,14 +91,14 @@ export function CountriesSetup() {
                   {countries.map((c) => (
                     <tr key={c.code} className="border-t border-border/60">
                       <td className="px-4 py-2 font-mono text-xs">{c.code}</td>
-                      <td className="px-4 py-2 font-medium">{c.name}</td>
+                      <td className="px-4 py-2 font-medium">{label(c)}</td>
                       <td className="px-4 py-2">
                         <span className="inline-flex items-center gap-2">
                           <Switch
                             checked={c.active}
                             disabled={!canWrite || busy === `active-${c.code}`}
                             onCheckedChange={() => void toggleActive(c)}
-                            aria-label={t("openCountry", { name: c.name })}
+                            aria-label={t("openCountry", { name: label(c) })}
                           />
                           <StatusPill tone={c.active ? "success" : "muted"}>{c.active ? t("open") : t("closedLabel")}</StatusPill>
                         </span>
@@ -186,7 +190,7 @@ export function CountriesSetup() {
                                   className="size-4 accent-oboya-green"
                                   checked={has}
                                   disabled={!canWrite || busy === `user-${u.id}`}
-                                  aria-label={t("accessFor", { person: u.fullName || u.email, country: c.name })}
+                                  aria-label={t("accessFor", { person: u.fullName || u.email, country: label(c) })}
                                   onChange={() =>
                                     void saveAccess(u, has ? u.countries.filter((x) => x !== c.code) : [...u.countries, c.code], u.defaultCode)
                                   }

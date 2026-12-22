@@ -23,6 +23,20 @@ export const AUDIT_CONFIG_OBJECTS = [
   "assignment_rule",
   "stage_task",
   "alert_rule",
+  "account_claim_request",
+  "account_pool_settings",
+  "campaign",
+  "case",
+  "dashboard",
+  "email_account",
+  "email_suppression",
+  "event",
+  "event_member",
+  "home_layout",
+  "industry_news_config",
+  "report",
+  "report_folder",
+  "user_country",
 ] as const;
 
 export const AUDIT_OBJECTS = [...AUDIT_RECORD_OBJECTS, ...AUDIT_CONFIG_OBJECTS] as const;
@@ -55,7 +69,7 @@ export function isAuditAction(value: unknown): value is AuditAction {
   return typeof value === "string" && (AUDIT_ACTIONS as readonly string[]).includes(value);
 }
 
-function isAuditRecordObject(value: string): value is AuditRecordObject {
+export function isAuditRecordObject(value: string): value is AuditRecordObject {
   return (AUDIT_RECORD_OBJECTS as readonly string[]).includes(value);
 }
 

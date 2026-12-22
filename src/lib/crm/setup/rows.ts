@@ -91,6 +91,8 @@ export type SetupAuditLog = {
   /** null for config rows keyed by text (roles, settings, access matrix). */
   recordId: string | null;
   recordKey: string | null;
+  /** Display name of the record (lead, account, contact, opportunity, activity) when the reader can still see it. */
+  recordName?: string | null;
   action: string;
   diff: Record<string, [unknown, unknown]>;
   /** Set on automated writes: { kind, rule_id?, template_id?, rule_name?, template_name?, triggered_by? }. */

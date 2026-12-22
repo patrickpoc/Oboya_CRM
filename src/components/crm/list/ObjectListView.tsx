@@ -235,10 +235,24 @@ export function ObjectListView({
           onRetry={() => setRetry((n) => n + 1)}
           onRowClick={(row) => router.push(`${config.basePath}/${row.id}`)}
           emptyState={
-            <EmptyState
-              icon={config.icon}
-              title={view === "recent" && !activeFilters ? tl("emptyRecent") : tl("empty")}
-            />
+            view === "mine" && !activeFilters ? (
+              // "Mine" is the default tab: an empty one is not a filter problem, so say what it is and offer the way out
+              <EmptyState
+                icon={config.icon}
+                title={tl("emptyMine")}
+                description={tl("emptyMineHint")}
+                action={
+                  <Button variant="outline" size="sm" onClick={() => setFilters({ view: "all", page: "" })}>
+                    {tl("showAll")}
+                  </Button>
+                }
+              />
+            ) : (
+              <EmptyState
+                icon={config.icon}
+                title={view === "recent" && !activeFilters ? tl("emptyRecent") : tl("empty")}
+              />
+            )
           }
           server={{
             sortKey,

@@ -25,9 +25,10 @@
     "weighted": "加权"
   },
   "summary": {
+    "scopeNote": "合计与数量仅包含预计成交日期在未来 12 个月内的商机。已逾期和无日期的商机显示在相邻卡片中，不计入合计。",
     "total": "12 个月合计",
     "weighted": "加权",
-    "count": "进行中商机",
+    "count": "期内进行中",
     "overdue": "已逾期",
     "overdueHint": "进行中，预计成交日期早于本月：{count}（{amount}）",
     "undated": "无预计成交日期",
