@@ -25,9 +25,10 @@
     "weighted": "Ponderado"
   },
   "summary": {
+    "scopeNote": "Los totales y el recuento incluyen solo las oportunidades con fecha de cierre dentro de los próximos 12 meses. Las vencidas y las sin fecha aparecen en las tarjetas contiguas y no forman parte de los totales.",
     "total": "Total a 12 meses",
     "weighted": "Ponderado",
-    "count": "Oportunidades abiertas",
+    "count": "Abiertas en el período",
     "overdue": "Vencidas",
     "overdueHint": "Abiertas, con fecha de cierre anterior a este mes: {count} ({amount})",
     "undated": "Sin fecha de cierre",

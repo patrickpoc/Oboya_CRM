@@ -25,9 +25,10 @@
     "weighted": "Weighted"
   },
   "summary": {
+    "scopeNote": "Totals and the count only include opportunities whose close date falls in the next 12 months. Overdue ones and those without a date are shown in the cards beside and are not part of the totals.",
     "total": "12-month total",
     "weighted": "Weighted",
-    "count": "Open opportunities",
+    "count": "Open in the period",
     "overdue": "Overdue",
     "overdueHint": "Open, close date before this month: {count} ({amount})",
     "undated": "No close date",

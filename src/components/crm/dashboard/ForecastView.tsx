@@ -253,6 +253,7 @@ export function ForecastView({ options, meId }: { options: ForecastFilterOptions
                 title={t("summary.undatedHint", { count: series.undated.count })}
               />
             </div>
+            <p className="mb-3 text-xs text-muted-foreground">{t("summary.scopeNote")}</p>
             {!series.base ? <p className="mb-3 text-xs text-muted-foreground">{t("summary.noFx")}</p> : null}
             {series.missing.length > 0 ? (
               <p className="mb-3 text-xs text-oboya-orange">

@@ -69,7 +69,7 @@ export function isAuditAction(value: unknown): value is AuditAction {
   return typeof value === "string" && (AUDIT_ACTIONS as readonly string[]).includes(value);
 }
 
-function isAuditRecordObject(value: string): value is AuditRecordObject {
+export function isAuditRecordObject(value: string): value is AuditRecordObject {
   return (AUDIT_RECORD_OBJECTS as readonly string[]).includes(value);
 }
 

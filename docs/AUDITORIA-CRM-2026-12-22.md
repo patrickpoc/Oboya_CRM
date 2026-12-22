@@ -60,7 +60,20 @@ Em Leads, Contatos, Casos e as demais listas, a aba padrão abre vazia com a men
 
 Validação: 823 testes, `tsc`, `eslint`, `i18n:check` e `next build` passaram. **Não vi essas três mudanças funcionando na tela**: a produção só as terá depois do deploy, e não tenho como rodar o CRM local contra o banco real. Depois do deploy, conferir: Leads > Meus registros (mensagem e botão), Setup > Países (nomes) e Log de auditoria (filtro "Objeto" e tipos).
 
-## 4. Propostas de evolução (não implementadas)
+### Segunda rodada (mesmo dia, depois da aprovação)
+
+| Item | O que mudou | Arquivos |
+|---|---|---|
+| U5 Previsão | Cartão "Em aberto no período", nota explicando que atrasadas e sem data ficam fora dos totais, meses como "12/2026" | `ForecastView.tsx`, `ForecastChart.tsx`, `messages/*/forecasting.json` |
+| U6 Notícias | Esconde "00:00–00:00" e "Pontuação 0" | `IndustryNewsFeed.tsx` |
+| U8 Sino | "Marcar todas como lidas" só aparece se há não lidas | `NotificationBell.tsx` |
+| A11y | Link "Ir para o conteúdo" (primeiro Tab) e âncora no `main` | `CrmShell.tsx`, `messages/*/shell.json` |
+| Auditoria | Nome do registro (lead, conta, contato, oportunidade, atividade) ao lado do código | `audit-logs/route.ts`, `AuditLogSetup.tsx`, `rows.ts`, `audit.ts` |
+| D1/D2 | Roteiro SQL **só para revisão**, não executado e fora de `supabase/migrations` | `docs/sql/dados-demo-REVISAR-antes-de-rodar.sql` |
+
+Não feito de propósito: trocar `CardTitle` de H3 para H2 (componente usado em muitas telas, risco de regressão sem ver cada uma); tradução das listas de opções e categorias de produto (dependem de dados); abrir "Todos" automaticamente quando "Meus registros" está vazio (o botão "Ver todos" já resolve, sem mudar o padrão); colunas redimensionáveis e densidade de tabela (obra maior que merece desenho próprio).
+
+## 4. Propostas de evolução (as não listadas acima seguem pendentes)
 
 1. **Log de auditoria legível:** mostrar o nome do registro (conta, lead...) com link, no lugar do código curto. Exige juntar o nome na consulta.
 2. **Dashboard sem dados de demonstração:** depois de D1, os KPIs refletem só o trabalho real.

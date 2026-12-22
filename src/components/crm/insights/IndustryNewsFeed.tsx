@@ -11,6 +11,13 @@ import { selectClass } from "@/components/crm/setup/shared";
 import type { IndustryNewsConfig, NewsItem } from "@/lib/crm/industry-news/types";
 import { cn } from "@/lib/utils";
 
+/** The collection runs at night, so "00:00–00:00" says nothing: show a time only when it carries information. */
+function seenWindow(first: string, last: string): string {
+  const times = [first, last].filter((v) => v && v !== "00:00");
+  if (times.length === 0) return "";
+  return `${first === last ? first : `${first}–${last}`} · `;
+}
+
 export type NewsFilters = {
   keyword: string;
   source: string;
@@ -239,9 +246,9 @@ function NewsRow({ item, threshold }: { item: NewsItem; threshold: number }) {
           </span>
         ) : null}
         <span className="text-muted-foreground">
-          {item.firstSeenAt}–{item.lastSeenAt} · {t("news.seen", { count: item.seenCount })}
+          {seenWindow(item.firstSeenAt, item.lastSeenAt)}{t("news.seen", { count: item.seenCount })}
         </span>
-        <span className="ml-auto text-muted-foreground">{t("news.weight", { value: item.weight })}</span>
+        {item.weight > 0 ? <span className="ml-auto text-muted-foreground">{t("news.weight", { value: item.weight })}</span> : null}
       </div>
       <div className="mt-2 flex items-start gap-2">
         <a

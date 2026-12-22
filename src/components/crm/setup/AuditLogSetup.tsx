@@ -198,6 +198,11 @@ export function AuditLogSetup() {
                           ) : (
                             <span>{t.has(`objects.${log.object}`) ? t(`objects.${log.object}`) : log.object}</span>
                           )}
+                          {log.recordName ? (
+                            <span className="block max-w-[16rem] truncate text-xs text-oboya-blue-dark" title={log.recordName}>
+                              {log.recordName}
+                            </span>
+                          ) : null}
                           <span className="block font-mono text-[10px] text-muted-foreground">
                             {auditRecordLabel(log.recordId, log.recordKey)}
                           </span>

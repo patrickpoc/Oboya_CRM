@@ -47,7 +47,7 @@ export function ForecastChart({
   const grouped = group === "category" && series.categories.length > 0;
 
   const monthLabel = (key: string, long = false) =>
-    format.dateTime(monthDate(key), { month: "short", year: long ? "numeric" : "2-digit", timeZone: "UTC" });
+    format.dateTime(monthDate(key), long ? { month: "long", year: "numeric", timeZone: "UTC" } : { month: "2-digit", year: "numeric", timeZone: "UTC" });
   const money = (n: number) => format.number(n, { style: "currency", currency: base ?? "USD", maximumFractionDigits: 0 });
   const compact = (n: number) =>
     countMode

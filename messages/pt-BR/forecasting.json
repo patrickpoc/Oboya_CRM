@@ -25,9 +25,10 @@
     "weighted": "Ponderado"
   },
   "summary": {
+    "scopeNote": "Os totais e a contagem incluem só as oportunidades com data de fechamento dentro dos próximos 12 meses. As atrasadas e as sem data aparecem nos cartões ao lado e não entram nos totais.",
     "total": "Total em 12 meses",
     "weighted": "Ponderado",
-    "count": "Oportunidades em aberto",
+    "count": "Em aberto no período",
     "overdue": "Atrasadas",
     "overdueHint": "Em aberto, com data de fechamento anterior a este mês: {count} ({amount})",
     "undated": "Sem data de fechamento",
