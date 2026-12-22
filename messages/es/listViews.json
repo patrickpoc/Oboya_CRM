@@ -10,6 +10,9 @@
   "new": "Nuevo",
   "empty": "Ningún registro coincide con estos filtros.",
   "emptyRecent": "Todavía no has visto ningún registro.",
+  "emptyMine": "Todavía no tienes registros en esta lista.",
+  "emptyMineHint": "Los registros de todo el equipo están en la pestaña \"Todos\".",
+  "showAll": "Ver todos los registros",
   "rangeFrom": "{field} desde",
   "rangeTo": "{field} hasta"
 }

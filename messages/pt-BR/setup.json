@@ -405,7 +405,21 @@
       "settings": "Configuração",
       "assignment_rule": "Regra de atribuição",
       "stage_task": "Modelo de tarefa de etapa",
-      "alert_rule": "Regra de alerta"
+      "alert_rule": "Regra de alerta",
+      "account_claim_request": "Pedido de conta do pool",
+      "account_pool_settings": "Configuração do pool de contas",
+      "campaign": "Campanha",
+      "case": "Caso",
+      "dashboard": "Painel",
+      "email_account": "Caixa de e-mail",
+      "email_suppression": "Supressão de e-mail",
+      "event": "Evento",
+      "event_member": "Participante de evento",
+      "home_layout": "Layout do início",
+      "industry_news_config": "Configuração de notícias do setor",
+      "report": "Relatório",
+      "report_folder": "Pasta de relatórios",
+      "user_country": "Acesso a país"
     },
     "action": "Ação",
     "actions": {

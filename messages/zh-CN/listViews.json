@@ -10,6 +10,9 @@
   "new": "新建",
   "empty": "没有符合这些筛选条件的记录。",
   "emptyRecent": "你还没有查看过任何记录。",
+  "emptyMine": "此列表中还没有属于你的记录。",
+  "emptyMineHint": "团队所有记录都在“全部”标签页中。",
+  "showAll": "查看所有记录",
   "rangeFrom": "{field} 起",
   "rangeTo": "{field} 止"
 }

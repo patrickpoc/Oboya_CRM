@@ -405,7 +405,21 @@
       "settings": "Setting",
       "assignment_rule": "Assignment rule",
       "stage_task": "Stage task template",
-      "alert_rule": "Alert rule"
+      "alert_rule": "Alert rule",
+      "account_claim_request": "Account pool request",
+      "account_pool_settings": "Account pool settings",
+      "campaign": "Campaign",
+      "case": "Case",
+      "dashboard": "Dashboard",
+      "email_account": "Mailbox",
+      "email_suppression": "E-mail suppression",
+      "event": "Event",
+      "event_member": "Event attendee",
+      "home_layout": "Home layout",
+      "industry_news_config": "Industry news settings",
+      "report": "Report",
+      "report_folder": "Report folder",
+      "user_country": "Country access"
     },
     "action": "Action",
     "actions": {

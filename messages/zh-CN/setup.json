@@ -405,7 +405,21 @@
       "settings": "设置项",
       "assignment_rule": "分配规则",
       "stage_task": "阶段任务模板",
-      "alert_rule": "提醒规则"
+      "alert_rule": "提醒规则",
+      "account_claim_request": "客户池申请",
+      "account_pool_settings": "客户池设置",
+      "campaign": "营销活动",
+      "case": "工单",
+      "dashboard": "仪表板",
+      "email_account": "邮箱",
+      "email_suppression": "邮件屏蔽",
+      "event": "活动",
+      "event_member": "活动参与者",
+      "home_layout": "首页布局",
+      "industry_news_config": "行业新闻设置",
+      "report": "报表",
+      "report_folder": "报表文件夹",
+      "user_country": "国家访问权限"
     },
     "action": "操作",
     "actions": {

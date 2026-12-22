@@ -23,6 +23,20 @@ export const AUDIT_CONFIG_OBJECTS = [
   "assignment_rule",
   "stage_task",
   "alert_rule",
+  "account_claim_request",
+  "account_pool_settings",
+  "campaign",
+  "case",
+  "dashboard",
+  "email_account",
+  "email_suppression",
+  "event",
+  "event_member",
+  "home_layout",
+  "industry_news_config",
+  "report",
+  "report_folder",
+  "user_country",
 ] as const;
 
 export const AUDIT_OBJECTS = [...AUDIT_RECORD_OBJECTS, ...AUDIT_CONFIG_OBJECTS] as const;
